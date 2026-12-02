@@ -25,10 +25,20 @@ const PROJECT_CATEGORIES = {
   "inventory": ["systems"],
 };
 
-export default function Projects() {
-  const [activeFilter, setActiveFilter] = useState("all");
-  const [isArchModalOpen, setIsArchModalOpen] = useState(false);
+export default function Projects({
+  activeFilter: controlledFilter,
+  onFilterChange,
+  isArchModalOpen: controlledArchOpen,
+  onArchModalChange,
+} = {}) {
+  const [internalFilter, setInternalFilter] = useState("all");
+  const [internalArchOpen, setInternalArchOpen] = useState(false);
   const { triggerTapHaptic } = useHaptics();
+
+  const activeFilter = controlledFilter ?? internalFilter;
+  const setActiveFilter = onFilterChange ?? setInternalFilter;
+  const isArchModalOpen = controlledArchOpen ?? internalArchOpen;
+  const setIsArchModalOpen = onArchModalChange ?? setInternalArchOpen;
 
   const filteredProjects = activeFilter === "all"
     ? PROJECTS

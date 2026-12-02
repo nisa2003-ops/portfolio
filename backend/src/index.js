@@ -3,6 +3,7 @@ import express      from "express";
 import cors         from "cors";
 import rateLimit    from "express-rate-limit";
 import contactRoute from "./routes/contact.js";
+import aiRoute      from "./routes/ai.js";
 
 const app  = express();
 const PORT = process.env.PORT || 5000;
@@ -26,6 +27,7 @@ app.use(rateLimit({
 
 // ── Routes ─────────────────────────────────────────────────
 app.use("/api/contact", contactRoute);
+app.use("/api/ai", aiRoute);
 
 // Health check
 app.get("/api/health", (_req, res) => res.json({ status: "ok" }));
