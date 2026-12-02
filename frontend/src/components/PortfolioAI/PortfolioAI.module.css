@@ -3,7 +3,7 @@
 .aiLauncher {
   position: fixed;
   left: 22px;
-  bottom: 82px;
+  bottom: calc(82px + env(safe-area-inset-bottom, 0px));
   z-index: 95;
   display: inline-flex;
   align-items: center;
@@ -27,15 +27,38 @@
   overflow: hidden;
 }
 
-.aiLauncher:hover,
-.aiLauncher:focus-visible {
-  transform: translateY(-2px);
-  padding-right: 14px;
-  border-color: rgba(56, 189, 248, 0.72);
-  box-shadow:
-    0 14px 34px rgba(0, 0, 0, 0.45),
-    0 0 30px rgba(56, 189, 248, 0.42);
-  outline: none;
+.aiLauncher:active {
+  transform: scale(0.95);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .aiLauncher:hover,
+  .aiLauncher:focus-visible {
+    transform: translateY(-2px);
+    padding-right: 14px;
+    border-color: rgba(56, 189, 248, 0.72);
+    box-shadow:
+      0 14px 34px rgba(0, 0, 0, 0.45),
+      0 0 30px rgba(56, 189, 248, 0.42);
+    outline: none;
+  }
+
+  .aiLauncher:hover .launcherGlow,
+  .aiLauncher:focus-visible .launcherGlow {
+    opacity: 1;
+  }
+
+  .aiLauncher:hover .launcherIconWrap,
+  .aiLauncher:focus-visible .launcherIconWrap {
+    transform: scale(1.1) rotate(-8deg);
+  }
+
+  .aiLauncher:hover .launcherExpand,
+  .aiLauncher:focus-visible .launcherExpand {
+    max-width: 190px;
+    opacity: 1;
+    margin-left: 10px;
+  }
 }
 
 :global([data-theme="light"]) .aiLauncher {
@@ -63,11 +86,6 @@
   pointer-events: none;
 }
 
-.aiLauncher:hover .launcherGlow,
-.aiLauncher:focus-visible .launcherGlow {
-  opacity: 1;
-}
-
 .launcherIconWrap {
   position: relative;
   width: 34px;
@@ -85,11 +103,6 @@
 :global([data-theme="light"]) .launcherIconWrap {
   background: linear-gradient(135deg, rgba(14, 165, 233, 0.16), rgba(124, 58, 237, 0.14));
   color: #0284c7;
-}
-
-.aiLauncher:hover .launcherIconWrap,
-.aiLauncher:focus-visible .launcherIconWrap {
-  transform: scale(1.1) rotate(-8deg);
 }
 
 .launcherSvg {
@@ -121,13 +134,6 @@
     max-width 0.32s var(--ease-out),
     opacity 0.24s var(--ease-out),
     margin-left 0.28s var(--ease-out);
-}
-
-.aiLauncher:hover .launcherExpand,
-.aiLauncher:focus-visible .launcherExpand {
-  max-width: 190px;
-  opacity: 1;
-  margin-left: 10px;
 }
 
 .launcherText {
@@ -182,6 +188,7 @@
   width: 100%;
   max-width: 640px;
   max-height: min(82vh, 660px);
+  max-height: min(82dvh, 660px);
   display: flex;
   flex-direction: column;
   overflow: hidden;
@@ -619,17 +626,46 @@
   filter: brightness(1.1);
 }
 
+@media (max-width: 768px) {
+  .clearChatBtn,
+  .closeBtn,
+  .quickChip,
+  .aiActionBtn {
+    min-height: 34px;
+  }
+
+  .promptChip {
+    min-height: 40px;
+  }
+
+  .input {
+    font-size: 16px;
+  }
+}
+
 @media (max-width: 600px) {
   .aiLauncher {
     left: 14px;
-    bottom: 68px;
+    bottom: calc(68px + env(safe-area-inset-bottom, 0px));
     height: 44px;
-  }
-  .aiLauncher:hover,
-  .aiLauncher:focus-visible {
-    padding-right: 5px;
   }
   .launcherExpand {
     display: none;
+  }
+  .backdrop {
+    padding: 0.75rem;
+  }
+  .panel {
+    max-height: 86dvh;
+    border-radius: 18px;
+  }
+  .header {
+    padding: 0.75rem 0.9rem;
+  }
+  .body {
+    padding: 0.85rem 0.9rem;
+  }
+  .inputBar {
+    padding: 0.65rem 0.75rem;
   }
 }

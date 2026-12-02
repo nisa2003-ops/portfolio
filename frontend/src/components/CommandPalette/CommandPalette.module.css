@@ -28,6 +28,7 @@
   width: 100%;
   max-width: 660px;
   max-height: min(78vh, 620px);
+  max-height: min(78dvh, 620px);
   display: flex;
   flex-direction: column;
   overflow: hidden;
@@ -383,13 +384,33 @@
   color: var(--text-dim);
 }
 
+@media (max-width: 768px) {
+  .escBtn {
+    min-height: 32px;
+  }
+
+  .clearBtn {
+    width: 28px;
+    height: 28px;
+    min-height: 28px;
+  }
+
+  .input {
+    font-size: 16px;
+  }
+}
+
 @media (max-width: 600px) {
   .tabHint,
   .footerBrand {
     display: none;
   }
+  .backdrop {
+    padding: 1rem 0.75rem 0.75rem;
+  }
   .palette {
-    max-height: 84vh;
+    max-height: 84dvh;
+    border-radius: 18px;
   }
 }
 
@@ -397,7 +418,7 @@
 .leftLauncher {
   position: fixed;
   left: 22px;
-  bottom: 24px;
+  bottom: calc(24px + env(safe-area-inset-bottom, 0px));
   z-index: 95;
   display: inline-flex;
   align-items: center;
@@ -421,15 +442,38 @@
   overflow: hidden;
 }
 
-.leftLauncher:hover,
-.leftLauncher:focus-visible {
-  transform: translateY(-2px);
-  padding-right: 14px;
-  border-color: rgba(139, 92, 246, 0.68);
-  box-shadow:
-    0 14px 34px rgba(0, 0, 0, 0.45),
-    0 0 30px rgba(139, 92, 246, 0.42);
-  outline: none;
+.leftLauncher:active {
+  transform: scale(0.95);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .leftLauncher:hover,
+  .leftLauncher:focus-visible {
+    transform: translateY(-2px);
+    padding-right: 14px;
+    border-color: rgba(139, 92, 246, 0.68);
+    box-shadow:
+      0 14px 34px rgba(0, 0, 0, 0.45),
+      0 0 30px rgba(139, 92, 246, 0.42);
+    outline: none;
+  }
+
+  .leftLauncher:hover .launcherGlow,
+  .leftLauncher:focus-visible .launcherGlow {
+    opacity: 1;
+  }
+
+  .leftLauncher:hover .launcherIconWrap,
+  .leftLauncher:focus-visible .launcherIconWrap {
+    transform: rotate(90deg) scale(1.06);
+  }
+
+  .leftLauncher:hover .launcherExpand,
+  .leftLauncher:focus-visible .launcherExpand {
+    max-width: 210px;
+    opacity: 1;
+    margin-left: 10px;
+  }
 }
 
 :global([data-theme="light"]) .leftLauncher {
@@ -440,12 +484,14 @@
     0 0 18px rgba(124, 58, 237, 0.14);
 }
 
-:global([data-theme="light"]) .leftLauncher:hover,
-:global([data-theme="light"]) .leftLauncher:focus-visible {
-  border-color: rgba(124, 58, 237, 0.6);
-  box-shadow:
-    0 14px 30px rgba(38, 42, 64, 0.18),
-    0 0 26px rgba(124, 58, 237, 0.25);
+@media (hover: hover) and (pointer: fine) {
+  :global([data-theme="light"]) .leftLauncher:hover,
+  :global([data-theme="light"]) .leftLauncher:focus-visible {
+    border-color: rgba(124, 58, 237, 0.6);
+    box-shadow:
+      0 14px 30px rgba(38, 42, 64, 0.18),
+      0 0 26px rgba(124, 58, 237, 0.25);
+  }
 }
 
 .launcherGlow {
@@ -455,11 +501,6 @@
   opacity: 0;
   transition: opacity 0.28s var(--ease-out);
   pointer-events: none;
-}
-
-.leftLauncher:hover .launcherGlow,
-.leftLauncher:focus-visible .launcherGlow {
-  opacity: 1;
 }
 
 .launcherIconWrap {
@@ -479,11 +520,6 @@
 :global([data-theme="light"]) .launcherIconWrap {
   background: linear-gradient(135deg, rgba(124, 58, 237, 0.14), rgba(14, 165, 233, 0.12));
   color: #6d28d9;
-}
-
-.leftLauncher:hover .launcherIconWrap,
-.leftLauncher:focus-visible .launcherIconWrap {
-  transform: rotate(90deg) scale(1.06);
 }
 
 .launcherSvg {
@@ -517,13 +553,6 @@
     margin-left 0.28s var(--ease-out);
 }
 
-.leftLauncher:hover .launcherExpand,
-.leftLauncher:focus-visible .launcherExpand {
-  max-width: 210px;
-  opacity: 1;
-  margin-left: 10px;
-}
-
 .launcherText {
   font-family: var(--font-sans);
   font-size: 0.8rem;
@@ -545,12 +574,8 @@
 @media (max-width: 600px) {
   .leftLauncher {
     left: 14px;
-    bottom: 16px;
+    bottom: calc(16px + env(safe-area-inset-bottom, 0px));
     height: 44px;
-  }
-  .leftLauncher:hover,
-  .leftLauncher:focus-visible {
-    padding-right: 5px;
   }
   .launcherExpand {
     display: none;
