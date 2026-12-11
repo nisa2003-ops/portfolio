@@ -7,50 +7,94 @@ import styles from "./Certifications.module.css";
 
 export default function Certifications() {
   const [activeFilter, setActiveFilter] = useState("all");
-  const [showAll, setShowAll] = useState(false);
   const [selectedCert, setSelectedCert] = useState(null);
   const [isModalOpen, setIsModalOpen] = useState(false);
   const { triggerTapHaptic } = useHaptics();
 
-  // Dynamic Metrics & Counts derived automatically from CERTIFICATIONS
-  const totalCount = CERTIFICATIONS.length;
-  const awsCount = CERTIFICATIONS.filter((c) => c.category === "aws").length;
-  const ciscoCount = CERTIFICATIONS.filter((c) => c.category === "cisco").length;
-  const linuxK8sCount = CERTIFICATIONS.filter((c) => c.category === "linux-k8s").length;
-  const platformCount = CERTIFICATIONS.filter((c) => c.category === "platform" || c.category === "gitops").length;
-
-  const categories = [
-    { id: "all", label: "All Credentials", count: totalCount },
-    { id: "aws", label: "☁️ AWS Cloud", count: awsCount },
-    { id: "cisco", label: "🌐 Cisco Networking", count: ciscoCount },
-    { id: "linux-k8s", label: "🐧 Linux & Kubernetes", count: linuxK8sCount },
-    ...(platformCount > 0
-      ? [{ id: "platform", label: "⚙️ Platform & GitOps", count: platformCount }]
-      : []),
-  ];
-
-  const priority = ["cert-11", "cert-10", "cert-9", "cert-8", "cert-5", "cert-3", "cert-4", "cert-1", "cert-2"];
+  const priority = ["cert-12", "cert-11", "cert-10", "cert-9", "cert-8", "cert-5", "cert-3", "cert-4", "cert-1", "cert-2"];
   const rank = (id) => (priority.includes(id) ? priority.indexOf(id) : priority.length);
   const ordered = [...CERTIFICATIONS].sort((a, b) => rank(a.id) - rank(b.id));
 
-  const filteredCerts =
-    activeFilter === "all"
-      ? ordered
-      : ordered.filter((cert) =>
-          activeFilter === "platform"
-            ? cert.category === "platform" || cert.category === "gitops"
-            : cert.category === activeFilter
-        );
+  const issuerGroups = [
+    {
+      id: "aws",
+      label: "AWS",
+      fullName: "Amazon Web Services (AWS)",
+      logo: "/certifications/aws.svg",
+      logoBackground: "#ffffff",
+      accentColor: "#f59e0b",
+      statClass: styles.statCountAmber,
+      statLabel: "AWS",
+      match: (c) => c.issuerShort === "AWS",
+    },
+    {
+      id: "kodekloud",
+      label: "KodeKloud",
+      fullName: "KodeKloud Engineer",
+      logo: "/certifications/kodekloud.svg",
+      logoBackground: "#111827",
+      accentColor: "#10b981",
+      statClass: styles.statCountEmerald,
+      statLabel: "KodeKloud",
+      match: (c) => c.issuerShort === "KodeKloud",
+    },
+    {
+      id: "cisco",
+      label: "Cisco",
+      fullName: "Cisco Networking Academy",
+      logo: "/certifications/cisco.svg",
+      logoBackground: "#ffffff",
+      accentColor: "#00bceb",
+      statClass: styles.statCountCyan,
+      statLabel: "Cisco",
+      match: (c) => c.issuerShort === "Cisco",
+    },
+    {
+      id: "linux-foundation",
+      label: "Linux Foundation",
+      fullName: "The Linux Foundation",
+      logo: "/certifications/linuxfoundation.svg",
+      logoBackground: "#ffffff",
+      accentColor: "#0091ff",
+      statClass: styles.statCountCyan,
+      statLabel: "Linux Foundation",
+      match: (c) => c.issuerShort === "Linux Foundation",
+    },
+    {
+      id: "platform-engineering",
+      label: "Platform Engineering",
+      fullName: "PlatformEngineering.org",
+      logo: "/certifications/platformengineering.svg",
+      logoBackground: "#1e1b4b",
+      accentColor: "#ef4444",
+      statClass: styles.statCountRed,
+      statLabel: "Platform Eng",
+      match: (c) => c.issuerShort === "Platform Eng",
+    },
+  ].map((group) => ({
+    ...group,
+    certs: ordered.filter(group.match),
+  })).filter((group) => group.certs.length > 0);
 
-  const visibleCerts =
-    activeFilter === "all" && !showAll
-      ? filteredCerts.slice(0, 6)
-      : filteredCerts;
+  const totalCount = CERTIFICATIONS.length;
+
+  const categories = [
+    { id: "all", label: "All Credentials", count: totalCount },
+    ...issuerGroups.map((group) => ({
+      id: group.id,
+      label: group.label,
+      count: group.certs.length,
+    })),
+  ];
+
+  const visibleGroups =
+    activeFilter === "all"
+      ? issuerGroups
+      : issuerGroups.filter((group) => group.id === activeFilter);
 
   const handleFilterChange = (categoryId) => {
     triggerTapHaptic();
     setActiveFilter(categoryId);
-    setShowAll(false);
   };
 
   const handleOpenModal = (cert) => {
@@ -93,30 +137,15 @@ export default function Certifications() {
               </span>
               <span className={styles.statName}>Registry Verified</span>
             </div>
-            <div className={styles.statDivider} />
-            <div className={`${styles.statChip} ${styles.statChipVendor}`}>
-              <span className={styles.statCountAmber}>{awsCount}x</span>
-              <span className={styles.statName}>AWS Badges</span>
-            </div>
-            <div className={styles.statDivider} />
-            <div className={`${styles.statChip} ${styles.statChipVendor}`}>
-              <span className={styles.statCountCyan}>{ciscoCount}x</span>
-              <span className={styles.statName}>Cisco Certs</span>
-            </div>
-            <div className={styles.statDivider} />
-            <div className={`${styles.statChip} ${styles.statChipVendor}`}>
-              <span className={styles.statCountEmerald}>{linuxK8sCount}x</span>
-              <span className={styles.statName}>Linux &amp; K8s</span>
-            </div>
-            {platformCount > 0 && (
-              <>
+            {issuerGroups.map((group) => (
+              <div key={group.id} style={{ display: "contents" }}>
                 <div className={styles.statDivider} />
                 <div className={`${styles.statChip} ${styles.statChipVendor}`}>
-                  <span className={styles.statCountCyan}>{platformCount}x</span>
-                  <span className={styles.statName}>GitOps</span>
+                  <span className={group.statClass}>{group.certs.length}x</span>
+                  <span className={styles.statName}>{group.statLabel}</span>
                 </div>
-              </>
-            )}
+              </div>
+            ))}
           </div>
         </FadeIn>
 
@@ -139,122 +168,136 @@ export default function Certifications() {
           </div>
         </FadeIn>
 
-        {/* ── BENTO CREDENTIALS GRID ── */}
-        <div className={styles.grid}>
-          {visibleCerts.map((cert, i) => (
-            <FadeIn key={cert.id} delay={0.05 * i}>
-              <article
-                className={styles.card}
-                data-spotlight="true"
-                style={{
-                  "--cert-accent": cert.accentColor || "#38bdf8",
-                }}
-                onClick={() => handleOpenModal(cert)}
-              >
-                {/* Brand Aura Edge Highlight */}
-                <div className={styles.cardGlowBorder} />
-
-                {/* Top Card Bar: Logo + Issuer Tag + Verified Pill */}
-                <div className={styles.top}>
-                  <div className={styles.logoWrap}>
+        {/* ── ISSUER-SEPARATED CREDENTIALS SECTIONS ── */}
+        <div className={styles.issuerSections}>
+          {visibleGroups.map((group) => (
+            <div key={group.id} className={styles.issuerSection}>
+              <FadeIn>
+                <div className={styles.issuerSectionHeader}>
+                  <div className={styles.issuerTitleGroup}>
                     <span
-                      className={styles.iconBox}
-                      style={{ background: cert.logoBackground || "#ffffff" }}
+                      className={styles.issuerSectionIconBox}
+                      style={{ background: group.logoBackground }}
                     >
                       <img
-                        className={styles.logo}
-                        src={cert.logo}
-                        alt={cert.logoAlt || cert.title}
+                        src={group.logo}
+                        alt={group.fullName}
+                        className={styles.issuerSectionLogo}
                         loading="lazy"
                       />
                     </span>
-                    <span className={styles.issuerShortTag}>{cert.issuerShort || cert.platform}</span>
+                    <div className={styles.issuerTitleText}>
+                      <h3 className={styles.issuerSectionTitle}>{group.fullName}</h3>
+                    </div>
                   </div>
-
-                  <span className={styles.verifiedChip}>
-                    <span className={styles.pulseGreenDot} />
-                    {cert.verificationType?.includes("Credly")
-                      ? "Credly"
-                      : cert.verificationType?.includes("Virtualbadge")
-                        ? "Virtualbadge"
-                        : cert.issuerShort || "Verified"}
+                  <div className={styles.issuerSectionLine} />
+                  <span
+                    className={styles.issuerSectionCount}
+                    style={{ "--issuer-accent": group.accentColor }}
+                  >
+                    {group.certs.length} {group.certs.length === 1 ? "Certificate" : "Certificates"}
                   </span>
                 </div>
+              </FadeIn>
 
-                {/* Certificate Title */}
-                <h3 className={styles.title}>{cert.title}</h3>
-
-                {/* Competency Skill Tags */}
-                {cert.skills && (
-                  <div className={styles.skillTagsRow}>
-                    {cert.skills.slice(0, 3).map((skill) => (
-                      <span key={skill} className={styles.skillTag}>
-                        {skill}
-                      </span>
-                    ))}
-                    {cert.skills.length > 3 && (
-                      <span className={styles.skillTagMore}>+{cert.skills.length - 3}</span>
-                    )}
-                  </div>
-                )}
-
-                {/* Bottom Card Bar: Date + Interactive Actions */}
-                <div className={styles.bottom}>
-                  <span className={styles.date}>{cert.date}</span>
-
-                  <div className={styles.cardActionsRow}>
-                    <button
-                      type="button"
-                      className={styles.inspectBtn}
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        handleOpenModal(cert);
+              <div className={styles.grid}>
+                {group.certs.map((cert, i) => (
+                  <FadeIn key={cert.id} delay={0.05 * i}>
+                    <article
+                      className={styles.card}
+                      data-spotlight="true"
+                      style={{
+                        "--cert-accent": cert.accentColor || "#38bdf8",
                       }}
-                      title="Inspect Credential"
+                      onClick={() => handleOpenModal(cert)}
                     >
-                      Inspect
-                    </button>
+                      {/* Brand Aura Edge Highlight */}
+                      <div className={styles.cardGlowBorder} />
 
-                    <a
-                      href={cert.credentialUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className={styles.directVerifyBtn}
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        triggerTapHaptic();
-                      }}
-                      title="Verify Official Credential in New Tab"
-                      aria-label={`Verify ${cert.title}`}
-                    >
-                      ↗
-                    </a>
-                  </div>
-                </div>
-              </article>
-            </FadeIn>
+                      {/* Top Card Bar: Logo + Issuer Tag + Verified Pill */}
+                      <div className={styles.top}>
+                        <div className={styles.logoWrap}>
+                          <span
+                            className={styles.iconBox}
+                            style={{ background: cert.logoBackground || "#ffffff" }}
+                          >
+                            <img
+                              className={styles.logo}
+                              src={cert.logo}
+                              alt={cert.logoAlt || cert.title}
+                              loading="lazy"
+                            />
+                          </span>
+                          <span className={styles.issuerShortTag}>{cert.issuerShort || cert.platform}</span>
+                        </div>
+
+                        <span className={styles.verifiedChip}>
+                          <span className={styles.pulseGreenDot} />
+                          {cert.verificationType?.includes("Credly")
+                            ? "Credly"
+                            : cert.verificationType?.includes("Virtualbadge")
+                              ? "Virtualbadge"
+                              : cert.issuerShort || "Verified"}
+                        </span>
+                      </div>
+
+                      {/* Certificate Title */}
+                      <h3 className={styles.title}>{cert.title}</h3>
+
+                      {/* Competency Skill Tags */}
+                      {cert.skills && (
+                        <div className={styles.skillTagsRow}>
+                          {cert.skills.slice(0, 3).map((skill) => (
+                            <span key={skill} className={styles.skillTag}>
+                              {skill}
+                            </span>
+                          ))}
+                          {cert.skills.length > 3 && (
+                            <span className={styles.skillTagMore}>+{cert.skills.length - 3}</span>
+                          )}
+                        </div>
+                      )}
+
+                      {/* Bottom Card Bar: Date + Interactive Actions */}
+                      <div className={styles.bottom}>
+                        <span className={styles.date}>{cert.date}</span>
+
+                        <div className={styles.cardActionsRow}>
+                          <button
+                            type="button"
+                            className={styles.inspectBtn}
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              handleOpenModal(cert);
+                            }}
+                            title="Inspect Credential"
+                          >
+                            Inspect
+                          </button>
+
+                          <a
+                            href={cert.credentialUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className={styles.directVerifyBtn}
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              triggerTapHaptic();
+                            }}
+                            title="Verify Official Credential in New Tab"
+                            aria-label={`Verify ${cert.title}`}
+                          >
+                            ↗
+                          </a>
+                        </div>
+                      </div>
+                    </article>
+                  </FadeIn>
+                ))}
+              </div>
+            </div>
           ))}
         </div>
-
-        {/* ── SHOW ALL / SHOW FEWER TOGGLE (For "All" Section) ── */}
-        {activeFilter === "all" && filteredCerts.length > 6 && (
-          <FadeIn delay={0.1}>
-            <div className={styles.viewAllWrapper}>
-              <button
-                type="button"
-                className={styles.viewAllBtn}
-                onClick={() => {
-                  triggerTapHaptic();
-                  setShowAll((prev) => !prev);
-                }}
-                aria-expanded={showAll}
-              >
-                <span>{showAll ? "Show Fewer Certifications" : `View All Certifications (${filteredCerts.length})`}</span>
-                <span className={styles.viewAllIcon}>{showAll ? "↑" : "↓"}</span>
-              </button>
-            </div>
-          </FadeIn>
-        )}
       </div>
 
       {/* ── HIGH-FIDELITY CREDENTIAL MODAL (Concept 2 Integration) ── */}

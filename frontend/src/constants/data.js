@@ -354,6 +354,23 @@ export const EDUCATION = [
 
 export const CERTIFICATIONS = [
   {
+    id: "cert-12",
+    title: "Git - Level 1",
+    platform: "KodeKloud Engineer",
+    issuerShort: "KodeKloud",
+    category: "platform",
+    date: "December 2026",
+    credentialUrl: "https://engineer.kodekloud.com/certificate-verification/7970fc5d-ca65-453a-a24c-41b0fa005fd0",
+    credentialId: "7970fc5d-Ca65-453a-A24c-41b0fa005fd0",
+    verificationType: "KodeKloud Verified",
+    logo: "/certifications/kodekloud.svg",
+    logoAlt: "KodeKloud Engineer logo",
+    logoBackground: "#111827",
+    accentColor: "#10b981",
+    skills: ["Git", "Version Control", "Branching & Merging", "Repository Management", "Hands-on Troubleshooting"],
+    summary: "Hands-on engineering certificate validating practical competence in Git version control, repository initialization, branching, merging, and resolving live evaluated Git engineering tasks.",
+  },
+  {
     id: "cert-11",
     title: "GitOps for Platform Engineering",
     platform: "PlatformEngineering.org",
