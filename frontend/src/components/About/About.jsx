@@ -1,9 +1,10 @@
+import { memo } from "react";
 import FadeIn from "../FadeIn";
 import { OWNER } from "../../constants/data";
 import EngineeringHighlights from "./EngineeringHighlights";
 import styles from "./About.module.css";
 
-export default function About() {
+function About() {
   return (
     <section id="about" className={styles.section}>
       <div className="section-inner">
@@ -35,3 +36,5 @@ export default function About() {
     </section>
   );
 }
+
+export default memo(About);

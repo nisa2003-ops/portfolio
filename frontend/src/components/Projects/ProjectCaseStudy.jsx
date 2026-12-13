@@ -1,12 +1,27 @@
+import { lazy, Suspense } from "react";
 import { PROJECTS } from "../../constants/data";
 import { useHaptics } from "../../hooks/useHaptics";
-import LankaMicroJobDetail from "./LankaMicroJobDetail";
-import CloudOpsPlatformDetail from "./CloudOpsPlatformDetail";
-import DengueRiskDetail from "./DengueRiskDetail";
-import LankaTopologyVisual from "./visuals/LankaTopologyVisual";
-import CloudOpsBlueprintVisual from "./visuals/CloudOpsBlueprintVisual";
-import DengueMlopsVisual from "./visuals/DengueMlopsVisual";
 import styles from "./ProjectCaseStudy.module.css";
+
+const LankaMicroJobDetail = lazy(() => import("./LankaMicroJobDetail"));
+const CloudOpsPlatformDetail = lazy(() => import("./CloudOpsPlatformDetail"));
+const DengueRiskDetail = lazy(() => import("./DengueRiskDetail"));
+const LankaTopologyVisual = lazy(() => import("./visuals/LankaTopologyVisual"));
+const CloudOpsBlueprintVisual = lazy(() => import("./visuals/CloudOpsBlueprintVisual"));
+const DengueMlopsVisual = lazy(() => import("./visuals/DengueMlopsVisual"));
+
+function CaseStudyFallback() {
+  return (
+    <section className={styles.section} aria-busy="true">
+      <div className="section-inner">
+        <div className={styles.notFoundCard}>
+          <p className={styles.eyebrow}>Loading Project Details</p>
+          <p className={styles.tagline}>Preparing architecture view and verification metrics...</p>
+        </div>
+      </div>
+    </section>
+  );
+}
 
 const CASE_STUDY_SLUGS = [
   "lanka-microjob",
@@ -81,31 +96,37 @@ export default function ProjectCaseStudy({
 
   if (slug === "lanka-microjob") {
     return (
-      <LankaMicroJobDetail
-        onBackToProjects={onBackToProjects}
-        onNavigateCaseStudy={onNavigateCaseStudy}
-        onOpenArchitecture={onOpenArchitecture}
-      />
+      <Suspense fallback={<CaseStudyFallback />}>
+        <LankaMicroJobDetail
+          onBackToProjects={onBackToProjects}
+          onNavigateCaseStudy={onNavigateCaseStudy}
+          onOpenArchitecture={onOpenArchitecture}
+        />
+      </Suspense>
     );
   }
 
   if (slug === "cloudops-platform") {
     return (
-      <CloudOpsPlatformDetail
-        onBackToProjects={onBackToProjects}
-        onNavigateCaseStudy={onNavigateCaseStudy}
-        onOpenArchitecture={onOpenArchitecture}
-      />
+      <Suspense fallback={<CaseStudyFallback />}>
+        <CloudOpsPlatformDetail
+          onBackToProjects={onBackToProjects}
+          onNavigateCaseStudy={onNavigateCaseStudy}
+          onOpenArchitecture={onOpenArchitecture}
+        />
+      </Suspense>
     );
   }
 
   if (slug === "dengue-risk-mlops") {
     return (
-      <DengueRiskDetail
-        onBackToProjects={onBackToProjects}
-        onNavigateCaseStudy={onNavigateCaseStudy}
-        onOpenArchitecture={onOpenArchitecture}
-      />
+      <Suspense fallback={<CaseStudyFallback />}>
+        <DengueRiskDetail
+          onBackToProjects={onBackToProjects}
+          onNavigateCaseStudy={onNavigateCaseStudy}
+          onOpenArchitecture={onOpenArchitecture}
+        />
+      </Suspense>
     );
   }
 
@@ -168,23 +189,29 @@ export default function ProjectCaseStudy({
   const renderArchitectureVisual = () => {
     if (project.slug === "lanka-microjob") {
       return (
-        <LankaTopologyVisual
-          onExpandArchitecture={() => onOpenArchitecture?.("lanka-microjob")}
-        />
+        <Suspense fallback={null}>
+          <LankaTopologyVisual
+            onExpandArchitecture={() => onOpenArchitecture?.("lanka-microjob")}
+          />
+        </Suspense>
       );
     }
     if (project.slug === "cloudops-platform") {
       return (
-        <CloudOpsBlueprintVisual
-          onExpandArchitecture={() => onOpenArchitecture?.("cloudops-platform")}
-        />
+        <Suspense fallback={null}>
+          <CloudOpsBlueprintVisual
+            onExpandArchitecture={() => onOpenArchitecture?.("cloudops-platform")}
+          />
+        </Suspense>
       );
     }
     if (project.slug === "dengue-risk-mlops") {
       return (
-        <DengueMlopsVisual
-          onExpandArchitecture={() => onOpenArchitecture?.("dengue-risk-mlops")}
-        />
+        <Suspense fallback={null}>
+          <DengueMlopsVisual
+            onExpandArchitecture={() => onOpenArchitecture?.("dengue-risk-mlops")}
+          />
+        </Suspense>
       );
     }
     return null;
@@ -219,7 +246,7 @@ export default function ProjectCaseStudy({
           <h1 id="case-study-title" className={styles.title}>
             {project.title}
           </h1>
-          <p className={styles.tagline}>{project.subtitle} — {project.problemStatement}</p>
+          <p className={styles.tagline}>{project.subtitle} - {project.problemStatement}</p>
         </header>
 
         {/* Section 1: Project Overview (2-Column Split matching reference layout) */}

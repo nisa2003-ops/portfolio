@@ -1,23 +1,32 @@
 import { useState, useEffect } from "react";
 import styles from "./EvidencePreview.module.css";
 
+function toWebp(src) {
+  return src ? src.replace(/\.(png|jpe?g)$/i, ".webp") : "";
+}
+
 export function EvidenceThumb({ src, alt, pathLabel, onLoaded }) {
   const [status, setStatus] = useState("loading"); // loading | loaded | error
+  const webpSrc = toWebp(src);
 
   return (
     <div className={styles.thumbFrame}>
       {src && status !== "error" && (
-        <img
-          src={src}
-          alt={alt}
-          loading="lazy"
-          className={`${styles.thumbImg} ${status === "loaded" ? styles.thumbImgVisible : styles.thumbImgHidden}`}
-          onLoad={() => {
-            setStatus("loaded");
-            onLoaded?.(src);
-          }}
-          onError={() => setStatus("error")}
-        />
+        <picture className={styles.thumbPicture}>
+          {webpSrc && webpSrc !== src && <source srcSet={webpSrc} type="image/webp" />}
+          <img
+            src={src}
+            alt={alt}
+            loading="lazy"
+            decoding="async"
+            className={`${styles.thumbImg} ${status === "loaded" ? styles.thumbImgVisible : styles.thumbImgHidden}`}
+            onLoad={() => {
+              setStatus("loaded");
+              onLoaded?.(src);
+            }}
+            onError={() => setStatus("error")}
+          />
+        </picture>
       )}
 
       {status !== "loaded" && (
@@ -39,6 +48,7 @@ export function EvidenceThumb({ src, alt, pathLabel, onLoaded }) {
 
 export function EvidenceLightbox({ item, onClose }) {
   const [imgStatus, setImgStatus] = useState("loading");
+  const webpSrc = toWebp(item?.src);
 
   useEffect(() => {
     setImgStatus("loading");
@@ -80,13 +90,17 @@ export function EvidenceLightbox({ item, onClose }) {
 
         <div className={styles.modalBody}>
           {item.src && imgStatus !== "error" && (
-            <img
-              src={item.src}
-              alt={item.title}
-              className={`${styles.modalImg} ${imgStatus === "loaded" ? styles.thumbImgVisible : styles.thumbImgHidden}`}
-              onLoad={() => setImgStatus("loaded")}
-              onError={() => setImgStatus("error")}
-            />
+            <picture className={styles.modalPicture}>
+              {webpSrc && webpSrc !== item.src && <source srcSet={webpSrc} type="image/webp" />}
+              <img
+                src={item.src}
+                alt={item.title}
+                decoding="async"
+                className={`${styles.modalImg} ${imgStatus === "loaded" ? styles.thumbImgVisible : styles.thumbImgHidden}`}
+                onLoad={() => setImgStatus("loaded")}
+                onError={() => setImgStatus("error")}
+              />
+            </picture>
           )}
 
           {imgStatus !== "loaded" && (

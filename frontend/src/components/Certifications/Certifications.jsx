@@ -1,20 +1,23 @@
-import { useState } from "react";
+import { lazy, memo, Suspense, useCallback, useMemo, useState } from "react";
 import FadeIn from "../FadeIn";
 import { CERTIFICATIONS } from "../../constants/data";
 import { useHaptics } from "../../hooks/useHaptics";
-import CertificateModal from "./CertificateModal";
 import styles from "./Certifications.module.css";
 
-export default function Certifications() {
+const CertificateModal = lazy(() => import("./CertificateModal"));
+
+function Certifications() {
   const [activeFilter, setActiveFilter] = useState("all");
   const [showAll, setShowAll] = useState(false);
   const [selectedCert, setSelectedCert] = useState(null);
   const [isModalOpen, setIsModalOpen] = useState(false);
   const { triggerTapHaptic } = useHaptics();
 
-  const priority = ["cert-12", "cert-11", "cert-10", "cert-9", "cert-8", "cert-5", "cert-3", "cert-4", "cert-1", "cert-2"];
-  const rank = (id) => (priority.includes(id) ? priority.indexOf(id) : priority.length);
-  const ordered = [...CERTIFICATIONS].sort((a, b) => rank(a.id) - rank(b.id));
+  const ordered = useMemo(() => {
+    const priority = ["cert-12", "cert-11", "cert-10", "cert-9", "cert-8", "cert-5", "cert-3", "cert-4", "cert-1", "cert-2"];
+    const rank = (id) => (priority.includes(id) ? priority.indexOf(id) : priority.length);
+    return [...CERTIFICATIONS].sort((a, b) => rank(a.id) - rank(b.id));
+  }, []);
 
   const issuerGroups = [
     {
@@ -103,9 +106,9 @@ export default function Certifications() {
     setIsModalOpen(true);
   };
 
-  const handleCloseModal = () => {
+  const handleCloseModal = useCallback(() => {
     setIsModalOpen(false);
-  };
+  }, []);
 
   const renderCertCard = (cert, i) => (
     <FadeIn key={cert.id} delay={0.05 * i}>
@@ -131,7 +134,10 @@ export default function Certifications() {
                 className={styles.logo}
                 src={cert.logo}
                 alt={cert.logoAlt || cert.title}
+                width={28}
+                height={28}
                 loading="lazy"
+                decoding="async"
               />
             </span>
             <span className={styles.issuerShortTag}>{cert.issuerShort || cert.platform}</span>
@@ -306,8 +312,11 @@ export default function Certifications() {
                         <img
                           src={group.logo}
                           alt={group.fullName}
+                          width={22}
+                          height={22}
                           className={styles.issuerSectionLogo}
                           loading="lazy"
+                          decoding="async"
                         />
                       </span>
                       <div className={styles.issuerTitleText}>
@@ -334,11 +343,17 @@ export default function Certifications() {
       </div>
 
       {/* ── HIGH-FIDELITY CREDENTIAL MODAL (Concept 2 Integration) ── */}
-      <CertificateModal
-        certificate={selectedCert}
-        isOpen={isModalOpen}
-        onClose={handleCloseModal}
-      />
+      {isModalOpen && (
+        <Suspense fallback={null}>
+          <CertificateModal
+            certificate={selectedCert}
+            isOpen={isModalOpen}
+            onClose={handleCloseModal}
+          />
+        </Suspense>
+      )}
     </section>
   );
 }
+
+export default memo(Certifications);

@@ -483,6 +483,59 @@
   border-color: #16a34a !important;
 }
 
+:global([data-theme="light"]) .viewTab,
+:global([data-theme="light"]) .resetBtn,
+:global([data-theme="light"]) .boundaryTitleBtn {
+  background: #f8fafc;
+  border-color: rgba(15, 23, 42, 0.12);
+  color: #334155;
+}
+
+:global([data-theme="light"]) .viewTab:hover,
+:global([data-theme="light"]) .resetBtn:hover {
+  color: #0f172a;
+}
+
+:global([data-theme="light"]) .viewTabActive,
+:global([data-theme="light"]) .inspectorEyebrow,
+:global([data-theme="light"]) .flowBox strong,
+:global([data-theme="light"]) .depUpLabel {
+  color: #0369a1;
+}
+
+:global([data-theme="light"]) .viewTabActive,
+:global([data-theme="light"]) .depChipUp {
+  background: #f0f9ff;
+  border-color: #7dd3fc;
+  color: #0369a1;
+}
+
+:global([data-theme="light"]) .fullscreenBtn {
+  background: #ede9fe;
+  border-color: #c4b5fd;
+  color: #6d28d9;
+}
+
+:global([data-theme="light"]) .inspectorStatus {
+  background: #fffbeb;
+  border-color: #fcd34d;
+  color: #92400e;
+}
+
+:global([data-theme="light"]) .depChipDown {
+  background: #ecfdf5;
+  border-color: #6ee7b7;
+  color: #047857;
+}
+
+:global([data-theme="light"]) .depDownLabel {
+  color: #047857;
+}
+
+:global([data-theme="light"]) .accuracyNote {
+  color: #475569;
+}
+
 /* Responsive */
 @media (max-width: 1024px) {
   .splitGrid {

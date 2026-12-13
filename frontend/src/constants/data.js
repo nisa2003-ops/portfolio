@@ -11,7 +11,7 @@ export const OWNER = {
   github: "https://github.com/nisa2003-ops",
   linkedin: "https://www.linkedin.com/in/nisadu-nimsitha-512a24348",
   bio: [
-    "I am a Computer Science undergraduate at the University of Sri Jayewardenepura focused on Cloud Engineering, DevOps automation, and computer networking. I learn best by building and verifying real deployments—from containerizing Spring Boot microservices on AWS EC2 with k3s and Amazon RDS to provisioning modular VPC networking, IAM, and compute resources with Terraform.",
+    "I am a Computer Science undergraduate at the University of Sri Jayewardenepura focused on Cloud Engineering, DevOps automation, and computer networking. I learn best by building and verifying real deployments - from containerizing Spring Boot microservices on AWS EC2 with k3s and Amazon RDS to provisioning modular VPC networking, IAM, and compute resources with Terraform.",
     "Across my projects, I focus on practical problem-solving: automating zero-secret CI/CD pipelines, securing container builds, configuring VPC security groups and API gateway routing, and validating reliability through load testing, health probes, and metrics. I continue to strengthen my foundations in Linux, networking, and site reliability engineering through hands-on labs and iterative project work.",
   ],
   resumeUrl: "/Nisadu_Nimsitha_CV.pdf",
@@ -163,7 +163,7 @@ export const LEADERSHIP = [
     period: "2026",
     link: "https://codexia-csa.vercel.app/",
     description:
-      "Contributed as an active organizing committee member, lead graphic designer, and co-web developer for CODEXIA — the premier inter-university computer science quiz competition and algorithmic challenge organized by the Computer Science Association (CSA), University of Sri Jayewardenepura. Single-handedly designed all official promotional media, while co-developing the official event web platform.",
+      "Contributed as an active organizing committee member, lead graphic designer, and co-web developer for CODEXIA - the premier inter-university computer science quiz competition and algorithmic challenge organized by the Computer Science Association (CSA), University of Sri Jayewardenepura. Single-handedly designed all official promotional media, while co-developing the official event web platform.",
     highlights: [
       "Organizing Committee & Event Coordination: Collaborated as an active organizing committee member to manage overall event logistics, guidelines, and competition tracks across various technical domains.",
       "Graphic Design & Media Production: Single-handedly designed and produced all official event visuals, including promotional flyers, formal invitations, and participant/winner certificates.",
@@ -188,7 +188,7 @@ export const LEADERSHIP = [
     period: "2026",
     link: "https://www.sathsaradahana.live/",
     description:
-      "Contributed as a member of the web development team to build and launch the official web platform for Sathsara Dahana 2026 — the premier annual cultural concert organized by the Faculty of Applied Sciences, University of Sri Jayewardenepura.",
+      "Contributed as a member of the web development team to build and launch the official web platform for Sathsara Dahana 2026 - the premier annual cultural concert organized by the Faculty of Applied Sciences, University of Sri Jayewardenepura.",
     highlights: [
       "Collaborated with the team to develop interactive features including the retro terminal bootloader (SATHSARA_DAHANA.EXE), dynamic canvas visuals, and themed storytelling sections.",
       "Assisted in developing the live selection results portal enabling audition candidates to verify outcomes across Dancing, Singing, and Instrumental categories.",
@@ -244,7 +244,7 @@ export const PROJECTS = [
     title: "Lanka MicroJob",
     subtitle: "Distributed Microservices Marketplace & AWS k3s Deployment",
     shortDescription:
-      "Three-member team distributed job marketplace built with six Java/Spring Boot microservices behind Spring Cloud Gateway, deployed on AWS EC2 (k3s) with RDS PostgreSQL and CodePipeline CI/CD—where I led cloud/k3s deployment, CI/CD, gateway routing, k6 testing, and assigned modules.",
+      "Three-member team distributed job marketplace built with six Java/Spring Boot microservices behind Spring Cloud Gateway, deployed on AWS EC2 (k3s) with RDS PostgreSQL and CodePipeline CI/CD - where I led cloud/k3s deployment, CI/CD, gateway routing, k6 testing, and assigned modules.",
     problemStatement:
       "Connecting local workers and employers through a modular job marketplace while automating multi-service builds, gateway routing, relational persistence, and zero-downtime cloud deployments.",
     description:
@@ -397,7 +397,7 @@ export const PROJECTS = [
     problemStatement:
       "Delivering a reproducible, security-hardened AWS deployment and observability workflow using Infrastructure as Code and keyless CI/CD while eliminating unnecessary NAT Gateway cloud spend.",
     description:
-      "An individual Cloud Engineering and DevOps platform built around a containerized FastAPI service—combining modular Terraform AWS provisioning, GitHub Actions OIDC authentication, Trivy image scanning, SSM-based deployments with rollback, and Prometheus/Grafana observability.",
+      "An individual Cloud Engineering and DevOps platform built around a containerized FastAPI service - combining modular Terraform AWS provisioning, GitHub Actions OIDC authentication, Trivy image scanning, SSM-based deployments with rollback, and Prometheus/Grafana observability.",
     teamContext: {
       isTeamProject: false,
       teamSize: 1,
@@ -447,7 +447,7 @@ export const PROJECTS = [
     keyFeatures: [
       { icon: "iac", title: "Modular Terraform IaC", description: "Dedicated vpc, security_groups, iam, ecr, and ec2 modules with optional S3 and DynamoDB remote state locking." },
       { icon: "vpc", title: "Zero-NAT Dev VPC & EC2", description: "Provisions VPC networking and EC2 compute while omitting a dev NAT Gateway (~$32/mo saved) and keeping SSH port 22 closed." },
-      { icon: "oidc", title: "Keyless GitHub OIDC Auth", description: "Authenticates CI/CD pipelines to AWS via AssumeRoleWithWebIdentity—zero long-lived IAM credentials in GitHub secrets." },
+      { icon: "oidc", title: "Keyless GitHub OIDC Auth", description: "Authenticates CI/CD pipelines to AWS via AssumeRoleWithWebIdentity - zero long-lived IAM credentials in GitHub secrets." },
       { icon: "security", title: "Non-Root Docker & Trivy", description: "Two-stage python:3.11-slim image running as UID 10001 with a stdlib Python HEALTHCHECK and Trivy vulnerability gate." },
       { icon: "rollback", title: "SSM Deploy & Auto-Rollback", description: "Deploys commit-SHA ECR images via AWS SSM Run Command and automatically reverts to :previous if /health checks fail." },
       { icon: "metrics", title: "Prometheus RED & Chaos Drills", description: "Exposes /metrics, /health, and /ready (503 when unready) and validates ServiceDown, HighHttpErrorRate, and HighRequestLatencyP95." },
@@ -587,7 +587,7 @@ export const PROJECTS = [
     overviewParagraphs: [
       "Dengue Risk MLOps is an applied machine learning and experiment-tracking project focused on forecasting dengue outbreak risk from historical epidemiological case counts and weather records.",
       "Because infectious disease forecasting is inherently time-dependent, random train/test splitting introduces severe target leakage. This pipeline enforces strict chronological splits (13,150 training and 2,800 validation records), filters for complete weather intervals, and fits all feature transformations strictly on the training period.",
-      "Multiple classifiers—Logistic Regression, Random Forest, and XGBoost—are benchmarked and logged in MLflow with frozen decision thresholds and provenance artifacts (best_model_test.json) so evaluation results remain auditable and reproducible."
+      "Multiple classifiers - Logistic Regression, Random Forest, and XGBoost - are benchmarked and logged in MLflow with frozen decision thresholds and provenance artifacts (best_model_test.json) so evaluation results remain auditable and reproducible."
     ],
     keyCapabilityHighlight:
       "Leakage-Free Chronological MLOps: Enforces time-ordered splitting, complete-weather filtering, training-only transformation fitting, MLflow experiment tracking, and frozen-threshold provenance (84.37% HIGH-Risk recall).",
@@ -762,7 +762,7 @@ export const EDUCATION = [
     institution: "University of Sri Jayewardenepura",
     logo: "/education/usj-logo.png",
     logoAlt: "University of Sri Jayewardenepura emblem",
-    period: "2024 — Present",
+    period: "2024 - Present",
     location: "Nugegoda, Sri Lanka",
     studyAreas: "Computer Science · Statistics · Mathematics",
     subjectGpa: {

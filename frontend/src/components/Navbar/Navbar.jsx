@@ -1,9 +1,16 @@
-import { useState, useEffect } from "react";
+import { memo, useState, useEffect, useCallback } from "react";
 import { NAV_LINKS } from "../../constants/data";
 import { useHaptics } from "../../hooks/useHaptics";
 import styles from "./Navbar.module.css";
 
-export default function Navbar({ theme, toggleTheme, onOpenResume, onNavigateSection }) {
+function getScrollBehavior() {
+  if (typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    return "auto";
+  }
+  return "smooth";
+}
+
+function Navbar({ theme, toggleTheme, onOpenResume, onNavigateSection, isCaseStudy = false }) {
   const [active, setActive] = useState("home");
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
@@ -11,12 +18,20 @@ export default function Navbar({ theme, toggleTheme, onOpenResume, onNavigateSec
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 40);
-    window.addEventListener("scroll", onScroll);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
   useEffect(() => {
-    const sections = NAV_LINKS.map(({ id }) => document.getElementById(id));
+    if (isCaseStudy) {
+      setActive("projects");
+      return undefined;
+    }
+
+    const sections = NAV_LINKS.map(({ id }) => document.getElementById(id)).filter(Boolean);
+    if (sections.length === 0) return undefined;
+
     const obs = new IntersectionObserver(
       (entries) =>
         entries.forEach((e) => {
@@ -24,18 +39,30 @@ export default function Navbar({ theme, toggleTheme, onOpenResume, onNavigateSec
         }),
       { rootMargin: "-40% 0px -55% 0px" }
     );
-    sections.forEach((s) => s && obs.observe(s));
+    sections.forEach((s) => obs.observe(s));
     return () => obs.disconnect();
-  }, []);
+  }, [isCaseStudy]);
 
-  const scrollTo = (id) => {
-    setMenuOpen(false);
-    if (onNavigateSection) {
-      onNavigateSection(id);
-      return;
-    }
-    document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
-  };
+  useEffect(() => {
+    if (!menuOpen) return undefined;
+    const onKeyDown = (e) => {
+      if (e.key === "Escape") setMenuOpen(false);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [menuOpen]);
+
+  const scrollTo = useCallback(
+    (id) => {
+      setMenuOpen(false);
+      if (onNavigateSection) {
+        onNavigateSection(id);
+        return;
+      }
+      document.getElementById(id)?.scrollIntoView({ behavior: getScrollBehavior() });
+    },
+    [onNavigateSection]
+  );
 
   return (
     <nav className={`${styles.nav} ${scrolled ? styles.scrolled : ""}`} aria-label="Main navigation">
@@ -48,7 +75,7 @@ export default function Navbar({ theme, toggleTheme, onOpenResume, onNavigateSec
             if (onNavigateSection) {
               onNavigateSection("home");
             } else {
-              window.scrollTo({ top: 0, behavior: "smooth" });
+              window.scrollTo({ top: 0, behavior: getScrollBehavior() });
             }
           }}
           aria-label="Back to top"
@@ -115,7 +142,7 @@ export default function Navbar({ theme, toggleTheme, onOpenResume, onNavigateSec
             className={styles.hamburger}
             onClick={() => {
               triggerTapHaptic();
-              setMenuOpen(!menuOpen);
+              setMenuOpen((prev) => !prev);
             }}
             aria-label="Toggle menu"
             aria-expanded={menuOpen}
@@ -139,6 +166,7 @@ export default function Navbar({ theme, toggleTheme, onOpenResume, onNavigateSec
                 triggerTapHaptic();
                 scrollTo(id);
               }}
+              aria-current={active === id ? "page" : undefined}
             >
               {label}
             </button>
@@ -161,3 +189,5 @@ export default function Navbar({ theme, toggleTheme, onOpenResume, onNavigateSec
     </nav>
   );
 }
+
+export default memo(Navbar);

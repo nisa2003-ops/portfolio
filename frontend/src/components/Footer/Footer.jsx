@@ -1,7 +1,8 @@
+import { memo } from "react";
 import { OWNER } from "../../constants/data";
 import styles from "./Footer.module.css";
 
-export default function Footer() {
+function Footer() {
   return (
     <footer className={styles.footer}>
       <div className={styles.inner}>
@@ -10,7 +11,7 @@ export default function Footer() {
         </span>
 
         <span className={styles.copy}>
-          © {new Date().getFullYear()} {OWNER.name} — Designed &amp; built with care
+          © {new Date().getFullYear()} {OWNER.name} - Designed &amp; built with care
         </span>
 
         <div className={styles.links}>
@@ -34,3 +35,5 @@ export default function Footer() {
     </footer>
   );
 }
+
+export default memo(Footer);

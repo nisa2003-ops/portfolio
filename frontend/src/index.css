@@ -1,8 +1,7 @@
 /* ── Aurora Glass — Concept C ── */
-@import url("https://fonts.googleapis.com/css2?family=Allura&family=Geist+Mono:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Outfit:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Sora:wght@400;600;700&family=Space+Grotesk:wght@500;600;700&family=Syne:wght@600;700;800&display=swap");
-@import url("https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/devicon.min.css");
 
 :root {
+  color-scheme: dark;
   --bg: #070A14;
   --bg-2: #0C1020;
   --surface: rgba(255, 255, 255, 0.045);
@@ -20,19 +19,20 @@
   --accent-dim: rgba(139, 92, 246, 0.12);
   
   --text: #E8ECF7;
+  --text-main: var(--text);
   --text-muted: #AAB2C8;
   --text-dim: #858DA8;
-  --text-ghost: #3D4461;
+  --text-ghost: #6C7699;
   
-  --font-serif: "Sora", "Inter", system-ui, sans-serif;
-  --font-display: "Sora", "Inter", system-ui, sans-serif;
-  --font-mono: "Geist Mono", "JetBrains Mono", monospace;
-  --font-sans: "Inter", system-ui, sans-serif;
+  --font-serif: "Plus Jakarta Sans", "Inter", system-ui, -apple-system, sans-serif;
+  --font-display: "Plus Jakarta Sans", "Inter", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
 
   /* Project Cards Specific Typography Tokens */
-  --project-font-title: "Sora", "Inter", system-ui, sans-serif;
-  --project-font-mono: "JetBrains Mono", "Geist Mono", monospace;
-  --project-font-body: "Inter", system-ui, sans-serif;
+  --project-font-title: "Plus Jakarta Sans", "Inter", system-ui, -apple-system, sans-serif;
+  --project-font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --project-font-body: "Inter", system-ui, -apple-system, sans-serif;
   
   --ease: cubic-bezier(0.4, 0, 0.2, 1);
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
@@ -50,19 +50,21 @@
 }
 
 [data-theme="light"] {
-  --bg: #F8F9FF;
+  color-scheme: light;
+  --bg: #F8FAFC;
   --bg-2: #FFFFFF;
-  --surface: rgba(255, 255, 255, 0.75);
-  --surface-2: rgba(255, 255, 255, 0.92);
-  --surface-hover: rgba(255, 255, 255, 0.95);
-  --border: rgba(0, 0, 0, 0.06);
-  --border-soft: rgba(0, 0, 0, 0.04);
-  --border-strong: rgba(0, 0, 0, 0.10);
+  --surface: rgba(255, 255, 255, 0.88);
+  --surface-2: rgba(255, 255, 255, 0.96);
+  --surface-hover: #FFFFFF;
+  --border: rgba(15, 23, 42, 0.08);
+  --border-soft: rgba(15, 23, 42, 0.05);
+  --border-strong: rgba(15, 23, 42, 0.14);
 
-  --text: #0F1222;
-  --text-muted: #475069;
-  --text-dim: #545D78;
-  --text-ghost: #8E96AB;
+  --text: #0F172A;
+  --text-main: var(--text);
+  --text-muted: #475569;
+  --text-dim: #64748B;
+  --text-ghost: #64748B;
 
   --gold: #7C3AED;
   --accent: #7C3AED;
@@ -104,10 +106,33 @@ body {
   background: var(--bg);
   color: var(--text);
   font-family: var(--font-sans);
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
   -webkit-font-smoothing: antialiased;
-  overflow-x: hidden;
+  -moz-osx-font-smoothing: grayscale;
   position: relative;
   min-height: 100vh;
+}
+
+.skip-link {
+  position: fixed;
+  top: -100px;
+  left: 16px;
+  z-index: 10000;
+  padding: 10px 16px;
+  border-radius: 9999px;
+  background: var(--bg-2);
+  color: var(--text);
+  border: 2px solid #A78BFA;
+  font-family: var(--font-sans);
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-decoration: none;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+  transition: top 0.15s ease;
+}
+
+.skip-link:focus-visible {
+  top: 16px;
 }
 
 /* ── Aurora Background — CLEAR version ── */
@@ -187,6 +212,7 @@ section {
   height: 6px;
   border-radius: 50%;
   background: var(--accent);
+  flex-shrink: 0;
 }
 
 /* Slightly tighten the transitions from toolkit through contact. */

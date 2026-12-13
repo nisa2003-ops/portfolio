@@ -1,6 +1,7 @@
+import { memo } from "react";
 import { useInView } from "../hooks/useInView";
 
-export default function FadeIn({ children, delay = 0, style = {}, className = "" }) {
+function FadeIn({ children, delay = 0, style = {}, className = "" }) {
   const [ref, visible] = useInView();
   return (
     <div
@@ -12,3 +13,5 @@ export default function FadeIn({ children, delay = 0, style = {}, className = ""
     </div>
   );
 }
+
+export default memo(FadeIn);

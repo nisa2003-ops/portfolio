@@ -1238,6 +1238,7 @@
 :global([data-theme="light"]) .stageChip,
 :global([data-theme="light"]) .stageDetailCard,
 :global([data-theme="light"]) .securityCard,
+:global([data-theme="light"]) .accordionCard,
 :global([data-theme="light"]) .testCategoryCard,
 :global([data-theme="light"]) .challengeCard,
 :global([data-theme="light"]) .costStat,
@@ -1247,12 +1248,24 @@
 :global([data-theme="light"]) .navCard,
 :global([data-theme="light"]) .lightboxModal {
   background: #ffffff;
-  border-color: rgba(15, 23, 42, 0.1);
+  border-color: rgba(15, 23, 42, 0.11);
+  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
 }
 
 :global([data-theme="light"]) .tocBar {
   background: rgba(255, 255, 255, 0.94);
   border-color: rgba(15, 23, 42, 0.12);
+}
+
+:global([data-theme="light"]) .tocBtn:hover {
+  color: #0f172a;
+  background: rgba(15, 23, 42, 0.05);
+}
+
+:global([data-theme="light"]) .tocBtnActive {
+  background: #e0f2fe !important;
+  border-color: #7dd3fc !important;
+  color: #0369a1 !important;
 }
 
 :global([data-theme="light"]) .heroTitle,
@@ -1263,6 +1276,7 @@
 :global([data-theme="light"]) .stageChipName,
 :global([data-theme="light"]) .stageDetailTitle,
 :global([data-theme="light"]) .securityTitle,
+:global([data-theme="light"]) .accordionTitle,
 :global([data-theme="light"]) .testCatTitle,
 :global([data-theme="light"]) .testItemName,
 :global([data-theme="light"]) .challengeTitle,
@@ -1276,6 +1290,8 @@
 :global([data-theme="light"]) .infoText,
 :global([data-theme="light"]) .objList li,
 :global([data-theme="light"]) .featureDesc,
+:global([data-theme="light"]) .accordionSummary,
+:global([data-theme="light"]) .accordionList,
 :global([data-theme="light"]) .secRow {
   color: #334155;
 }
@@ -1284,12 +1300,80 @@
 :global([data-theme="light"]) .stackPill,
 :global([data-theme="light"]) .snapshotGroupCard,
 :global([data-theme="light"]) .stageMetaBox,
+:global([data-theme="light"]) .metaTechPill,
 :global([data-theme="light"]) .secondaryBtn,
 :global([data-theme="light"]) .backBtn,
-:global([data-theme="light"]) .evidenceThumbBtn {
+:global([data-theme="light"]) .evidenceThumbBtn,
+:global([data-theme="light"]) .evidenceDrawerBtn,
+:global([data-theme="light"]) .typeBadge {
   background: #f8fafc;
   border-color: rgba(15, 23, 42, 0.12);
   color: #0f172a;
+}
+
+:global([data-theme="light"]) .numBadge,
+:global([data-theme="light"]) .catBadge,
+:global([data-theme="light"]) .infoLabel,
+:global([data-theme="light"]) .metaCode,
+:global([data-theme="light"]) .stageDetailEyebrow,
+:global([data-theme="light"]) .expandAction,
+:global([data-theme="light"]) .costValue,
+:global([data-theme="light"]) .stackCategory,
+:global([data-theme="light"]) .navDir,
+:global([data-theme="light"]) .labelControl {
+  color: #0369a1;
+}
+
+:global([data-theme="light"]) .numBadge,
+:global([data-theme="light"]) .catBadge,
+:global([data-theme="light"]) .expandAction {
+  background: #f0f9ff;
+  border-color: #7dd3fc;
+}
+
+:global([data-theme="light"]) .roleBadge,
+:global([data-theme="light"]) .securityCode,
+:global([data-theme="light"]) .accentBtn {
+  background: #ede9fe;
+  border-color: #c4b5fd;
+  color: #6d28d9;
+}
+
+:global([data-theme="light"]) .badgePassed,
+:global([data-theme="light"]) .summaryPillPass {
+  background: #ecfdf5;
+  border-color: #6ee7b7;
+  color: #047857;
+}
+
+:global([data-theme="light"]) .learningTopic,
+:global([data-theme="light"]) .labelWhy {
+  color: #047857;
+}
+
+:global([data-theme="light"]) .badgeNotTested,
+:global([data-theme="light"]) .summaryPillWarn,
+:global([data-theme="light"]) .stageStatusPill {
+  background: #fffbeb;
+  border-color: #fcd34d;
+  color: #92400e;
+}
+
+:global([data-theme="light"]) .badgeNotImpl,
+:global([data-theme="light"]) .summaryPillMiss,
+:global([data-theme="light"]) .labelRisk {
+  color: #be123c;
+}
+
+:global([data-theme="light"]) .badgeNotImpl,
+:global([data-theme="light"]) .summaryPillMiss {
+  background: #fff1f2;
+  border-color: #fda4af;
+}
+
+:global([data-theme="light"]) .accordionBody,
+:global([data-theme="light"]) .testItemsBody {
+  border-top-color: rgba(15, 23, 42, 0.08);
 }
 
 /* Responsive */
@@ -1305,7 +1389,8 @@
 
 @media (max-width: 768px) {
   .tocBar {
-    position: static;
+    top: 72px;
+    flex-wrap: wrap;
   }
 
   .overviewGrid,
@@ -1319,6 +1404,11 @@
 }
 
 @media (max-width: 600px) {
+  .tocBar {
+    position: static;
+    flex-wrap: wrap;
+  }
+
   .section {
     padding-top: 4.5rem;
   }

@@ -61,6 +61,7 @@
   content: "";
   width: 6px;
   height: 6px;
+  flex-shrink: 0;
   background: #10B981;
   border-radius: 50%;
   animation: pulseBeacon 2s infinite ease-in-out;
@@ -368,11 +369,18 @@
   transform: rotate(0deg) scale(1.01);
 }
 
+.avatarPicture {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
 .avatarImg {
   width: 100%;
   height: 100%;
   object-fit: cover;
   z-index: 2;
+  display: block;
 }
 
 .monogram {
@@ -411,6 +419,7 @@
   content: "";
   width: 6px;
   height: 6px;
+  flex-shrink: 0;
   background: #10B981;
   border-radius: 50%;
 }
@@ -479,7 +488,8 @@
 
 :global([data-theme="light"]) .badge {
   background: rgba(255, 255, 255, 0.94);
-  border-color: rgba(15, 18, 34, 0.10);
+  border-color: rgba(15, 23, 42, 0.12);
+  color: #334155;
   box-shadow: 0 6px 18px rgba(38, 42, 64, 0.10);
 }
 
@@ -586,9 +596,9 @@
     margin-top: 1.1rem;
   }
   .socialLink {
-    padding: 7px 11px;
-    font-size: 0.76rem;
-    min-height: 36px;
+    padding: 7px 12px;
+    font-size: 0.78rem;
+    min-height: 44px;
   }
   .metricsGrid {
     grid-template-columns: repeat(2, 1fr);

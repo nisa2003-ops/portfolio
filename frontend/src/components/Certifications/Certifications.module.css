@@ -104,6 +104,7 @@
 .pulseGreenDot {
   width: 7px;
   height: 7px;
+  flex-shrink: 0;
   border-radius: 50%;
   background: #10b981;
   box-shadow: 0 0 8px #10b981;
@@ -120,12 +121,9 @@
 .filterTabsRow {
   display: flex;
   align-items: center;
+  flex-wrap: wrap;
   gap: 0.5rem;
   margin-bottom: 1.75rem;
-  overflow-x: auto;
-  scrollbar-width: none;
-  -webkit-overflow-scrolling: touch;
-  padding-bottom: 2px;
 }
 
 .filterTabsRow::-webkit-scrollbar {
@@ -426,10 +424,14 @@
   color: var(--cert-accent, #38bdf8);
   background: rgba(56, 189, 248, 0.08);
   border: 1px solid rgba(56, 189, 248, 0.3);
-  padding: 5px 11px;
+  padding: 6px 12px;
+  min-height: 34px;
   border-radius: 9999px;
   cursor: pointer;
   transition: all 0.2s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .inspectBtn:hover {
@@ -439,8 +441,9 @@
 }
 
 .directVerifyBtn {
-  width: 28px;
-  height: 28px;
+  width: 34px;
+  height: 34px;
+  min-width: 34px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -449,7 +452,7 @@
   color: #94a3b8;
   background: rgba(255, 255, 255, 0.05);
   border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: 7px;
+  border-radius: 8px;
   text-decoration: none;
   transition: all 0.2s ease;
 }
@@ -595,6 +598,52 @@
   color: #0284c7;
 }
 
+:global([data-theme="light"]) .issuerSectionTitle {
+  color: #0f172a;
+}
+
+:global([data-theme="light"]) .issuerSectionIconBox {
+  border-color: #e2e8f0;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08);
+}
+
+:global([data-theme="light"]) .issuerSectionCount {
+  background: #f1f5f9;
+  color: #334155;
+}
+
+:global([data-theme="light"]) .verifiedChip {
+  color: #047857;
+  background: rgba(16, 185, 129, 0.12);
+  border-color: rgba(16, 185, 129, 0.35);
+}
+
+:global([data-theme="light"]) .issuerShortTag {
+  color: #0369a1;
+}
+
+:global([data-theme="light"]) .date {
+  color: #64748b;
+}
+
+:global([data-theme="light"]) .skillTagMore {
+  color: #0369a1;
+  background: #e0f2fe;
+  border-color: #bae6fd;
+}
+
+:global([data-theme="light"]) .inspectBtn {
+  color: #0369a1;
+  background: #f0f9ff;
+  border-color: #7dd3fc;
+}
+
+:global([data-theme="light"]) .inspectBtn:hover {
+  background: #0284c7;
+  color: #ffffff;
+  border-color: #0284c7;
+}
+
 /* ── RESPONSIVE DESIGN (Tablets & Mobile) ── */
 @media (max-width: 768px) {
   .telemetryStatBar {
@@ -620,6 +669,17 @@
   .grid {
     grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
     gap: 1rem;
+  }
+
+  .inspectBtn {
+    min-height: 44px;
+    padding: 8px 16px;
+  }
+
+  .directVerifyBtn {
+    width: 44px;
+    height: 44px;
+    min-width: 44px;
   }
 }
 
@@ -714,8 +774,8 @@
   }
 
   .inspectBtn {
-    min-height: 38px;
-    padding: 6px 14px;
+    min-height: 44px;
+    padding: 8px 16px;
     font-size: 0.74rem;
     display: inline-flex;
     align-items: center;
@@ -723,9 +783,9 @@
   }
 
   .directVerifyBtn {
-    width: 38px;
-    height: 38px;
-    min-width: 38px;
+    width: 44px;
+    height: 44px;
+    min-width: 44px;
     font-size: 0.95rem;
   }
 

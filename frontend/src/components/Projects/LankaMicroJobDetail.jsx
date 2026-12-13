@@ -577,7 +577,7 @@ export default function LankaMicroJobDetail({
             <span className={styles.eyebrow}>03 · Technical Deep Dive</span>
             <h2 className={styles.sectionHeading}>Engineering &amp; Implementation</h2>
             <p className={styles.sectionSub}>
-              Core implementation areas summarized concisely—expand any module to inspect routes, probes, and deployment mechanics.
+              Core implementation areas summarized concisely - expand any module to inspect routes, probes, and deployment mechanics.
             </p>
           </div>
 
@@ -651,7 +651,7 @@ export default function LankaMicroJobDetail({
               <div className={styles.testingNoteCard}>
                 <span className={styles.infoLabel}>Verification Boundaries</span>
                 <p className={styles.infoText}>
-                  0% HTTP failure across 10,596 requests confirms single-node EC2 k3s + RDS API stability under simulated test concurrency—it does not substitute for multi-AZ failover testing or high-scale production capacity certification.
+                  0% HTTP failure across 10,596 requests confirms single-node EC2 k3s + RDS API stability under simulated test concurrency - it does not substitute for multi-AZ failover testing or high-scale production capacity certification.
                 </p>
               </div>
             </div>

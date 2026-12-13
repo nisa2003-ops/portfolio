@@ -3,14 +3,9 @@ import { createPortal } from "react-dom";
 import styles from "./CustomCursor.module.css";
 
 /**
- * CustomCursor - Option 1: Fluid Aurora Dot & Trailing Halo
- * - Central precision dot (zero latency, exact viewport tracking)
- * - Fluid spring-trailing halo (Apple & Linear inspired)
- * - Scale & aurora sheen expansion on interactive element hover
- * - Tactile scale-down response on click / pointerdown
- * - Direct DOM transforms via requestAnimationFrame (120fps smooth)
- * - Rendered directly to document.body via createPortal to remain fixed across all scroll sections
- * - Strictly excluded on touch & mobile screens (pointer: coarse)
+ * CustomCursor - Fluid Aurora Dot & Trailing Halo
+ * - Disabled on touch screens and when prefers-reduced-motion is enabled
+ * - Pauses requestAnimationFrame when trailing halo has settled to save CPU/battery
  */
 export default function CustomCursor() {
   const dotRef = useRef(null);
@@ -18,10 +13,10 @@ export default function CustomCursor() {
   const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
-    // Only activate if device has a fine pointer (desktop mouse / trackpad)
     if (typeof window === "undefined") return;
     const isFinePointer = window.matchMedia("(pointer: fine)").matches;
-    if (!isFinePointer) return;
+    const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (!isFinePointer || prefersReducedMotion) return;
 
     setMounted(true);
 
@@ -38,23 +33,15 @@ export default function CustomCursor() {
 
     const updateClasses = () => {
       if (!haloRef.current) return;
-      if (isHovering) {
-        haloRef.current.classList.add(styles.isHovering);
-      } else {
-        haloRef.current.classList.remove(styles.isHovering);
-      }
-
-      if (isClicking) {
-        haloRef.current.classList.add(styles.isClicking);
-      } else {
-        haloRef.current.classList.remove(styles.isClicking);
-      }
+      haloRef.current.classList.toggle(styles.isHovering, isHovering);
+      haloRef.current.classList.toggle(styles.isClicking, isClicking);
     };
 
     const render = () => {
-      // Fluid trailing interpolation (spring ease)
-      haloX += (targetX - haloX) * 0.18;
-      haloY += (targetY - haloY) * 0.18;
+      const dx = targetX - haloX;
+      const dy = targetY - haloY;
+      haloX += dx * 0.18;
+      haloY += dy * 0.18;
 
       if (dotRef.current) {
         dotRef.current.style.transform = `translate3d(${targetX}px, ${targetY}px, 0)`;
@@ -67,7 +54,20 @@ export default function CustomCursor() {
         haloRef.current.style.opacity = isVisible ? "1" : "0";
       }
 
-      rafId = requestAnimationFrame(render);
+      // Stop looping once halo converges to cursor position
+      if (Math.abs(dx) > 0.15 || Math.abs(dy) > 0.15) {
+        rafId = requestAnimationFrame(render);
+      } else {
+        haloX = targetX;
+        haloY = targetY;
+        rafId = null;
+      }
+    };
+
+    const scheduleRender = () => {
+      if (rafId === null) {
+        rafId = requestAnimationFrame(render);
+      }
     };
 
     const onPointerMove = (e) => {
@@ -75,43 +75,51 @@ export default function CustomCursor() {
       targetY = e.clientY;
       if (!isVisible) isVisible = true;
 
-      // Check if cursor is over an interactive element
       const target = e.target;
-      const interactive = target && target.closest(
-        'a, button, [role="button"], [role="tab"], input, select, textarea, summary, [data-spotlight="true"], label'
-      );
+      const interactive =
+        target &&
+        target.closest(
+          'a, button, [role="button"], [role="tab"], input, select, textarea, summary, [data-spotlight="true"], label'
+        );
 
       const nextHover = Boolean(interactive);
       if (nextHover !== isHovering) {
         isHovering = nextHover;
         updateClasses();
       }
+      scheduleRender();
     };
 
     const onPointerDown = () => {
       isClicking = true;
       updateClasses();
+      scheduleRender();
     };
 
     const onPointerUp = () => {
       isClicking = false;
       updateClasses();
+      scheduleRender();
     };
 
     const onMouseLeave = () => {
       isVisible = false;
+      scheduleRender();
     };
 
     const onMouseEnter = () => {
       isVisible = true;
+      scheduleRender();
     };
 
     const onScroll = () => {
       if (!isVisible) return;
       const elem = document.elementFromPoint(targetX, targetY);
-      const interactive = elem && elem.closest(
-        'a, button, [role="button"], [role="tab"], input, select, textarea, summary, [data-spotlight="true"], label'
-      );
+      const interactive =
+        elem &&
+        elem.closest(
+          'a, button, [role="button"], [role="tab"], input, select, textarea, summary, [data-spotlight="true"], label'
+        );
       const nextHover = Boolean(interactive);
       if (nextHover !== isHovering) {
         isHovering = nextHover;
@@ -126,8 +134,6 @@ export default function CustomCursor() {
     document.documentElement.addEventListener("mouseleave", onMouseLeave);
     document.documentElement.addEventListener("mouseenter", onMouseEnter);
 
-    rafId = requestAnimationFrame(render);
-
     return () => {
       document.body.classList.remove("custom-cursor-active");
       window.removeEventListener("pointermove", onPointerMove);
@@ -136,7 +142,7 @@ export default function CustomCursor() {
       window.removeEventListener("scroll", onScroll);
       document.documentElement.removeEventListener("mouseleave", onMouseLeave);
       document.documentElement.removeEventListener("mouseenter", onMouseEnter);
-      if (rafId) cancelAnimationFrame(rafId);
+      if (rafId !== null) cancelAnimationFrame(rafId);
     };
   }, []);
 

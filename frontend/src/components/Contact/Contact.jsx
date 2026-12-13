@@ -1,5 +1,4 @@
-﻿import { useState } from "react";
-import emailjs from "@emailjs/browser";
+﻿import { memo, useState } from "react";
 import FadeIn from "../FadeIn";
 import { OWNER } from "../../constants/data";
 import styles from "./Contact.module.css";
@@ -10,7 +9,7 @@ const PUBLIC_KEY  = "jewkLNoRoysScc5nu";
 
 const INITIAL = { name: "", email: "", message: "" };
 
-export default function Contact({ onOpenResume }) {
+function Contact({ onOpenResume }) {
   const [form, setForm]     = useState(INITIAL);
   const [status, setStatus] = useState("idle"); // idle | sending | success | error
   const [copied, setCopied] = useState(false);
@@ -23,6 +22,7 @@ export default function Contact({ onOpenResume }) {
     setStatus("sending");
 
     try {
+      const { default: emailjs } = await import("@emailjs/browser");
       await emailjs.send(
         SERVICE_ID,
         TEMPLATE_ID,
@@ -52,9 +52,9 @@ export default function Contact({ onOpenResume }) {
       onOpenResume();
       return;
     }
-    const a = document.createElement('a');
+    const a = document.createElement("a");
     a.href = OWNER.resumeUrl;
-    a.download = 'Nisadu_Nimsitha_Resume.pdf';
+    a.download = "Nisadu_Nimsitha_Resume.pdf";
     a.click();
   };
 
@@ -214,3 +214,5 @@ export default function Contact({ onOpenResume }) {
     </section>
   );
 }
+
+export default memo(Contact);

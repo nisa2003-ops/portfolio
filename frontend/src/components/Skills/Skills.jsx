@@ -1,3 +1,4 @@
+import { memo } from "react";
 import FadeIn from "../FadeIn";
 import { SKILL_GROUPS } from "../../constants/data";
 import styles from "./Skills.module.css";
@@ -44,7 +45,7 @@ const CATEGORY_META = {
   },
 };
 
-export default function Skills() {
+function Skills() {
   return (
     <section id="skills" className={styles.section}>
       <div className="section-inner">
@@ -121,3 +122,5 @@ export default function Skills() {
     </section>
   );
 }
+
+export default memo(Skills);

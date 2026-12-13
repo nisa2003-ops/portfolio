@@ -1,0 +1,263 @@
+.aiLauncher,
+.paletteLauncher {
+  position: fixed;
+  left: 22px;
+  z-index: 95;
+  display: inline-flex;
+  align-items: center;
+  height: 46px;
+  padding: 5px;
+  border-radius: 9999px;
+  background: rgba(14, 18, 34, 0.88);
+  backdrop-filter: blur(18px) saturate(1.3);
+  -webkit-backdrop-filter: blur(18px) saturate(1.3);
+  color: var(--text);
+  cursor: pointer;
+  overflow: hidden;
+  transition:
+    transform 0.28s var(--ease-out),
+    border-color 0.28s var(--ease-out),
+    box-shadow 0.28s var(--ease-out),
+    padding-right 0.28s var(--ease-out);
+}
+
+.aiLauncher {
+  bottom: calc(82px + env(safe-area-inset-bottom, 0px));
+  border: 1px solid rgba(56, 189, 248, 0.4);
+  box-shadow:
+    0 10px 28px rgba(0, 0, 0, 0.38),
+    0 0 22px rgba(56, 189, 248, 0.24);
+}
+
+.paletteLauncher {
+  bottom: calc(24px + env(safe-area-inset-bottom, 0px));
+  border: 1px solid rgba(139, 92, 246, 0.35);
+  box-shadow:
+    0 10px 28px rgba(0, 0, 0, 0.38),
+    0 0 22px rgba(139, 92, 246, 0.22);
+}
+
+.aiLauncher:active,
+.paletteLauncher:active {
+  transform: scale(0.95);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .aiLauncher:hover,
+  .aiLauncher:focus-visible {
+    transform: translateY(-2px);
+    padding-right: 14px;
+    border-color: rgba(56, 189, 248, 0.72);
+    box-shadow:
+      0 14px 34px rgba(0, 0, 0, 0.45),
+      0 0 30px rgba(56, 189, 248, 0.42);
+  }
+
+  .paletteLauncher:hover,
+  .paletteLauncher:focus-visible {
+    transform: translateY(-2px);
+    padding-right: 14px;
+    border-color: rgba(139, 92, 246, 0.68);
+    box-shadow:
+      0 14px 34px rgba(0, 0, 0, 0.45),
+      0 0 30px rgba(139, 92, 246, 0.42);
+  }
+
+  .aiLauncher:hover .aiGlow,
+  .aiLauncher:focus-visible .aiGlow,
+  .paletteLauncher:hover .paletteGlow,
+  .paletteLauncher:focus-visible .paletteGlow {
+    opacity: 1;
+  }
+
+  .aiLauncher:hover .aiIconWrap,
+  .aiLauncher:focus-visible .aiIconWrap {
+    transform: scale(1.1) rotate(-8deg);
+  }
+
+  .paletteLauncher:hover .paletteIconWrap,
+  .paletteLauncher:focus-visible .paletteIconWrap {
+    transform: rotate(90deg) scale(1.06);
+  }
+
+  .aiLauncher:hover .launcherExpand,
+  .aiLauncher:focus-visible .launcherExpand,
+  .paletteLauncher:hover .launcherExpand,
+  .paletteLauncher:focus-visible .launcherExpand {
+    max-width: 210px;
+    opacity: 1;
+    margin-left: 10px;
+  }
+}
+
+:global([data-theme="light"]) .aiLauncher {
+  background: rgba(255, 255, 255, 0.92);
+  border-color: rgba(2, 132, 199, 0.35);
+  box-shadow:
+    0 10px 26px rgba(38, 42, 64, 0.14),
+    0 0 18px rgba(14, 165, 233, 0.16);
+}
+
+:global([data-theme="light"]) .paletteLauncher {
+  background: rgba(255, 255, 255, 0.9);
+  border-color: rgba(124, 58, 237, 0.3);
+  box-shadow:
+    0 10px 26px rgba(38, 42, 64, 0.14),
+    0 0 18px rgba(124, 58, 237, 0.14);
+}
+
+.aiGlow,
+.paletteGlow {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 0.28s var(--ease-out);
+  pointer-events: none;
+}
+
+.aiGlow {
+  background: linear-gradient(135deg, rgba(56, 189, 248, 0.18), rgba(139, 92, 246, 0.16));
+}
+
+.paletteGlow {
+  background: linear-gradient(135deg, rgba(139, 92, 246, 0.18), rgba(6, 182, 214, 0.12));
+}
+
+.aiIconWrap,
+.paletteIconWrap {
+  position: relative;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: transform 0.32s var(--ease-out), background 0.28s var(--ease-out);
+}
+
+.aiIconWrap {
+  background: linear-gradient(135deg, rgba(56, 189, 248, 0.25), rgba(139, 92, 246, 0.22));
+  color: #7dd3fc;
+}
+
+.paletteIconWrap {
+  background: linear-gradient(135deg, rgba(139, 92, 246, 0.24), rgba(59, 130, 246, 0.2));
+  color: #c4b5fd;
+}
+
+:global([data-theme="light"]) .aiIconWrap {
+  background: linear-gradient(135deg, rgba(14, 165, 233, 0.16), rgba(124, 58, 237, 0.14));
+  color: #0284c7;
+}
+
+:global([data-theme="light"]) .paletteIconWrap {
+  background: linear-gradient(135deg, rgba(124, 58, 237, 0.14), rgba(14, 165, 233, 0.12));
+  color: #6d28d9;
+}
+
+.launcherSvg {
+  display: block;
+}
+
+.aiDot,
+.paletteSparkDot {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+}
+
+.aiDot {
+  background: #38bdf8;
+  box-shadow: 0 0 8px rgba(56, 189, 248, 0.95);
+}
+
+.paletteSparkDot {
+  background: #34d399;
+  box-shadow: 0 0 8px rgba(52, 211, 153, 0.9);
+  animation: pulse 2s infinite ease-in-out;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 0.75; transform: scale(0.95); }
+  50% { opacity: 1; transform: scale(1.15); }
+}
+
+.launcherExpand {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  max-width: 0;
+  opacity: 0;
+  margin-left: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  transition:
+    max-width 0.32s var(--ease-out),
+    opacity 0.24s var(--ease-out),
+    margin-left 0.28s var(--ease-out);
+}
+
+.launcherText {
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.aiTag {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  font-weight: 700;
+  color: #38bdf8;
+  background: rgba(56, 189, 248, 0.14);
+  border: 1px solid rgba(56, 189, 248, 0.35);
+  border-radius: 6px;
+  padding: 2px 6px;
+}
+
+.launcherKbd {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  background: var(--surface-2);
+  border: 1px solid var(--border-strong);
+  border-radius: 6px;
+  padding: 2px 6px;
+}
+
+/* On viewports without a left margin gutter, move to compact side-by-side bottom-right dock */
+@media (max-width: 1260px) {
+  .aiLauncher,
+  .paletteLauncher {
+    left: auto;
+    bottom: calc(14px + env(safe-area-inset-bottom, 0px));
+    height: 44px;
+    padding: 4px;
+  }
+
+  .aiLauncher {
+    right: 66px;
+  }
+
+  .paletteLauncher {
+    right: 14px;
+  }
+
+  .launcherExpand {
+    display: none;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .aiLauncher:hover,
+    .aiLauncher:focus-visible,
+    .paletteLauncher:hover,
+    .paletteLauncher:focus-visible {
+      padding-right: 4px;
+    }
+  }
+}

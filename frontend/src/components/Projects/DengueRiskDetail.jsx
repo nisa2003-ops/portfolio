@@ -485,7 +485,7 @@ export default function DengueRiskDetail({
           <div className={styles.sectionHead}>
             <h2 className={styles.sectionTitle}>Interactive Architecture</h2>
             <p className={styles.sectionLead}>
-              Switch across Data &amp; Leakage Control, Training &amp; MLflow Provenance, and Held-Out Evaluation &amp; Inference—click any stage to trace contracts and dependencies.
+              Switch across Data &amp; Leakage Control, Training &amp; MLflow Provenance, and Held-Out Evaluation &amp; Inference - click any stage to trace contracts and dependencies.
             </p>
           </div>
 
@@ -619,7 +619,7 @@ export default function DengueRiskDetail({
           <div className={styles.sectionHead}>
             <h2 className={styles.sectionTitle}>Testing &amp; Evaluation Results</h2>
             <p className={styles.sectionLead}>
-              Recorded benchmark metrics from <code>reports/model_report.md</code> paired with repository test suite status—fastAPI web serving is intentionally unimplemented.
+              Recorded benchmark metrics from <code>reports/model_report.md</code> paired with repository test suite status - fastAPI web serving is intentionally unimplemented.
             </p>
           </div>
 

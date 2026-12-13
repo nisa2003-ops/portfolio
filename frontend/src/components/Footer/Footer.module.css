@@ -134,3 +134,10 @@
   border-color: rgba(15, 18, 34, 0.10);
   box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
 }
+
+/* Leave clearance for bottom-right floating launchers on tablet/mobile */
+@media (max-width: 1260px) {
+  .inner {
+    padding-bottom: 4.75rem;
+  }
+}

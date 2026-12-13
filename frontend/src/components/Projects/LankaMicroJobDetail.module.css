@@ -1104,14 +1104,35 @@
 :global([data-theme="light"]) .challengeCard,
 :global([data-theme="light"]) .screenshotPlaceholderCard,
 :global([data-theme="light"]) .learningCard,
-:global([data-theme="light"]) .nextProjectCard {
+:global([data-theme="light"]) .prevProjectCard,
+:global([data-theme="light"]) .nextProjectCard,
+:global([data-theme="light"]) .contextPanel,
+:global([data-theme="light"]) .contributionsCard,
+:global([data-theme="light"]) .expandCard {
   background: #ffffff;
-  border-color: rgba(15, 23, 42, 0.1);
+  border-color: rgba(15, 23, 42, 0.11);
+  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+}
+
+:global([data-theme="light"]) .contribMine {
+  background: #f5f3ff;
+  border-color: rgba(124, 58, 237, 0.32);
 }
 
 :global([data-theme="light"]) .tocBar {
-  background: rgba(255, 255, 255, 0.92);
+  background: rgba(255, 255, 255, 0.94);
   border-color: rgba(15, 23, 42, 0.12);
+}
+
+:global([data-theme="light"]) .tocBtn:hover {
+  color: #0f172a;
+  background: rgba(15, 23, 42, 0.05);
+}
+
+:global([data-theme="light"]) .tocBtnActive {
+  background: #ede9fe !important;
+  border-color: #c4b5fd !important;
+  color: #6d28d9 !important;
 }
 
 :global([data-theme="light"]) .heroTitle,
@@ -1121,16 +1142,24 @@
 :global([data-theme="light"]) .flowStepTitle,
 :global([data-theme="light"]) .challengeTitle,
 :global([data-theme="light"]) .screenshotTitle,
-:global([data-theme="light"]) .nextTitle {
+:global([data-theme="light"]) .nextTitle,
+:global([data-theme="light"]) .contribHeader h3,
+:global([data-theme="light"]) .expandTitle {
   color: #0f172a;
 }
 
+:global([data-theme="light"]) .heroLead,
 :global([data-theme="light"]) .heroRoleLine,
 :global([data-theme="light"]) .infoText,
 :global([data-theme="light"]) .flowStepDesc,
 :global([data-theme="light"]) .challengeRow,
 :global([data-theme="light"]) .learningDetail,
-:global([data-theme="light"]) .visualFlowBar {
+:global([data-theme="light"]) .visualFlowBar,
+:global([data-theme="light"]) .actorPill span,
+:global([data-theme="light"]) .contribCol ul,
+:global([data-theme="light"]) .compactBulletList,
+:global([data-theme="light"]) .expandSummary,
+:global([data-theme="light"]) .expandBodyList {
   color: #334155;
 }
 
@@ -1140,10 +1169,72 @@
 :global([data-theme="light"]) .k6MetricCard,
 :global([data-theme="light"]) .testingNoteCard,
 :global([data-theme="light"]) .secondaryBtn,
-:global([data-theme="light"]) .backBtn {
+:global([data-theme="light"]) .backBtn,
+:global([data-theme="light"]) .teamBadge,
+:global([data-theme="light"]) .actorPill,
+:global([data-theme="light"]) .contribCol,
+:global([data-theme="light"]) .evidenceDrawerBtn {
   background: #f8fafc;
   border-color: rgba(15, 23, 42, 0.12);
   color: #0f172a;
+}
+
+:global([data-theme="light"]) .numBadge,
+:global([data-theme="light"]) .codeBadge {
+  background: #ede9fe;
+  border-color: #c4b5fd;
+  color: #6d28d9;
+}
+
+:global([data-theme="light"]) .catBadge,
+:global([data-theme="light"]) .ghostBtn,
+:global([data-theme="light"]) .contribBadge,
+:global([data-theme="light"]) .expandAction {
+  background: #f0f9ff;
+  border-color: #7dd3fc;
+  color: #0369a1;
+}
+
+:global([data-theme="light"]) .statusBadge,
+:global([data-theme="light"]) .snapshotTag {
+  background: #ecfdf5;
+  border-color: #6ee7b7;
+  color: #047857;
+}
+
+:global([data-theme="light"]) .heroRoleLine strong,
+:global([data-theme="light"]) .eyebrow,
+:global([data-theme="light"]) .infoLabel,
+:global([data-theme="light"]) .flowStepPath,
+:global([data-theme="light"]) .stackCategory,
+:global([data-theme="light"]) .nextLabel,
+:global([data-theme="light"]) .labelSolution {
+  color: #0369a1;
+}
+
+:global([data-theme="light"]) .actorPill strong,
+:global([data-theme="light"]) .snapshotEyebrow,
+:global([data-theme="light"]) .labelReasoning {
+  color: #6d28d9;
+}
+
+:global([data-theme="light"]) .snapValueOk,
+:global([data-theme="light"]) .learningTopic,
+:global([data-theme="light"]) .labelTakeaway {
+  color: #047857;
+}
+
+:global([data-theme="light"]) .snapValueCyan {
+  color: #0284c7;
+}
+
+:global([data-theme="light"]) .labelProblem {
+  color: #be123c;
+}
+
+:global([data-theme="light"]) .expandBodyList,
+:global([data-theme="light"]) .decisionExtra {
+  border-top-color: rgba(15, 23, 42, 0.08);
 }
 
 :global([data-theme="light"]) .screenshotThumb {
@@ -1167,7 +1258,8 @@
 
 @media (max-width: 768px) {
   .tocBar {
-    position: static;
+    top: 72px;
+    flex-wrap: wrap;
   }
 
   .overviewCardsGrid,
@@ -1179,6 +1271,11 @@
 }
 
 @media (max-width: 600px) {
+  .tocBar {
+    position: static;
+    flex-wrap: wrap;
+  }
+
   .section {
     padding-top: 4.5rem;
   }

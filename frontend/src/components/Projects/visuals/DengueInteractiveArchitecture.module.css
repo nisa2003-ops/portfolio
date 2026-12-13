@@ -424,3 +424,110 @@
     grid-template-columns: 1fr;
   }
 }
+
+/* Light Mode */
+:global([data-theme="light"]) .wrapper,
+:global([data-theme="light"]) .inspector {
+  background: #ffffff;
+  border-color: rgba(15, 23, 42, 0.12);
+  box-shadow: 0 4px 18px rgba(15, 23, 42, 0.04);
+}
+
+:global([data-theme="light"]) .canvas,
+:global([data-theme="light"]) .legendBar {
+  background: #f8fafc;
+  border-color: rgba(15, 23, 42, 0.09);
+}
+
+:global([data-theme="light"]) .viewTab,
+:global([data-theme="light"]) .resetBtn,
+:global([data-theme="light"]) .nodeCard,
+:global([data-theme="light"]) .inspectorStatus {
+  background: #ffffff;
+  border-color: rgba(15, 23, 42, 0.12);
+  color: #334155;
+}
+
+:global([data-theme="light"]) .viewTab:hover,
+:global([data-theme="light"]) .resetBtn:hover,
+:global([data-theme="light"]) .nodeTitle,
+:global([data-theme="light"]) .inspectorTitle {
+  color: #0f172a;
+}
+
+:global([data-theme="light"]) .viewTabActive {
+  background: #ecfdf5;
+  border-color: #6ee7b7;
+  color: #047857;
+}
+
+:global([data-theme="light"]) .fullscreenBtn {
+  background: #ede9fe;
+  border-color: #c4b5fd;
+  color: #6d28d9;
+}
+
+:global([data-theme="light"]) .boundaryBox {
+  background: #f0f9ff;
+  border-color: rgba(2, 132, 199, 0.35);
+}
+
+:global([data-theme="light"]) .boundaryBoxAccent {
+  background: #f5f3ff;
+  border-color: rgba(124, 58, 237, 0.35);
+}
+
+:global([data-theme="light"]) .boundaryBoxGreen {
+  background: #ecfdf5;
+  border-color: rgba(5, 150, 105, 0.35);
+}
+
+:global([data-theme="light"]) .boundaryHeader,
+:global([data-theme="light"]) .nodeSub,
+:global([data-theme="light"]) .inspectorSubtitle,
+:global([data-theme="light"]) .inspectorSummary,
+:global([data-theme="light"]) .detailList {
+  color: #334155;
+}
+
+:global([data-theme="light"]) .boundaryNote,
+:global([data-theme="light"]) .inspectorLayer {
+  color: #047857;
+}
+
+:global([data-theme="light"]) .nodeSelected {
+  background: #ecfdf5 !important;
+  border-color: #059669 !important;
+}
+
+:global([data-theme="light"]) .nodeUpstream {
+  background: #f0f9ff !important;
+  border-color: #0284c7 !important;
+}
+
+:global([data-theme="light"]) .nodeDownstream {
+  background: #f5f3ff !important;
+  border-color: #7c3aed !important;
+}
+
+:global([data-theme="light"]) .techPill {
+  background: #ecfdf5;
+  border-color: #6ee7b7;
+  color: #047857;
+}
+
+:global([data-theme="light"]) .depGrid {
+  border-top-color: rgba(15, 23, 42, 0.08);
+}
+
+:global([data-theme="light"]) .depChipUp {
+  background: #f0f9ff;
+  border-color: #7dd3fc;
+  color: #0369a1;
+}
+
+:global([data-theme="light"]) .depChipDown {
+  background: #f5f3ff;
+  border-color: #c4b5fd;
+  color: #6d28d9;
+}

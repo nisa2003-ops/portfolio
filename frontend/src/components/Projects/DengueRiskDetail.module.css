@@ -1103,7 +1103,8 @@
 
 @media (max-width: 768px) {
   .tocBar {
-    position: static;
+    top: 72px;
+    flex-wrap: wrap;
   }
 
   .featuresGrid,
@@ -1123,6 +1124,11 @@
 }
 
 @media (max-width: 600px) {
+  .tocBar {
+    position: static;
+    flex-wrap: wrap;
+  }
+
   .page {
     padding: 80px 0 60px;
   }
@@ -1149,4 +1155,191 @@
   .snapshotValue {
     text-align: left;
   }
+}
+
+/* Light Mode */
+:global([data-theme="light"]) .heroCard,
+:global([data-theme="light"]) .overviewItem,
+:global([data-theme="light"]) .featureCard,
+:global([data-theme="light"]) .snapshotGroup,
+:global([data-theme="light"]) .stageBtn,
+:global([data-theme="light"]) .stageDetailCard,
+:global([data-theme="light"]) .accordionCard,
+:global([data-theme="light"]) .benchStat,
+:global([data-theme="light"]) .testCard,
+:global([data-theme="light"]) .challengeCard,
+:global([data-theme="light"]) .techCatCard,
+:global([data-theme="light"]) .learningCard,
+:global([data-theme="light"]) .bottomCard,
+:global([data-theme="light"]) .lightboxCard {
+  background: #ffffff;
+  border-color: rgba(15, 23, 42, 0.11);
+  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+}
+
+:global([data-theme="light"]) .heroCard {
+  border-top-color: #059669;
+}
+
+:global([data-theme="light"]) .tocBar {
+  background: rgba(255, 255, 255, 0.94);
+  border-color: rgba(15, 23, 42, 0.12);
+}
+
+:global([data-theme="light"]) .tocLink:hover {
+  color: #0f172a;
+  background: rgba(15, 23, 42, 0.05);
+}
+
+:global([data-theme="light"]) .tocLinkActive {
+  color: #047857;
+  background: #ecfdf5;
+  border-color: #6ee7b7;
+}
+
+:global([data-theme="light"]) .backBtn,
+:global([data-theme="light"]) .stackPill,
+:global([data-theme="light"]) .badgeType,
+:global([data-theme="light"]) .badgeRole,
+:global([data-theme="light"]) .stageMetaBox,
+:global([data-theme="light"]) .techCatPill,
+:global([data-theme="light"]) .lightboxClose {
+  background: #f8fafc;
+  border-color: rgba(15, 23, 42, 0.12);
+  color: #0f172a;
+}
+
+:global([data-theme="light"]) .heroTitle,
+:global([data-theme="light"]) .sectionTitle,
+:global([data-theme="light"]) .featureTitle,
+:global([data-theme="light"]) .snapshotValue,
+:global([data-theme="light"]) .stageName,
+:global([data-theme="light"]) .stageDetailTitle,
+:global([data-theme="light"]) .stageMetaBox p,
+:global([data-theme="light"]) .accordionTitle,
+:global([data-theme="light"]) .benchVal,
+:global([data-theme="light"]) .testCategory,
+:global([data-theme="light"]) .challengeTitle,
+:global([data-theme="light"]) .learningCard h4,
+:global([data-theme="light"]) .bottomTitle,
+:global([data-theme="light"]) .lightboxHeader h3 {
+  color: #0f172a;
+}
+
+:global([data-theme="light"]) .heroDesc,
+:global([data-theme="light"]) .sectionLead,
+:global([data-theme="light"]) .overviewItem p,
+:global([data-theme="light"]) .overviewItem li,
+:global([data-theme="light"]) .featureSummary,
+:global([data-theme="light"]) .stageDetailDesc,
+:global([data-theme="light"]) .accordionSummary,
+:global([data-theme="light"]) .accordionList,
+:global([data-theme="light"]) .secRow,
+:global([data-theme="light"]) .testSummary,
+:global([data-theme="light"]) .testDetails,
+:global([data-theme="light"]) .learningCard p,
+:global([data-theme="light"]) .lightboxBody p {
+  color: #334155;
+}
+
+:global([data-theme="light"]) .badgeNum,
+:global([data-theme="light"]) .overviewItem h3,
+:global([data-theme="light"]) .stageStep,
+:global([data-theme="light"]) .stageDetailEyebrow,
+:global([data-theme="light"]) .stageDetailStatus,
+:global([data-theme="light"]) .expandAction,
+:global([data-theme="light"]) .secLabelControl,
+:global([data-theme="light"]) .benchValGreen,
+:global([data-theme="light"]) .badgePassed,
+:global([data-theme="light"]) .techCatTitle,
+:global([data-theme="light"]) .bottomDir {
+  color: #047857;
+}
+
+:global([data-theme="light"]) .badgeNum,
+:global([data-theme="light"]) .stageBtnActive,
+:global([data-theme="light"]) .stageDetailStatus,
+:global([data-theme="light"]) .expandAction,
+:global([data-theme="light"]) .badgePassed,
+:global([data-theme="light"]) .costMetric {
+  background: #ecfdf5;
+  border-color: #6ee7b7;
+}
+
+:global([data-theme="light"]) .costMetric span {
+  color: #475569;
+}
+
+:global([data-theme="light"]) .costMetric strong {
+  color: #047857;
+}
+
+:global([data-theme="light"]) .badgeCat,
+:global([data-theme="light"]) .snapshotGroupTitle,
+:global([data-theme="light"]) .metaPill,
+:global([data-theme="light"]) .benchValCyan,
+:global([data-theme="light"]) .testToggle,
+:global([data-theme="light"]) .actionSecondary,
+:global([data-theme="light"]) .lightboxBody code {
+  color: #0369a1;
+}
+
+:global([data-theme="light"]) .badgeCat,
+:global([data-theme="light"]) .metaPill,
+:global([data-theme="light"]) .actionSecondary {
+  background: #f0f9ff;
+  border-color: #7dd3fc;
+}
+
+:global([data-theme="light"]) .actionPrimary {
+  background: #059669;
+  border-color: #059669;
+  color: #ffffff;
+}
+
+:global([data-theme="light"]) .actionPrimary:hover {
+  background: #047857;
+}
+
+:global([data-theme="light"]) .disclaimerNote,
+:global([data-theme="light"]) .badgeNeutral {
+  color: #92400e;
+  background: #fffbeb;
+  border-color: #fcd34d;
+}
+
+:global([data-theme="light"]) .secLabelRisk,
+:global([data-theme="light"]) .badgeUnimpl {
+  color: #be123c;
+}
+
+:global([data-theme="light"]) .badgeUnimpl {
+  background: #fff1f2;
+  border-color: #fda4af;
+}
+
+:global([data-theme="light"]) .securityCode,
+:global([data-theme="light"]) .benchValMono {
+  color: #6d28d9;
+}
+
+:global([data-theme="light"]) .securityCode {
+  background: #ede9fe;
+  border-color: #c4b5fd;
+}
+
+:global([data-theme="light"]) .sectionLead code,
+:global([data-theme="light"]) .overviewItem code {
+  background: #f1f5f9;
+  color: #047857;
+}
+
+:global([data-theme="light"]) .featureNote,
+:global([data-theme="light"]) .accordionBody,
+:global([data-theme="light"]) .testDetails {
+  border-top-color: rgba(15, 23, 42, 0.08);
+}
+
+:global([data-theme="light"]) .lightboxOverlay {
+  background: rgba(15, 23, 42, 0.55);
 }

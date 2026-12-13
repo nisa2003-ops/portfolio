@@ -262,7 +262,7 @@ const CHALLENGES = [
     solution:
       "Configured a single-AZ zero-NAT dev VPC (10.0.0.0/16, public subnet 10.0.1.0/24 + Internet Gateway) so t3.micro pulls ECR images and talks to SSM without NAT hourly fees.",
     details: [
-      "Cost Reality: Documented estimate (~$32/mo NAT saved, PAY_PER_REQUEST DynamoDB lock, t3.micro compute) is not a claim of zero AWS spend—EC2 hours beyond free tier, EBS, ECR storage, and egress still bill normally.",
+      "Cost Reality: Documented estimate (~$32/mo NAT saved, PAY_PER_REQUEST DynamoDB lock, t3.micro compute) is not a claim of zero AWS spend - EC2 hours beyond free tier, EBS, ECR storage, and egress still bill normally.",
       "Security Limitation: Public-subnet placement trades private-subnet isolation and TLS termination. Production requires an HTTPS ALB (ACM), AWS WAF, Multi-AZ Auto Scaling, and private subnets with NAT or VPC Interface Endpoints.",
       "Evidence: terraform/environments/dev/variables.tf and docs/architecture/ARCHITECTURE.md.",
     ],
@@ -545,7 +545,7 @@ export default function CloudOpsPlatformDetail({
             <div>
               <h2 className={styles.sectionHeading}>Interactive Architecture</h2>
               <p className={styles.sectionSub}>
-                Explore AWS Infrastructure, CI/CD &amp; Security, and Observability views—select any component node to inspect security roles, flows, and repo status.
+                Explore AWS Infrastructure, CI/CD &amp; Security, and Observability views - select any component node to inspect security roles, flows, and repo status.
               </p>
             </div>
           </div>

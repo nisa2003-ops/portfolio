@@ -1,10 +1,14 @@
-import { useState } from "react";
+import { memo, useState } from "react";
 import FadeIn from "../FadeIn";
 import { CAREER_JOURNEY } from "../../constants/data";
 import { useHaptics } from "../../hooks/useHaptics";
 import styles from "./Experience.module.css";
 
-export default function Experience() {
+function toWebp(src) {
+  return src ? src.replace(/\.(png|jpe?g)$/i, ".webp") : "";
+}
+
+function Experience() {
   const [activeFilter, setActiveFilter] = useState("all");
   const { triggerTapHaptic } = useHaptics();
 
@@ -97,12 +101,18 @@ export default function Experience() {
                       className={styles.logoWrap}
                       style={item.logoBackground ? { background: item.logoBackground } : undefined}
                     >
-                      <img
-                        src={item.logo}
-                        alt={`${item.organization} logo`}
-                        className={styles.logo}
-                        loading="lazy"
-                      />
+                      <picture>
+                        <source srcSet={toWebp(item.logo)} type="image/webp" />
+                        <img
+                          src={item.logo}
+                          alt={`${item.organization} logo`}
+                          width={76}
+                          height={76}
+                          className={styles.logo}
+                          loading="lazy"
+                          decoding="async"
+                        />
+                      </picture>
                     </div>
                     <div className={styles.titleInfo}>
                       <h3 className={styles.role}>{item.role}</h3>
@@ -189,3 +199,5 @@ export default function Experience() {
     </section>
   );
 }
+
+export default memo(Experience);

@@ -1,8 +1,13 @@
+import { memo } from "react";
 import FadeIn from "../FadeIn";
 import { EDUCATION } from "../../constants/data";
 import styles from "./Education.module.css";
 
-export default function Education() {
+function toWebp(src) {
+  return src ? src.replace(/\.(png|jpe?g)$/i, ".webp") : "";
+}
+
+function Education() {
   return (
     <section id="education" className={styles.section}>
       <div className="section-inner">
@@ -22,13 +27,18 @@ export default function Education() {
                 <article className={`${styles.card} ${i === 0 ? styles.featured : ""}`}>
                   <div className={styles.header}>
                     <div className={`${styles.logoWrap} ${ed.logoStyle === "portrait" ? styles.logoWrapPortrait : ""}`}>
-                      <img
-                        src={ed.logo}
-                        alt={ed.logoAlt}
-                        className={styles.logo}
-                        loading="lazy"
-                        decoding="async"
-                      />
+                      <picture>
+                        <source srcSet={toWebp(ed.logo)} type="image/webp" />
+                        <img
+                          src={ed.logo}
+                          alt={ed.logoAlt}
+                          width={64}
+                          height={ed.logoStyle === "portrait" ? 84 : 64}
+                          className={styles.logo}
+                          loading="lazy"
+                          decoding="async"
+                        />
+                      </picture>
                     </div>
                     <div className={styles.main}>
                       <h3 className={styles.degree}>{ed.degree}</h3>
@@ -66,3 +76,5 @@ export default function Education() {
     </section>
   );
 }
+
+export default memo(Education);

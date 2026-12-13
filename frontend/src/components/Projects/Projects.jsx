@@ -1,9 +1,10 @@
-import { useState } from "react";
+import { lazy, memo, Suspense, useState } from "react";
 import FadeIn from "../FadeIn";
 import { PROJECTS, PROJECT_FILTERS } from "../../constants/data";
 import { useHaptics } from "../../hooks/useHaptics";
-import ArchitectureModal from "./ArchitectureModal";
 import styles from "./Projects.module.css";
+
+const ArchitectureModal = lazy(() => import("./ArchitectureModal"));
 
 function normalizeFilter(filterId) {
   if (!filterId) return "all";
@@ -157,7 +158,7 @@ function MajorSummaryCard({ project, onNavigateCaseStudy, onTap }) {
   );
 }
 
-export default function Projects({
+function Projects({
   activeFilter: controlledFilter,
   onFilterChange,
   isArchModalOpen: controlledArchOpen,
@@ -278,9 +279,9 @@ export default function Projects({
           {/* Other Meaningful Projects (04, 05, 06) */}
           {standardProjects.length > 0 && (
             <div className={styles.secondarySectionHeader}>
-              <span className={styles.secondaryDividerLabel}>
+              <h3 className={styles.secondaryDividerLabel}>
                 Additional Engineering Projects
-              </span>
+              </h3>
             </div>
           )}
 
@@ -338,13 +339,17 @@ export default function Projects({
       </div>
 
       {/* Expandable Architecture Modal (fallback when rendered standalone) */}
-      {controlledArchOpen === undefined && (
-        <ArchitectureModal
-          isOpen={isArchModalOpen}
-          onClose={() => setIsArchModalOpen(false)}
-          projectId={archProjectId}
-        />
+      {controlledArchOpen === undefined && isArchModalOpen && (
+        <Suspense fallback={null}>
+          <ArchitectureModal
+            isOpen={isArchModalOpen}
+            onClose={() => setIsArchModalOpen(false)}
+            projectId={archProjectId}
+          />
+        </Suspense>
       )}
     </section>
   );
 }
+
+export default memo(Projects);

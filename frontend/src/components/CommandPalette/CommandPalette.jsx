@@ -30,6 +30,7 @@ export default function CommandPalette({
   onOpenAi,
   onSelectProjectFilter,
   onOpenLankaArch,
+  hideLauncher = false,
 }) {
   const [query, setQuery] = useState("");
   const [activeIndex, setActiveIndex] = useState(0);
@@ -313,7 +314,7 @@ export default function CommandPalette({
   }, [activeIndex, commandItems, isOpen, onClose, triggerTapHaptic]);
 
   if (!isOpen) {
-    if (typeof document === "undefined") return null;
+    if (hideLauncher || typeof document === "undefined") return null;
     return createPortal(
       <button
         type="button"

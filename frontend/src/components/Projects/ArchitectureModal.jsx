@@ -272,11 +272,12 @@ function SvgDiagramViewer({ src }) {
   const panStartRef = useRef({ x: 0, y: 0, scrollLeft: 0, scrollTop: 0 });
 
   useEffect(() => {
+    const controller = new AbortController();
     let isMounted = true;
     setLoading(true);
     setError(false);
 
-    fetch(src)
+    fetch(src, { signal: controller.signal })
       .then((res) => {
         if (!res.ok) throw new Error("Failed to load SVG");
         return res.text();
@@ -294,6 +295,7 @@ function SvgDiagramViewer({ src }) {
         }
       })
       .catch((err) => {
+        if (err?.name === "AbortError") return;
         console.error("SVG load error:", err);
         if (isMounted) {
           setError(true);
@@ -303,6 +305,7 @@ function SvgDiagramViewer({ src }) {
 
     return () => {
       isMounted = false;
+      controller.abort();
     };
   }, [src]);
 
@@ -651,7 +654,7 @@ function InteractiveDengueSvg() {
           <rect x="0" y="0" width="920" height="340" rx="14" fill="#0d1322" />
 
           <text x="28" y="38" fill="#6ee7b7" fontSize="12" fontFamily="monospace" fontWeight="700">
-            DENGUE OUTBREAK RISK CLASSIFICATION — CHRONOLOGICAL MLOPS WORKFLOW
+            DENGUE OUTBREAK RISK CLASSIFICATION - CHRONOLOGICAL MLOPS WORKFLOW
           </text>
 
           {/* Row 1 */}
@@ -744,7 +747,7 @@ function InteractiveDengueSvg() {
 const MODAL_CONFIG = {
   "lanka-microjob": {
     badge: "Interactive System Architecture · Project 01",
-    title: "Lanka MicroJob — Distributed Cloud Architecture",
+    title: "Lanka MicroJob - Distributed Cloud Architecture",
     tabs: [
       { id: "diagram", label: "Interactive Diagram" },
       { id: "mermaid", label: "Full Mermaid SVG" },
@@ -754,7 +757,7 @@ const MODAL_CONFIG = {
   },
   "cloudops-platform": {
     badge: "Interactive Infrastructure Architecture · Project 02",
-    title: "CloudOps Platform — AWS IaC, OIDC & Observability",
+    title: "CloudOps Platform - AWS IaC, OIDC & Observability",
     tabs: [
       { id: "diagram", label: "Interactive Diagram" },
       { id: "services", label: "Terraform Modules (4)" },
@@ -763,7 +766,7 @@ const MODAL_CONFIG = {
   },
   "dengue-risk-mlops": {
     badge: "Interactive MLOps Pipeline · Project 03",
-    title: "Dengue Risk MLOps — Chronological Pipeline & Tracking",
+    title: "Dengue Risk MLOps - Chronological Pipeline & Tracking",
     tabs: [
       { id: "diagram", label: "Interactive Diagram" },
       { id: "services", label: "Stages & Provenance" },

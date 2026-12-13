@@ -58,7 +58,7 @@ function buildLocalAnswer(rawQuery) {
   if (includesAny(q, ["lanka", "microjob", "k3s", "spring", "k6", "rds", "codepipeline"])) {
     const proj = PROJECTS.find((p) => p.id === "lanka-microjob");
     return {
-      title: "Lanka MicroJob — Microservices & k3s on AWS",
+      title: "Lanka MicroJob - Microservices & k3s on AWS",
       answer: `${proj.description} ${proj.contribution} It was load-tested with k6 up to 100 concurrent virtual users with 0% HTTP failures and includes an automated GitHub → CodePipeline → CodeBuild → ECR → k3s delivery flow.`,
       highlights: proj.architecture || proj.tags,
       actions: [
@@ -73,7 +73,7 @@ function buildLocalAnswer(rawQuery) {
   if (includesAny(q, ["cloudops", "terraform", "oidc", "trivy", "prometheus", "grafana", "ssm", "chaos", "sre"])) {
     const proj = PROJECTS.find((p) => p.id === "cloudops");
     return {
-      title: "CloudOps — Terraform IaC, OIDC CI/CD & SRE Platform",
+      title: "CloudOps - Terraform IaC, OIDC CI/CD & SRE Platform",
       answer: `${proj.description} ${proj.contribution}`,
       highlights: [
         "Zero-secret GitHub Actions OIDC + Trivy vulnerability scanning",
@@ -117,7 +117,7 @@ function buildLocalAnswer(rawQuery) {
     return {
       title: `Verified Credentials (${CERTIFICATIONS.length} Total)`,
       answer: `Nisadu holds ${CERTIFICATIONS.length} verified certifications across AWS Academy (4 badges), Cisco Networking Academy (2), The Linux Foundation (LFS162 DevOps & SRE), KodeKloud (Kubernetes Level 1), and PlatformEngineering.org (GitOps).`,
-      highlights: list.slice(0, 4).map((c) => `${c.title} — ${c.platform} (${c.date})`),
+      highlights: list.slice(0, 4).map((c) => `${c.title} - ${c.platform} (${c.date})`),
       actions: [
         { label: "Jump to Certifications", type: "scroll", target: "certifications" },
       ],
@@ -151,7 +151,7 @@ function buildLocalAnswer(rawQuery) {
       title: "Education & Career Journey",
       answer: `${degree.degree} at ${degree.institution} (${degree.period}). Beyond coursework, Nisadu served as Organizing Committee Member, Lead Graphic Designer & Co-Web Developer for CODEXIA 2026, Web Development Team Member for Sathsara Dahana 2026, and Customer Care Executive at Startek.`,
       highlights: [
-        ...CAREER_JOURNEY.map((c) => `${c.organization} — ${c.role}`),
+        ...CAREER_JOURNEY.map((c) => `${c.organization} - ${c.role}`),
       ],
       actions: [
         { label: "View Education", type: "scroll", target: "education" },

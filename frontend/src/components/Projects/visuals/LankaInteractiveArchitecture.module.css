@@ -672,6 +672,63 @@
   border-color: #16a34a !important;
 }
 
+:global([data-theme="light"]) .viewTab,
+:global([data-theme="light"]) .layerBtn,
+:global([data-theme="light"]) .subBtn,
+:global([data-theme="light"]) .terminalBox {
+  background: #f8fafc;
+  border-color: rgba(15, 23, 42, 0.12);
+  color: #334155;
+}
+
+:global([data-theme="light"]) .viewTab:hover,
+:global([data-theme="light"]) .layerBtn:hover,
+:global([data-theme="light"]) .layerHeader {
+  color: #0f172a;
+}
+
+:global([data-theme="light"]) .viewTabActive,
+:global([data-theme="light"]) .inspectorEyebrow {
+  color: #6d28d9;
+}
+
+:global([data-theme="light"]) .viewTabActive {
+  background: #ede9fe;
+  border-color: #c4b5fd;
+}
+
+:global([data-theme="light"]) .fullscreenBtn,
+:global([data-theme="light"]) .layerBtnActive,
+:global([data-theme="light"]) .subBtnActive,
+:global([data-theme="light"]) .depChipUp {
+  background: #f0f9ff;
+  border-color: #7dd3fc;
+  color: #0369a1;
+}
+
+:global([data-theme="light"]) .depChipDown,
+:global([data-theme="light"]) .k6Banner {
+  background: #ecfdf5;
+  border-color: #6ee7b7;
+  color: #047857;
+}
+
+:global([data-theme="light"]) .k6Banner strong {
+  color: #065f46;
+}
+
+:global([data-theme="light"]) .terminalCmd,
+:global([data-theme="light"]) .flowBox strong,
+:global([data-theme="light"]) .pipeTag {
+  color: #0369a1;
+}
+
+:global([data-theme="light"]) .inspectorBadge {
+  background: #f1f5f9;
+  border-color: rgba(15, 23, 42, 0.12);
+  color: #334155;
+}
+
 /* Responsive */
 @media (max-width: 1024px) {
   .splitGrid {

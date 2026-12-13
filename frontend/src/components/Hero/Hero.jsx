@@ -1,9 +1,16 @@
-import { useState, useEffect } from "react";
+import { memo, useState, useEffect, useCallback } from "react";
 import { OWNER, CERTIFICATIONS } from "../../constants/data";
 import { useHaptics } from "../../hooks/useHaptics";
 import styles from "./Hero.module.css";
 
-export default function Hero({ onOpenResume }) {
+function getScrollBehavior() {
+  if (typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    return "auto";
+  }
+  return "smooth";
+}
+
+function Hero({ onOpenResume }) {
   const [colomboTime, setColomboTime] = useState("");
   const { triggerTapHaptic } = useHaptics();
 
@@ -26,7 +33,7 @@ export default function Hero({ onOpenResume }) {
     return () => clearInterval(interval);
   }, []);
 
-  const handleResume = () => {
+  const handleResume = useCallback(() => {
     triggerTapHaptic();
     if (onOpenResume) {
       onOpenResume();
@@ -36,12 +43,15 @@ export default function Hero({ onOpenResume }) {
     a.href = OWNER.resumeUrl;
     a.download = "Nisadu_Nimsitha_Resume.pdf";
     a.click();
-  };
+  }, [onOpenResume, triggerTapHaptic]);
 
-  const scrollTo = (id) => {
-    triggerTapHaptic();
-    document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
-  };
+  const scrollTo = useCallback(
+    (id) => {
+      triggerTapHaptic();
+      document.getElementById(id)?.scrollIntoView({ behavior: getScrollBehavior() });
+    },
+    [triggerTapHaptic]
+  );
 
   return (
     <section id="home" className={styles.hero}>
@@ -172,15 +182,23 @@ export default function Hero({ onOpenResume }) {
         <div className={styles.ring2} />
 
         <div className={styles.avatar}>
-          <img
-            src="/Nisadu.jpeg"
-            alt={OWNER.name}
-            className={styles.avatarImg}
-            onError={(e) => {
-              e.target.style.display = "none";
-              e.target.nextSibling.style.display = "flex";
-            }}
-          />
+          <picture className={styles.avatarPicture}>
+            <source srcSet="/Nisadu.webp" type="image/webp" />
+            <img
+              src="/Nisadu.jpeg"
+              alt={OWNER.name}
+              width={255}
+              height={295}
+              decoding="async"
+              fetchPriority="high"
+              className={styles.avatarImg}
+              onError={(e) => {
+                e.target.style.display = "none";
+                const mono = e.target.closest(`.${styles.avatar}`)?.querySelector(`.${styles.monogram}`);
+                if (mono) mono.style.display = "flex";
+              }}
+            />
+          </picture>
           <div className={styles.monogram} style={{ display: "none", position: "absolute" }}>
             N
           </div>
@@ -191,3 +209,5 @@ export default function Hero({ onOpenResume }) {
     </section>
   );
 }
+
+export default memo(Hero);

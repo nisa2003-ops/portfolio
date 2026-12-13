@@ -15,6 +15,7 @@ export default function PortfolioAI({
   onOpenResume,
   onSelectProjectFilter,
   onOpenLankaArch,
+  hideLauncher = false,
 }) {
   const [input, setInput] = useState("");
   const [loading, setLoading] = useState(false);
@@ -140,7 +141,7 @@ export default function PortfolioAI({
 
   // Top floating interactive AI icon (stacked directly above the Command Palette icon)
   if (!isOpen) {
-    if (typeof document === "undefined") return null;
+    if (hideLauncher || typeof document === "undefined") return null;
     return createPortal(
       <button
         type="button"
