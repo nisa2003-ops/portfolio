@@ -209,11 +209,11 @@ function InteractiveLankaSvg() {
           </text>
 
           {[
-            { id: "user-svc", label: "User Service", port: ":9001", route: "/api/users/*", x: 44 },
-            { id: "job-svc", label: "Job Service", port: ":9002", route: "/api/jobs/*", x: 222 },
-            { id: "match-svc", label: "Matching Svc", port: ":9003", route: "/api/match/*", x: 400 },
-            { id: "broker-svc", label: "Broker Service", port: ":9004", route: "/api/broker/*", x: 578 },
-            { id: "notif-svc", label: "Notification", port: ":9005", route: "/api/notify/*", x: 756 },
+            { id: "user-svc", label: "User Service", port: ":9001", route: "/auth/**", x: 44 },
+            { id: "job-svc", label: "Job Service", port: ":9002", route: "/jobs/**", x: 222 },
+            { id: "match-svc", label: "Matching Svc", port: ":9003", route: "/matches/**", x: 400 },
+            { id: "broker-svc", label: "Broker Service", port: ":9004", route: "/brokers/**", x: 578 },
+            { id: "notif-svc", label: "Notification", port: ":9005", route: "/notifications/**", x: 756 },
           ].map((svc) => (
             <g
               key={svc.id}
@@ -512,11 +512,11 @@ function InteractiveCloudOpsSvg() {
             onKeyDown={(e) => onNodeKey(e, "github")}
           >
             <rect x="44" y="64" width="405" height="64" rx="8" fill="#17233b" stroke={strokeFor("github", "#f59e0b")} strokeWidth={widthFor("github")} />
-            <text x="246" y="88" textAnchor="middle" fill="#fbbf24" fontSize="13" fontFamily="monospace" fontWeight="700">
-              GitHub Actions CI Gate · Flake8 · Pytest · 2-Stage Docker · Trivy
+            <text x="246" y="88" textAnchor="middle" fill="#fbbf24" fontSize="11" fontFamily="monospace" fontWeight="700">
+              GitHub Actions CI · Flake8 · Pytest · Docker · Trivy
             </text>
-            <text x="246" y="108" textAnchor="middle" fill="#cbd5e1" fontSize="11" fontFamily="sans-serif">
-              Builds non-root UID 10001 image and fails fast on CVEs
+            <text x="246" y="108" textAnchor="middle" fill="#cbd5e1" fontSize="10.5" fontFamily="sans-serif">
+              Builds non-root UID 10001 image with advisory CVE report
             </text>
           </g>
 
@@ -681,14 +681,14 @@ function InteractiveDengueSvg() {
             onKeyDown={(e) => onNodeKey(e, "split")}
           >
             <rect x="267" y="60" width="434" height="86" rx="8" fill="#142942" stroke={strokeFor("split", "#38bdf8")} strokeWidth={widthFor("split")} />
-            <text x="484" y="88" textAnchor="middle" fill="#7dd3fc" fontSize="13" fontFamily="monospace" fontWeight="700">
-              Chronological Split (13,150 Train / 2,800 Val) &amp; Feature Engineering
+            <text x="484" y="88" textAnchor="middle" fill="#7dd3fc" fontSize="11.5" fontFamily="monospace" fontWeight="700">
+              Chronological Split (70/15/15) &amp; Gap-Aware Features
             </text>
-            <text x="484" y="108" textAnchor="middle" fill="#cbd5e1" fontSize="11" fontFamily="sans-serif">
-              Rolling lag features &amp; weather moving averages · Fitted strictly on training period
+            <text x="484" y="108" textAnchor="middle" fill="#cbd5e1" fontSize="10.5" fontFamily="sans-serif">
+              Purges boundary-crossing targets · Rolling lags in 7-day segments
             </text>
-            <text x="484" y="126" textAnchor="middle" fill="#94a3b8" fontSize="11" fontFamily="sans-serif">
-              Zero temporal target leakage
+            <text x="484" y="126" textAnchor="middle" fill="#94a3b8" fontSize="10.5" fontFamily="sans-serif">
+              Train-only quantile thresholds &amp; ColumnTransformer
             </text>
           </g>
 

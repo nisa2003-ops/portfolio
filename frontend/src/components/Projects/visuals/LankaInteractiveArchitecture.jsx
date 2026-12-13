@@ -3,20 +3,12 @@ import { useHaptics } from "../../../hooks/useHaptics";
 import { LANKA_NODES } from "./architectureSpecs";
 import styles from "./LankaInteractiveArchitecture.module.css";
 
-const LAYER_FILTERS = [
-  { id: "all", label: "All Layers" },
-  { id: "client-gateway", label: "Client & Gateway" },
-  { id: "k8s", label: "Kubernetes (k3s)" },
-  { id: "aws", label: "AWS Infrastructure" },
-  { id: "cicd", label: "CI/CD & Testing" },
-];
-
 const MICROSERVICES = [
-  { id: "user-svc", name: "User Service", port: ":9001", route: "/api/users/*" },
-  { id: "job-svc", name: "Job Service", port: ":9002", route: "/api/jobs/*" },
-  { id: "match-svc", name: "Matching Service", port: ":9003", route: "/api/match/*" },
-  { id: "broker-svc", name: "Broker Service", port: ":9004", route: "/api/broker/*" },
-  { id: "notif-svc", name: "Notification Svc", port: ":9005", route: "/api/notify/*" },
+  { id: "user-svc", name: "User Service", port: ":9001", route: "/auth/**" },
+  { id: "job-svc", name: "Job Service", port: ":9002", route: "/jobs/** · /applications/**" },
+  { id: "match-svc", name: "Matching Service", port: ":9003", route: "/matches/**" },
+  { id: "broker-svc", name: "Broker Service", port: ":9004", route: "/brokers/**" },
+  { id: "notif-svc", name: "Notification Svc", port: ":9005", route: "/notifications/**" },
 ];
 
 const REAL_PODS = [
@@ -41,14 +33,67 @@ const REAL_SERVICES = [
   { name: "frontend", type: "NodePort", clusterIp: "10.43.204.0", ports: "80:30300/TCP" },
 ];
 
+const CICD_STAGES = [
+  {
+    id: "source",
+    tag: "1. Source",
+    title: "GitHub Repository",
+    sub: "Push to main triggers CI/CD",
+    detail:
+      "Webhook events from main trigger automated build pipelines across all six Java 21 Spring Boot services and the React 18 Vite frontend.",
+  },
+  {
+    id: "pipeline",
+    tag: "2. Pipeline & Build",
+    title: "CodePipeline · CodeBuild · CI",
+    sub: "Maven tests & JAR packaging",
+    detail:
+      "Executes deterministic JUnit 5 / MockMvc suites with H2 test databases, compiles production JARs, and builds the Vite frontend (complemented by ci/github-actions.yml and Jenkinsfile SonarQube checks).",
+  },
+  {
+    id: "docker",
+    tag: "3. Containers",
+    title: "Docker Image Build",
+    sub: "Multi-service images tagged by SHA",
+    detail:
+      "Packages each microservice Dockerfile plus the nginx frontend static bundle into versioned container images matching deploy-k3s.sh image tags.",
+  },
+  {
+    id: "ecr",
+    tag: "4. Registry",
+    title: "Amazon ECR",
+    sub: "ap-southeast-2 private registry",
+    detail:
+      "Pushes service container images to private ECR repositories and refreshes short-lived Kubernetes docker-registry pull secrets before cluster rollout.",
+  },
+  {
+    id: "deploy",
+    tag: "5. k3s Rollout",
+    title: "deploy-k3s.sh on EC2",
+    sub: "kubectl set image & rollout status",
+    detail:
+      "Updates deployments on self-managed Ubuntu EC2 k3s (`KUBECONFIG=/etc/rancher/k3s/k3s.yaml`) and waits for `/actuator/health` liveness & readiness checks across all pods.",
+  },
+  {
+    id: "verify",
+    tag: "6. Verify",
+    title: "Health & k6 Load Check",
+    sub: "100 VUs · 10,596 reqs · ~437 ms p95",
+    detail:
+      "Verifies pod health (`8/8 Running`) and gateway ingress stability via `api-gateway:30900` using Grafana k6 mixed-workload testing.",
+  },
+];
+
 export default function LankaInteractiveArchitecture({ onExpandArchitecture }) {
-  const [viewMode, setViewMode] = useState("topology");
-  const [layerFilter, setLayerFilter] = useState("all");
+  const [viewMode, setViewMode] = useState("app");
   const [k8sSubView, setK8sSubView] = useState("pods");
+  const [showKubectlTable, setShowKubectlTable] = useState(false);
   const [selectedId, setSelectedId] = useState("gateway");
+  const [selectedCicdId, setSelectedCicdId] = useState("deploy");
   const { triggerTapHaptic } = useHaptics();
 
   const selectedNode = LANKA_NODES[selectedId] || LANKA_NODES.gateway;
+  const activeCicdStage = CICD_STAGES.find((s) => s.id === selectedCicdId) || CICD_STAGES[0];
 
   const handleSelectNode = (id) => {
     if (!LANKA_NODES[id]) return;
@@ -63,49 +108,43 @@ export default function LankaInteractiveArchitecture({ onExpandArchitecture }) {
     return styles.nodeDimmed;
   };
 
-  const isLayerVisible = (layers) =>
-    layerFilter === "all" || layers.includes(layerFilter);
+  const switchView = (mode, defaultNode) => {
+    triggerTapHaptic();
+    setViewMode(mode);
+    if (defaultNode) setSelectedId(defaultNode);
+  };
 
   return (
     <div className={styles.wrapper}>
-      {/* Top Toolbar */}
+      {/* View Switcher Toolbar */}
       <div className={styles.topToolbar}>
         <div className={styles.viewTabs} role="tablist" aria-label="Lanka MicroJob architecture views">
           <button
             type="button"
             role="tab"
-            aria-selected={viewMode === "topology"}
-            className={`${styles.viewTab} ${viewMode === "topology" ? styles.viewTabActive : ""}`}
-            onClick={() => {
-              triggerTapHaptic();
-              setViewMode("topology");
-            }}
+            aria-selected={viewMode === "app"}
+            className={`${styles.viewTab} ${viewMode === "app" ? styles.viewTabActive : ""}`}
+            onClick={() => switchView("app", "gateway")}
           >
-            Interactive Topology
+            1. Application Architecture
           </button>
           <button
             type="button"
             role="tab"
-            aria-selected={viewMode === "k8s"}
-            className={`${styles.viewTab} ${viewMode === "k8s" ? styles.viewTabActive : ""}`}
-            onClick={() => {
-              triggerTapHaptic();
-              setViewMode("k8s");
-            }}
+            aria-selected={viewMode === "infra"}
+            className={`${styles.viewTab} ${viewMode === "infra" ? styles.viewTabActive : ""}`}
+            onClick={() => switchView("infra", "ingress")}
           >
-            k3s Workloads (kubectl)
+            2. Kubernetes &amp; AWS Infrastructure
           </button>
           <button
             type="button"
             role="tab"
             aria-selected={viewMode === "cicd"}
             className={`${styles.viewTab} ${viewMode === "cicd" ? styles.viewTabActive : ""}`}
-            onClick={() => {
-              triggerTapHaptic();
-              setViewMode("cicd");
-            }}
+            onClick={() => switchView("cicd")}
           >
-            CI/CD &amp; k6 Flow
+            3. CI/CD Pipeline
           </button>
         </div>
 
@@ -118,31 +157,20 @@ export default function LankaInteractiveArchitecture({ onExpandArchitecture }) {
               onExpandArchitecture();
             }}
           >
-            Open Fullscreen Diagram ⤢
+            Fullscreen Explorer ⤢
           </button>
         )}
       </div>
 
-      {viewMode === "topology" && (
+      {/* VIEW 1 & VIEW 2: SPLIT INTERACTIVE CANVAS + INSPECTOR */}
+      {(viewMode === "app" || viewMode === "infra") && (
         <div className={styles.topologyBody}>
-          {/* Layer Isolation Filter Bar + Legend */}
           <div className={styles.controlsRow}>
-            <div className={styles.layerPills} role="group" aria-label="Isolate infrastructure layer">
-              {LAYER_FILTERS.map((f) => (
-                <button
-                  key={f.id}
-                  type="button"
-                  aria-pressed={layerFilter === f.id}
-                  className={`${styles.layerBtn} ${layerFilter === f.id ? styles.layerBtnActive : ""}`}
-                  onClick={() => {
-                    triggerTapHaptic();
-                    setLayerFilter(f.id);
-                  }}
-                >
-                  {f.label}
-                </button>
-              ))}
-            </div>
+            <span className={styles.legendItem} style={{ color: "#94a3b8" }}>
+              {viewMode === "app"
+                ? "Click any component to trace REST routing, synchronous internal calls & PostgreSQL writes"
+                : "Click infrastructure layers to inspect EC2 hosting, k3s NodePort/ClusterIP, Amazon ECR & RDS"}
+            </span>
 
             <div className={styles.legendRow} aria-label="Architecture diagram legend">
               <span className={styles.legendItem}>
@@ -158,158 +186,259 @@ export default function LankaInteractiveArchitecture({ onExpandArchitecture }) {
           </div>
 
           <div className={styles.splitGrid}>
-            {/* Interactive Diagram Canvas */}
             <div className={styles.diagramCanvas}>
-              {/* Layer 1: Client & Public AWS Ingress */}
-              {isLayerVisible(["client-gateway", "aws", "cicd"]) && (
-                <div className={styles.layerGroup}>
-                  <div className={styles.layerHeader}>
-                    <span>Client Ingress &amp; Public AWS Entrypoint</span>
-                    <span className={styles.layerSub}>HTTPS REST + Load Testing</span>
-                  </div>
-                  <div className={styles.tierRow3}>
-                    <button
-                      type="button"
-                      aria-pressed={selectedId === "client"}
-                      onClick={() => handleSelectNode("client")}
-                      className={`${styles.nodeCard} ${getNodeStateClass("client")}`}
-                    >
-                      <span className={styles.nodeKind}>Client SPA</span>
-                      <strong className={styles.nodeTitle}>React Frontend</strong>
-                      <span className={styles.nodeSub}>Vercel Edge · HTTPS</span>
-                    </button>
-
-                    <button
-                      type="button"
-                      aria-pressed={selectedId === "k6"}
-                      onClick={() => handleSelectNode("k6")}
-                      className={`${styles.nodeCard} ${getNodeStateClass("k6")}`}
-                    >
-                      <span className={styles.nodeKind}>Load Testing</span>
-                      <strong className={styles.nodeTitle}>k6 Workload</strong>
-                      <span className={styles.nodeSub}>100 Peak VUs · 0% Errors</span>
-                    </button>
-
-                    <button
-                      type="button"
-                      aria-pressed={selectedId === "ingress"}
-                      onClick={() => handleSelectNode("ingress")}
-                      className={`${styles.nodeCard} ${getNodeStateClass("ingress")}`}
-                    >
-                      <span className={styles.nodeKind}>AWS Compute</span>
-                      <strong className={styles.nodeTitle}>Elastic IP → EC2</strong>
-                      <span className={styles.nodeSub}>Ubuntu · NodePort 30900</span>
-                    </button>
-                  </div>
-                </div>
-              )}
-
-              {/* Layer 2: Self-Managed k3s Cluster on EC2 */}
-              {isLayerVisible(["client-gateway", "k8s", "aws"]) && (
-                <div className={`${styles.layerGroup} ${styles.k8sLayerBox}`}>
-                  <div className={styles.layerHeader}>
-                    <span>Self-Managed k3s Kubernetes Cluster (AWS EC2)</span>
-                    <span className={styles.layerSub}>6 Spring Boot Services · ClusterIP &amp; NodePort</span>
-                  </div>
-
-                  {/* Gateway Node */}
-                  <button
-                    type="button"
-                    aria-pressed={selectedId === "gateway"}
-                    onClick={() => handleSelectNode("gateway")}
-                    className={`${styles.nodeCard} ${styles.gatewayFullCard} ${getNodeStateClass("gateway")}`}
-                  >
-                    <div className={styles.gatewayTop}>
-                      <div>
-                        <span className={styles.nodeKind}>API Gateway · NodePort 30900</span>
-                        <strong className={styles.nodeTitle}>Spring Cloud Gateway (:9000)</strong>
-                      </div>
-                      <span className={styles.nodeMetaChip}>CORS · JWT Propagation · /api/*</span>
+              {viewMode === "app" ? (
+                <>
+                  {/* Client & Gateway */}
+                  <div className={styles.layerGroup}>
+                    <div className={styles.layerHeader}>
+                      <span>Browser Client &amp; Centralized Edge</span>
+                      <span className={styles.layerSub}>Single Ingress · CORS &amp; JWT Forwarding</span>
                     </div>
-                  </button>
+                    <div className={styles.cicdPair}>
+                      <button
+                        type="button"
+                        aria-pressed={selectedId === "client"}
+                        onClick={() => handleSelectNode("client")}
+                        className={`${styles.nodeCard} ${getNodeStateClass("client")}`}
+                      >
+                        <span className={styles.nodeKind}>Client SPA</span>
+                        <strong className={styles.nodeTitle}>React 18 Frontend (Vercel)</strong>
+                        <span className={styles.nodeSub}>Worker · Employer · Broker · Admin UI</span>
+                      </button>
 
-                  <div className={styles.flowDivider} aria-hidden="true">
-                    <span>ClusterIP Internal Service Routing (10.43.x.x)</span>
+                      <button
+                        type="button"
+                        aria-pressed={selectedId === "gateway"}
+                        onClick={() => handleSelectNode("gateway")}
+                        className={`${styles.nodeCard} ${getNodeStateClass("gateway")}`}
+                      >
+                        <span className={styles.nodeKind}>API Gateway · :9000</span>
+                        <strong className={styles.nodeTitle}>Spring Cloud Gateway</strong>
+                        <span className={styles.nodeSub}>Routes 6 domain prefixes · OpenAPI proxy</span>
+                      </button>
+                    </div>
                   </div>
 
                   {/* 5 Domain Microservices */}
-                  <div className={styles.microservicesGrid}>
-                    {MICROSERVICES.map((svc) => (
-                      <button
-                        key={svc.id}
-                        type="button"
-                        aria-pressed={selectedId === svc.id}
-                        onClick={() => handleSelectNode(svc.id)}
-                        className={`${styles.nodeCard} ${styles.svcNodeCard} ${getNodeStateClass(svc.id)}`}
-                      >
-                        <div className={styles.svcTopRow}>
-                          <strong className={styles.svcTitle}>{svc.name}</strong>
-                          <span className={styles.svcPort}>{svc.port}</span>
-                        </div>
-                        <span className={styles.svcRoute}>{svc.route}</span>
-                      </button>
-                    ))}
+                  <div className={`${styles.layerGroup} ${styles.k8sLayerBox}`}>
+                    <div className={styles.layerHeader}>
+                      <span>Spring Boot Microservices (:9001–:9005)</span>
+                      <span className={styles.layerSub}>RestClient · Shared JWT_SECRET</span>
+                    </div>
+                    <div className={styles.microservicesGrid}>
+                      {MICROSERVICES.map((svc) => (
+                        <button
+                          key={svc.id}
+                          type="button"
+                          aria-pressed={selectedId === svc.id}
+                          onClick={() => handleSelectNode(svc.id)}
+                          className={`${styles.nodeCard} ${styles.svcNodeCard} ${getNodeStateClass(svc.id)}`}
+                        >
+                          <div className={styles.svcTopRow}>
+                            <strong className={styles.svcTitle}>{svc.name}</strong>
+                            <span className={styles.svcPort}>{svc.port}</span>
+                          </div>
+                          <span className={styles.svcRoute}>{svc.route}</span>
+                        </button>
+                      ))}
+                    </div>
                   </div>
-                </div>
-              )}
 
-              {/* Layer 3: AWS Private Data & CI/CD Pipeline */}
-              {isLayerVisible(["aws", "cicd"]) && (
-                <div className={styles.bottomLayersSplit}>
-                  {isLayerVisible(["aws"]) && (
-                    <div className={`${styles.layerGroup} ${styles.rdsLayerBox}`}>
-                      <div className={styles.layerHeader}>
-                        <span>AWS VPC Private Subnet</span>
-                        <span className={styles.layerSub}>Data Persistence</span>
+                  {/* PostgreSQL */}
+                  <div className={`${styles.layerGroup} ${styles.rdsLayerBox}`}>
+                    <div className={styles.layerHeader}>
+                      <span>Shared Relational Persistence Layer</span>
+                      <span className={styles.layerSub}>Isolated Service Repositories · JPA</span>
+                    </div>
+                    <button
+                      type="button"
+                      aria-pressed={selectedId === "rds"}
+                      onClick={() => handleSelectNode("rds")}
+                      className={`${styles.nodeCard} ${getNodeStateClass("rds")}`}
+                    >
+                      <span className={styles.nodeKind}>PostgreSQL 16 · :5432</span>
+                      <strong className={styles.nodeTitle}>Amazon RDS PostgreSQL (`lanka_microjob`)</strong>
+                      <span className={styles.nodeSub}>Shared DB instance · Separate service tables &amp; constraints</span>
+                    </button>
+                  </div>
+                </>
+              ) : (
+                <>
+                  {/* AWS Public Entry + ECR */}
+                  <div className={styles.layerGroup}>
+                    <div className={styles.layerHeader}>
+                      <span>AWS Cloud Compute &amp; Container Registry (ap-southeast-2)</span>
+                      <span className={styles.layerSub}>Single-Node EC2 · Elastic IP</span>
+                    </div>
+                    <div className={styles.cicdPair}>
+                      <button
+                        type="button"
+                        aria-pressed={selectedId === "ingress"}
+                        onClick={() => handleSelectNode("ingress")}
+                        className={`${styles.nodeCard} ${getNodeStateClass("ingress")}`}
+                      >
+                        <span className={styles.nodeKind}>Static Entrypoint</span>
+                        <strong className={styles.nodeTitle}>Elastic IP + Ubuntu EC2</strong>
+                        <span className={styles.nodeSub}>Hosts k3s cluster · NodePorts 30900 &amp; 30300</span>
+                      </button>
+                      <button
+                        type="button"
+                        aria-pressed={selectedId === "ecr"}
+                        onClick={() => handleSelectNode("ecr")}
+                        className={`${styles.nodeCard} ${getNodeStateClass("ecr")}`}
+                      >
+                        <span className={styles.nodeKind}>Image Registry</span>
+                        <strong className={styles.nodeTitle}>Amazon ECR Repositories</strong>
+                        <span className={styles.nodeSub}>7 tagged service/frontend images pulled by k3s</span>
+                      </button>
+                    </div>
+                  </div>
+
+                  {/* k3s Cluster Box */}
+                  <div className={`${styles.layerGroup} ${styles.k8sLayerBox}`}>
+                    <div className={styles.layerHeader}>
+                      <span>Self-Managed k3s Cluster on EC2</span>
+                      <span className={styles.layerSub}>Deployments · ConfigMap &amp; Secrets · /actuator/health</span>
+                    </div>
+                    <button
+                      type="button"
+                      aria-pressed={selectedId === "gateway"}
+                      onClick={() => handleSelectNode("gateway")}
+                      className={`${styles.nodeCard} ${styles.gatewayFullCard} ${getNodeStateClass("gateway")}`}
+                    >
+                      <div className={styles.gatewayTop}>
+                        <div>
+                          <span className={styles.nodeKind}>k3s Ingress · NodePort 30900</span>
+                          <strong className={styles.nodeTitle}>api-gateway Deployment → Internal ClusterIP DNS (10.43.x.x)</strong>
+                        </div>
+                        <span className={styles.nodeMetaChip}>6 Java Pods + Frontend + DB</span>
                       </div>
+                    </button>
+
+                    <div className={styles.cicdPair}>
+                      <button
+                        type="button"
+                        aria-pressed={selectedId === "cicd"}
+                        onClick={() => handleSelectNode("cicd")}
+                        className={`${styles.nodeCard} ${getNodeStateClass("cicd")}`}
+                      >
+                        <span className={styles.nodeKind}>Delivery Automation</span>
+                        <strong className={styles.nodeTitle}>CodePipeline → CodeBuild → k3s</strong>
+                        <span className={styles.nodeSub}>deploy-k3s.sh image rollout</span>
+                      </button>
                       <button
                         type="button"
                         aria-pressed={selectedId === "rds"}
                         onClick={() => handleSelectNode("rds")}
                         className={`${styles.nodeCard} ${getNodeStateClass("rds")}`}
                       >
-                        <span className={styles.nodeKind}>Managed Database · :5432</span>
+                        <span className={styles.nodeKind}>VPC Data Tier</span>
                         <strong className={styles.nodeTitle}>Amazon RDS PostgreSQL</strong>
-                        <span className={styles.nodeSub}>Connection pools · FK integrity</span>
+                        <span className={styles.nodeSub}>Private RDS endpoint + 1Gi local k8s PVC fallback</span>
                       </button>
                     </div>
-                  )}
+                  </div>
 
-                  {isLayerVisible(["aws", "cicd"]) && (
-                    <div className={`${styles.layerGroup} ${styles.cicdLayerBox}`}>
-                      <div className={styles.layerHeader}>
-                        <span>Automated CI/CD Delivery</span>
-                        <span className={styles.layerSub}>GitHub → ECR → k3s</span>
-                      </div>
-                      <div className={styles.cicdPair}>
+                  {/* Expandable Live kubectl Snapshot */}
+                  <div className={styles.terminalBox}>
+                    <div className={styles.terminalTop}>
+                      <code className={styles.terminalCmd}>
+                        {k8sSubView === "pods"
+                          ? "ubuntu@aws-ec2:~$ kubectl get pods -n default (8/8 Running)"
+                          : "ubuntu@aws-ec2:~$ kubectl get svc -n default"}
+                      </code>
+                      <div className={styles.subToggle}>
                         <button
                           type="button"
-                          aria-pressed={selectedId === "cicd"}
-                          onClick={() => handleSelectNode("cicd")}
-                          className={`${styles.nodeCard} ${getNodeStateClass("cicd")}`}
+                          className={styles.subBtn}
+                          onClick={() => {
+                            triggerTapHaptic();
+                            setShowKubectlTable((v) => !v);
+                          }}
                         >
-                          <span className={styles.nodeKind}>Pipeline</span>
-                          <strong className={styles.nodeTitle}>CodePipeline &amp; CodeBuild</strong>
-                          <span className={styles.nodeSub}>Maven tests · buildspec.yml</span>
-                        </button>
-                        <button
-                          type="button"
-                          aria-pressed={selectedId === "ecr"}
-                          onClick={() => handleSelectNode("ecr")}
-                          className={`${styles.nodeCard} ${getNodeStateClass("ecr")}`}
-                        >
-                          <span className={styles.nodeKind}>Registry</span>
-                          <strong className={styles.nodeTitle}>Amazon ECR</strong>
-                          <span className={styles.nodeSub}>Docker images → k3s pull</span>
+                          {showKubectlTable ? "Hide kubectl Output −" : "Inspect kubectl Workloads +"}
                         </button>
                       </div>
                     </div>
-                  )}
-                </div>
+
+                    {showKubectlTable && (
+                      <>
+                        <div className={styles.subToggle} style={{ marginTop: "0.5rem" }}>
+                          <button
+                            type="button"
+                            className={`${styles.subBtn} ${k8sSubView === "pods" ? styles.subBtnActive : ""}`}
+                            onClick={() => {
+                              triggerTapHaptic();
+                              setK8sSubView("pods");
+                            }}
+                          >
+                            Pods (8/8)
+                          </button>
+                          <button
+                            type="button"
+                            className={`${styles.subBtn} ${k8sSubView === "services" ? styles.subBtnActive : ""}`}
+                            onClick={() => {
+                              triggerTapHaptic();
+                              setK8sSubView("services");
+                            }}
+                          >
+                            Services (ClusterIP / NodePort)
+                          </button>
+                        </div>
+                        <div className={styles.tableWrap}>
+                          {k8sSubView === "pods" ? (
+                            <table className={styles.k8sTable}>
+                              <thead>
+                                <tr>
+                                  <th>NAME</th>
+                                  <th>READY</th>
+                                  <th>STATUS</th>
+                                  <th>PORT</th>
+                                </tr>
+                              </thead>
+                              <tbody>
+                                {REAL_PODS.map((p) => (
+                                  <tr key={p.name}>
+                                    <td>{p.name}</td>
+                                    <td>{p.ready}</td>
+                                    <td className={styles.statusOk}>{p.status}</td>
+                                    <td>{p.port}</td>
+                                  </tr>
+                                ))}
+                              </tbody>
+                            </table>
+                          ) : (
+                            <table className={styles.k8sTable}>
+                              <thead>
+                                <tr>
+                                  <th>NAME</th>
+                                  <th>TYPE</th>
+                                  <th>CLUSTER-IP</th>
+                                  <th>PORT(S)</th>
+                                </tr>
+                              </thead>
+                              <tbody>
+                                {REAL_SERVICES.map((s) => (
+                                  <tr key={s.name}>
+                                    <td>{s.name}</td>
+                                    <td>{s.type}</td>
+                                    <td>{s.clusterIp}</td>
+                                    <td>{s.ports}</td>
+                                  </tr>
+                                ))}
+                              </tbody>
+                            </table>
+                          )}
+                        </div>
+                      </>
+                    )}
+                  </div>
+                </>
               )}
             </div>
 
-            {/* Right / Bottom Component Inspector Panel */}
+            {/* Component Inspector Panel */}
             <aside className={styles.inspectorPanel} aria-label="Selected component specification">
               <div className={styles.inspectorHeader}>
                 <span className={styles.inspectorEyebrow}>Component Inspector</span>
@@ -383,120 +512,43 @@ export default function LankaInteractiveArchitecture({ onExpandArchitecture }) {
         </div>
       )}
 
-      {viewMode === "k8s" && (
-        <div className={styles.terminalBox}>
-          <div className={styles.terminalTop}>
-            <code className={styles.terminalCmd}>
-              {k8sSubView === "pods" ? "ubuntu@aws-ec2:~$ kubectl get pods -n default" : "ubuntu@aws-ec2:~$ kubectl get svc -n default"}
-            </code>
-            <div className={styles.subToggle}>
-              <button
-                type="button"
-                className={`${styles.subBtn} ${k8sSubView === "pods" ? styles.subBtnActive : ""}`}
-                onClick={() => {
-                  triggerTapHaptic();
-                  setK8sSubView("pods");
-                }}
-              >
-                Pods (8/8)
-              </button>
-              <button
-                type="button"
-                className={`${styles.subBtn} ${k8sSubView === "services" ? styles.subBtnActive : ""}`}
-                onClick={() => {
-                  triggerTapHaptic();
-                  setK8sSubView("services");
-                }}
-              >
-                Services
-              </button>
-            </div>
-          </div>
-
-          <div className={styles.tableWrap}>
-            {k8sSubView === "pods" ? (
-              <table className={styles.k8sTable}>
-                <thead>
-                  <tr>
-                    <th>NAME</th>
-                    <th>READY</th>
-                    <th>STATUS</th>
-                    <th>PORT</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {REAL_PODS.map((p) => (
-                    <tr key={p.name}>
-                      <td>{p.name}</td>
-                      <td>{p.ready}</td>
-                      <td className={styles.statusOk}>{p.status}</td>
-                      <td>{p.port}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            ) : (
-              <table className={styles.k8sTable}>
-                <thead>
-                  <tr>
-                    <th>NAME</th>
-                    <th>TYPE</th>
-                    <th>CLUSTER-IP</th>
-                    <th>PORT(S)</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {REAL_SERVICES.map((s) => (
-                    <tr key={s.name}>
-                      <td>{s.name}</td>
-                      <td>{s.type}</td>
-                      <td>{s.clusterIp}</td>
-                      <td>{s.ports}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            )}
-          </div>
-        </div>
-      )}
-
+      {/* VIEW 3: CI/CD PIPELINE */}
       {viewMode === "cicd" && (
         <div className={styles.cicdPanel}>
           <div className={styles.pipelineStrip}>
-            <div className={styles.pipeStage}>
-              <span className={styles.pipeTag}>1. Source</span>
-              <strong>GitHub Webhook</strong>
-              <span>Push to main branch</span>
+            {CICD_STAGES.map((st, idx) => (
+              <div key={st.id} style={{ display: "contents" }}>
+                <button
+                  type="button"
+                  onClick={() => {
+                    triggerTapHaptic();
+                    setSelectedCicdId(st.id);
+                  }}
+                  className={`${styles.pipeStage} ${selectedCicdId === st.id ? styles.nodeSelected : ""}`}
+                  style={{ cursor: "pointer", textAlign: "left" }}
+                >
+                  <span className={styles.pipeTag}>{st.tag}</span>
+                  <strong>{st.title}</strong>
+                  <span>{st.sub}</span>
+                </button>
+                {idx < CICD_STAGES.length - 1 && (
+                  <span className={styles.pipeArrow} aria-hidden="true">→</span>
+                )}
+              </div>
+            ))}
+          </div>
+
+          <div className={styles.inspectorPanel} aria-live="polite">
+            <div className={styles.inspectorHeader}>
+              <span className={styles.inspectorEyebrow}>Stage Breakdown · {activeCicdStage.tag}</span>
+              <span className={styles.inspectorBadge}>{activeCicdStage.sub}</span>
             </div>
-            <span className={styles.pipeArrow} aria-hidden="true">→</span>
-            <div className={styles.pipeStage}>
-              <span className={styles.pipeTag}>2. Pipeline</span>
-              <strong>AWS CodePipeline</strong>
-              <span>Orchestrates stages</span>
-            </div>
-            <span className={styles.pipeArrow} aria-hidden="true">→</span>
-            <div className={styles.pipeStage}>
-              <span className={styles.pipeTag}>3. Build</span>
-              <strong>AWS CodeBuild</strong>
-              <span>Maven tests &amp; Docker (buildspec.yml)</span>
-            </div>
-            <span className={styles.pipeArrow} aria-hidden="true">→</span>
-            <div className={styles.pipeStage}>
-              <span className={styles.pipeTag}>4. Registry</span>
-              <strong>Amazon ECR</strong>
-              <span>Stores service images</span>
-            </div>
-            <span className={styles.pipeArrow} aria-hidden="true">→</span>
-            <div className={styles.pipeStage}>
-              <span className={styles.pipeTag}>5. Deploy</span>
-              <strong>k3s on AWS EC2</strong>
-              <span>Rolling pod rollout</span>
-            </div>
+            <h3 className={styles.inspectorTitle}>{activeCicdStage.title}</h3>
+            <p className={styles.inspectorText}>{activeCicdStage.detail}</p>
           </div>
 
           <div className={styles.k6Banner}>
-            <strong>k6 Verification Target:</strong> <code>api-gateway:30900</code> · 100 Peak VUs · 48,210 checked requests · 0.00% HTTP errors · ~480 ms p95
+            <strong>Post-Deploy Validation Target:</strong> <code>api-gateway:30900</code> · 100 Peak VUs · 10,596 HTTP Requests · 0.00% Failures · ~437 ms p95
           </div>
         </div>
       )}

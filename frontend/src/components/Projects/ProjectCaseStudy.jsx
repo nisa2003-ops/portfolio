@@ -1,6 +1,8 @@
 import { PROJECTS } from "../../constants/data";
 import { useHaptics } from "../../hooks/useHaptics";
 import LankaMicroJobDetail from "./LankaMicroJobDetail";
+import CloudOpsPlatformDetail from "./CloudOpsPlatformDetail";
+import DengueRiskDetail from "./DengueRiskDetail";
 import LankaTopologyVisual from "./visuals/LankaTopologyVisual";
 import CloudOpsBlueprintVisual from "./visuals/CloudOpsBlueprintVisual";
 import DengueMlopsVisual from "./visuals/DengueMlopsVisual";
@@ -80,6 +82,26 @@ export default function ProjectCaseStudy({
   if (slug === "lanka-microjob") {
     return (
       <LankaMicroJobDetail
+        onBackToProjects={onBackToProjects}
+        onNavigateCaseStudy={onNavigateCaseStudy}
+        onOpenArchitecture={onOpenArchitecture}
+      />
+    );
+  }
+
+  if (slug === "cloudops-platform") {
+    return (
+      <CloudOpsPlatformDetail
+        onBackToProjects={onBackToProjects}
+        onNavigateCaseStudy={onNavigateCaseStudy}
+        onOpenArchitecture={onOpenArchitecture}
+      />
+    );
+  }
+
+  if (slug === "dengue-risk-mlops") {
+    return (
+      <DengueRiskDetail
         onBackToProjects={onBackToProjects}
         onNavigateCaseStudy={onNavigateCaseStudy}
         onOpenArchitecture={onOpenArchitecture}

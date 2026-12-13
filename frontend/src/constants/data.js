@@ -252,16 +252,14 @@ export const PROJECTS = [
     teamContext: {
       isTeamProject: true,
       teamSize: 3,
-      roleSummary: "3-Member Team · Cloud Deployment, CI/CD, API Gateway & Assigned Microservices",
+      roleSummary: "3-Member Team · Kubernetes (k3s), AWS Cloud Infrastructure, CI/CD Pipelines & k6 Testing",
       teamScope:
-        "Three-member team jointly responsible for designing the six-service domain architecture (API Gateway, User, Job, Matching, Broker, and Notification services), PostgreSQL schemas, and the React web client.",
+        "Three-member team jointly responsible for building the six Spring Boot domain microservices (API Gateway, User, Job, Matching, Broker, and Notification), PostgreSQL persistence schemas, and the React web client.",
       individualScope:
-        "Owned Docker containerization, k3s Kubernetes cluster deployment on AWS EC2, AWS CodePipeline & CodeBuild automation with Amazon ECR, Amazon RDS PostgreSQL VPC integration, API Gateway CORS/JWT routing fixes, k6 load testing, plus assigned Spring Boot and React modules.",
-      placeholderNote:
-        "Placeholder: Specify which individual Spring Boot microservices and React pages were built solely by Nisadu vs. the other two team members.",
+        "Owned the Kubernetes (k3s) cluster deployment on AWS EC2, AWS infrastructure setup (Elastic IP, Amazon ECR, Amazon RDS PostgreSQL), automated CI/CD release pipelines (AWS CodePipeline, CodeBuild, deploy-k3s.sh), Vercel-to-AWS proxy/CORS config, and k6 load-testing pipelines.",
     },
     contribution:
-      "3-member team project. Individually led Docker/k3s deployment on AWS EC2, CodePipeline/CodeBuild CI/CD to Amazon ECR, RDS PostgreSQL integration, API Gateway CORS/JWT routing, k6 load testing, and assigned Spring Boot/React modules.",
+      "3-member team project. Individually built the Kubernetes (k3s) deployment, AWS cloud infrastructure (EC2, ECR, RDS, Elastic IP), automated CI/CD rollout pipelines, and k6 load-testing workflows.",
     cardHighlights: [
       "6 Spring Boot microservices behind Spring Cloud Gateway (:9000)",
       "Dockerized k3s deployment on AWS EC2 with Amazon RDS PostgreSQL",

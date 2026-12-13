@@ -791,6 +791,290 @@
   transition: border-color 0.2s ease, background 0.2s ease;
 }
 
+.prevProjectCard {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+  gap: 0.2rem;
+  padding: 1rem 1.15rem;
+  background: rgba(12, 16, 30, 0.8);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  text-decoration: none;
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+.prevProjectCard:hover {
+  background: var(--surface-2);
+  border-color: var(--border-strong);
+}
+
+/* Progressive Disclosure & Consolidated Section Additions */
+.sectionHeadBlock {
+  margin-bottom: 1rem;
+}
+
+.eyebrow {
+  display: inline-block;
+  font-family: var(--project-font-mono);
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #7dd3fc;
+  margin-bottom: 0.25rem;
+}
+
+.heroLead {
+  font-size: 1rem;
+  line-height: 1.62;
+  color: #e2e8f0;
+  max-width: 78ch;
+  margin: 0;
+}
+
+.contextPanel {
+  background: rgba(12, 16, 30, 0.8);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 1.15rem 1.25rem;
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  gap: 1.1rem;
+  margin-bottom: 1rem;
+}
+
+.actorsGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.55rem;
+}
+
+.actorPill {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 10px;
+  padding: 0.55rem 0.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.actorPill strong {
+  font-family: var(--project-font-mono);
+  font-size: 0.75rem;
+  color: #ddd6fe;
+}
+
+.actorPill span {
+  font-size: 0.8rem;
+  line-height: 1.45;
+  color: #cbd5e1;
+}
+
+.contributionsCard {
+  background: rgba(13, 19, 36, 0.86);
+  border: 1px solid rgba(56, 189, 248, 0.28);
+  border-radius: 14px;
+  padding: 1.15rem 1.25rem;
+  margin-bottom: 1.15rem;
+}
+
+.contribHeader {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.6rem;
+  margin-bottom: 0.85rem;
+}
+
+.contribHeader h3 {
+  font-size: 1rem;
+  font-weight: 700;
+  color: #ffffff;
+  margin: 0;
+}
+
+.contribBadge {
+  font-family: var(--project-font-mono);
+  font-size: 0.68rem;
+  padding: 3px 9px;
+  border-radius: 9999px;
+  background: rgba(56, 189, 248, 0.12);
+  border: 1px solid rgba(56, 189, 248, 0.32);
+  color: #7dd3fc;
+}
+
+.contribCols {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.85rem;
+}
+
+.contribCol {
+  background: rgba(255, 255, 255, 0.025);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: 10px;
+  padding: 0.85rem;
+}
+
+.contribMine {
+  border-color: rgba(139, 92, 246, 0.38);
+  background: rgba(139, 92, 246, 0.06);
+}
+
+.contribCol ul,
+.compactBulletList,
+.expandBodyList {
+  margin: 0.45rem 0 0 0;
+  padding-left: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  font-size: 0.81rem;
+  line-height: 1.5;
+  color: #cbd5e1;
+}
+
+.featureCardHead {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.expandStack {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+  margin-top: 0.85rem;
+}
+
+.expandCard {
+  background: rgba(12, 16, 30, 0.82);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 0.9rem 1.05rem;
+}
+
+.expandTrigger {
+  width: 100%;
+  background: transparent;
+  border: none;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  text-align: left;
+  cursor: pointer;
+}
+
+.expandLeft {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  flex: 1 1 280px;
+}
+
+.codeBadge {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 7px;
+  background: rgba(139, 92, 246, 0.16);
+  border: 1px solid rgba(139, 92, 246, 0.35);
+  font-family: var(--project-font-mono);
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: #ddd6fe;
+  margin-top: 2px;
+}
+
+.expandTitle {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #ffffff;
+  margin: 0 0 3px 0;
+}
+
+.expandSummary {
+  font-size: 0.82rem;
+  line-height: 1.5;
+  color: #94a3b8;
+  margin: 0;
+}
+
+.expandAction {
+  font-family: var(--project-font-mono);
+  font-size: 0.72rem;
+  color: #7dd3fc;
+  background: rgba(56, 189, 248, 0.08);
+  border: 1px solid rgba(56, 189, 248, 0.25);
+  border-radius: 7px;
+  padding: 4px 10px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.expandBodyList {
+  padding-top: 0.75rem;
+  margin-top: 0.75rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.evidenceDrawerWrap {
+  margin-top: 0.9rem;
+}
+
+.evidenceDrawerBtn {
+  width: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.8rem 1rem;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px dashed rgba(255, 255, 255, 0.18);
+  color: #cbd5e1;
+  font-family: var(--project-font-mono);
+  font-size: 0.76rem;
+  cursor: pointer;
+}
+
+.challengeHeadRow {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.6rem;
+  margin-bottom: 0.45rem;
+}
+
+.decisionExtra {
+  margin-top: 0.5rem;
+  padding-top: 0.55rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.labelReasoning {
+  color: #ddd6fe;
+  font-weight: 700;
+}
+
+@media (max-width: 900px) {
+  .contextPanel,
+  .contribCols {
+    grid-template-columns: 1fr;
+  }
+}
+
 .nextProjectCard:hover {
   background: var(--surface-2);
   border-color: var(--border-strong);
