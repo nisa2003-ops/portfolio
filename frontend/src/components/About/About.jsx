@@ -1,6 +1,6 @@
 import FadeIn from "../FadeIn";
 import { OWNER } from "../../constants/data";
-import CurrentDirection from "./CurrentDirection";
+import EngineeringHighlights from "./EngineeringHighlights";
 import styles from "./About.module.css";
 
 export default function About() {
@@ -14,7 +14,7 @@ export default function About() {
         <div className={styles.grid}>
           <FadeIn delay={0.1}>
             <h2 className="section-title">
-              Building where software,<br />data and infrastructure meet.
+              Practical engineering from code to cloud infrastructure.
             </h2>
           </FadeIn>
 
@@ -27,9 +27,9 @@ export default function About() {
           </FadeIn>
         </div>
 
-        {/* Current Direction - Primary Focus, Networking & AI showcase */}
+        {/* Engineering Highlights backed by actual project work */}
         <FadeIn delay={0.25}>
-          <CurrentDirection />
+          <EngineeringHighlights />
         </FadeIn>
       </div>
     </section>

@@ -66,10 +66,10 @@ export default function Contact({ onOpenResume }) {
         <div className={styles.wrap}>
           <FadeIn delay={0.1}>
             <h2 className={`section-title ${styles.centreTitle}`}>
-              Let&apos;s Build Something Useful.
+              Open to Cloud, DevOps &amp; Networking Opportunities
             </h2>
             <p className={styles.sub}>
-              Open to cloud, DevOps, networking and backend internships, collaborations and conversations.
+              Looking for a Computer Science undergraduate for Cloud Engineering, DevOps, Networking, or backend internships? Send a message or connect directly via email, GitHub, or LinkedIn.
             </p>
           </FadeIn>
 
@@ -78,9 +78,28 @@ export default function Contact({ onOpenResume }) {
             <FadeIn delay={0.15}>
               <div className={styles.infoPanel}>
                 {[
-                  { label: "Email",    content: OWNER.email,                    copy: true },
-                  { label: "GitHub",   content: "github.com/nisa2003-ops",      href: OWNER.github },
-                  { label: "LinkedIn", content: "linkedin.com/in/nisadu",       href: OWNER.linkedin },
+                  {
+                    label: "Email",
+                    content: OWNER.email,
+                    href: `mailto:${OWNER.email}`,
+                    ariaLabel: `Send email to ${OWNER.email}`,
+                    external: false,
+                    copy: true,
+                  },
+                  {
+                    label: "GitHub",
+                    content: "github.com/nisa2003-ops",
+                    href: OWNER.github,
+                    ariaLabel: "Visit GitHub profile",
+                    external: true,
+                  },
+                  {
+                    label: "LinkedIn",
+                    content: "linkedin.com/in/nisadu-nimsitha",
+                    href: OWNER.linkedin,
+                    ariaLabel: "Visit LinkedIn profile",
+                    external: true,
+                  },
                   { label: "Location", content: OWNER.location },
                 ].map((row, i, arr) => (
                   <div key={row.label}>
@@ -88,14 +107,25 @@ export default function Contact({ onOpenResume }) {
                       <span className={styles.infoLabel}>{row.label}</span>
                       <div className={styles.infoValue}>
                         {row.href ? (
-                          <a href={row.href} target="_blank" rel="noopener noreferrer" className={styles.infoLink}>
+                          <a
+                            href={row.href}
+                            target={row.external ? "_blank" : undefined}
+                            rel={row.external ? "noopener noreferrer" : undefined}
+                            aria-label={row.ariaLabel}
+                            className={styles.infoLink}
+                          >
                             {row.content}
                           </a>
                         ) : (
                           <span>{row.content}</span>
                         )}
                         {row.copy && (
-                          <button type="button" className={styles.copyBtn} onClick={handleCopy}>
+                          <button
+                            type="button"
+                            className={styles.copyBtn}
+                            onClick={handleCopy}
+                            aria-label="Copy email address"
+                          >
                             {copied ? "Copied ✓" : "Copy"}
                           </button>
                         )}
@@ -106,7 +136,7 @@ export default function Contact({ onOpenResume }) {
                 ))}
 
                 <button type="button" className={styles.resumeBtn} onClick={handleResume}>
-                  👁️ View Full CV / Resume
+                  Preview Full CV / Resume
                 </button>
               </div>
             </FadeIn>

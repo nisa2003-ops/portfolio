@@ -1,16 +1,60 @@
 export const OWNER = {
   name: "Nisadu Nimsitha",
-  title: "Computer Science Undergraduate · Cloud, DevOps & Networking",
-  university: "University of Sri Jayawardenepura",
+  title: "Computer Science Undergraduate · Cloud Engineering, DevOps & Networking",
+  availability: "Available for Cloud, DevOps & Networking Internships",
+  heroHeadline: "Building reliable Cloud Infrastructure and DevOps Solutions.",
+  heroDescription:
+    "Computer Science undergraduate interested in cloud infrastructure, automation, container orchestration, networking and reliable software delivery.",
+  university: "University of Sri Jayewardenepura",
   location: "Colombo, Sri Lanka",
   email: "nisadu2003@gmail.com",
   github: "https://github.com/nisa2003-ops",
   linkedin: "https://www.linkedin.com/in/nisadu-nimsitha-512a24348",
   bio: [
-    "I am a Computer Science undergraduate passionate about Cloud Infrastructure, DevOps Engineering, and Networking. My interests include cloud computing, containerization, CI/CD automation, backend development, and machine learning. I enjoy building and deploying practical solutions, automating workflows, and exploring technologies that improve system reliability, scalability, and performance. I am continuously developing my technical skills through hands-on projects and exploring modern infrastructure technologies.",
+    "I am a Computer Science undergraduate at the University of Sri Jayewardenepura focused on Cloud Engineering, DevOps automation, and computer networking. I learn best by building and verifying real deployments—from containerizing Spring Boot microservices on AWS EC2 with k3s and Amazon RDS to provisioning modular VPC networking, IAM, and compute resources with Terraform.",
+    "Across my projects, I focus on practical problem-solving: automating zero-secret CI/CD pipelines, securing container builds, configuring VPC security groups and API gateway routing, and validating reliability through load testing, health probes, and metrics. I continue to strengthen my foundations in Linux, networking, and site reliability engineering through hands-on labs and iterative project work.",
   ],
-  resumeUrl: "/Nisadu_Nimsitha_CV.pdf"
+  resumeUrl: "/Nisadu_Nimsitha_CV.pdf",
 };
+
+export const ENGINEERING_HIGHLIGHTS = [
+  {
+    id: "cloud-automation",
+    title: "Cloud Infrastructure Automation",
+    icon: "cloud",
+    summary:
+      "Provisioning modular AWS VPC networking, security groups, IAM, ECR, and EC2 resources with Terraform, remote state locking, SSH-less AWS SSM access, and cost-conscious topologies.",
+    evidence: "CloudOps · Lanka MicroJob",
+    tags: ["Terraform", "AWS VPC & IAM", "Security Groups", "AWS SSM"],
+  },
+  {
+    id: "secure-cicd",
+    title: "Secure CI/CD Pipelines",
+    icon: "shield",
+    summary:
+      "Automating lint, test, image build, and deployment flows with GitHub Actions OIDC, Trivy vulnerability scanning, non-root Docker images, and AWS CodePipeline rollback.",
+    evidence: "CloudOps · Lanka MicroJob",
+    tags: ["GitHub Actions", "AWS OIDC", "Trivy", "CodePipeline"],
+  },
+  {
+    id: "container-orchestration",
+    title: "Container Orchestration",
+    icon: "containers",
+    summary:
+      "Packaging Spring Boot and FastAPI services into Docker containers and running multi-service workloads on k3s Kubernetes with ClusterIP/NodePort routing and health probes.",
+    evidence: "Lanka MicroJob · CloudOps",
+    tags: ["Kubernetes (k3s)", "Docker", "YAML Manifests", "Health Probes"],
+  },
+  {
+    id: "monitoring-testing",
+    title: "Infrastructure Monitoring & Performance Testing",
+    icon: "metrics",
+    summary:
+      "Instrumenting services with Prometheus RED metrics and Grafana alerts, validating failure modes via chaos drills, and load-testing APIs with k6 up to 100 VUs at 0% errors.",
+    evidence: "CloudOps · Lanka MicroJob",
+    tags: ["Prometheus", "Grafana", "k6 Load Testing", "Chaos Drills"],
+  },
+];
 
 export const NAV_LINKS = [
   { label: "Home", id: "home" },
@@ -37,11 +81,11 @@ export const CAREER_JOURNEY = [
     period: "2026",
     link: "https://codexia-csa.vercel.app/",
     description:
-      "Contributed as an active organizing committee member, lead graphic designer, and co-web developer for CODEXIA - the premier computer science quiz competition and algorithmic challenge organized for Computer Science Department students by the Computer Science Association (CSA), University of Sri Jayewardenepura. Single-handedly designed all official promotional media, while co-developing the official event web platform",
+      "Served on the organizing committee for CODEXIA 2026, an algorithmic challenge and computer science quiz competition hosted by the Computer Science Association (CSA), producing the official visual assets and co-developing the event web platform.",
     highlights: [
-      "Organizing Committee & Event Coordination: Collaborated as an active organizing committee member to manage overall event logistics, guidelines, and competition tracks across various technical domains.",
-      "Graphic Design & Media Production: Single-handedly designed and produced all official event visuals, including promotional flyers, formal invitations, and participant/winner certificates.",
-      "Web Platform Co-Development: Co-developed and launched the official interstellar-themed web platform (codexia-csa.vercel.app) using Next.js, React, and Tailwind CSS, featuring particle starfields, deep space directives, and fully mobile-responsive layouts.",
+      "Event Coordination: Helped manage competition tracks, participant guidelines, and event logistics with the CSA committee.",
+      "Design & Media: Created the official promotional graphics, formal invitations, and participant/winner certificates.",
+      "Web Platform: Co-developed and launched codexia-csa.vercel.app with Next.js, React, and Tailwind CSS, including a canvas starfield and mobile-responsive layouts.",
     ],
     skills: [
       "Next.js",
@@ -66,11 +110,11 @@ export const CAREER_JOURNEY = [
     period: "2026",
     link: "https://www.sathsaradahana.live/",
     description:
-      "Contributed as a member of the web development team to build and launch the official web platform for Sathsara Dahana 2026 — the premier annual cultural concert organized by the Faculty of Applied Sciences, University of Sri Jayewardenepura.",
+      "Collaborated with the faculty web development team to build and launch the official web portal for Sathsara Dahana 2026, the annual cultural concert of the Faculty of Applied Sciences.",
     highlights: [
-      "Collaborated with the team to develop interactive features including the retro terminal bootloader (SATHSARA_DAHANA.EXE), dynamic canvas visuals, and themed storytelling sections.",
-      "Assisted in developing the live selection results portal enabling audition candidates to verify outcomes across Dancing, Singing, and Instrumental categories.",
-      "Helped implement real-time countdown timers, interactive timeline milestones, and a mobile-responsive UI for thousands of university visitors.",
+      "Interactive UI: Built themed storytelling sections, dynamic canvas visuals, and the retro terminal bootloader (SATHSARA_DAHANA.EXE).",
+      "Results Portal: Helped implement the audition verification portal allowing candidates to check selection outcomes across Dancing, Singing, and Instrumental categories.",
+      "Responsive Delivery: Added real-time countdown timers, milestone timelines, and responsive layouts for university visitors.",
     ],
     skills: [
       "Next.js",
@@ -94,10 +138,10 @@ export const CAREER_JOURNEY = [
     logoBackground: "#000000",
     period: "Previous",
     description:
-      "Supported enterprise customers with technical inquiries, active listening, and high-impact issue resolution under fast-paced service SLAs.",
+      "Supported enterprise customers with technical and account inquiries, delivering structured troubleshooting and resolution under strict service level agreements (SLAs).",
     highlights: [
-      "Delivered empathetic, structured troubleshooting and first-contact issue resolution under strict service level standards.",
-      "Strengthened professional communication, active listening, and agile problem solving within cross-functional support teams.",
+      "Incident Resolution: Delivered structured first-contact troubleshooting and timely escalation under strict SLA targets.",
+      "Cross-Team Communication: Strengthened active listening, clear documentation, and collaborative problem-solving across support teams.",
     ],
     skills: [
       "Customer Service",
@@ -307,22 +351,27 @@ export const STATUS_COLORS = {
 
 export const EDUCATION = [
   {
-    degree: "BSc(Hons) in Computer Science",
-    institution: "University of Sri Jayawardenepura",
+    degree: "Bachelor of Science (Hons) in Computer Science",
+    institution: "University of Sri Jayewardenepura",
     logo: "/education/usj-logo.png",
     logoAlt: "University of Sri Jayewardenepura emblem",
     period: "2024 — Present",
     location: "Nugegoda, Sri Lanka",
+    studyAreas: "Computer Science · Statistics · Mathematics",
+    subjectGpa: {
+      label: "Computer Science Subject GPA",
+      value: "3.47",
+    },
     highlights: [
-        "Computer Security",
-        "Service Oriented Computing",
-        "Machine Learning",
-        "Data Structures & Algorithms",
-        "Data Analysis",
-        "Inference Statistics",
-        "Regression Analysis",
-        "Object Oriented Programming",
-        "Database Design & ER Modelling",
+      "Computer Security",
+      "Service Oriented Computing",
+      "Machine Learning",
+      "Data Structures & Algorithms",
+      "Data Analysis",
+      "Inference Statistics",
+      "Regression Analysis",
+      "Object Oriented Programming",
+      "Database Design & ER Modelling",
     ],
   },
   {

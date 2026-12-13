@@ -33,13 +33,20 @@ export default function Education() {
                     <div className={styles.main}>
                       <h3 className={styles.degree}>{ed.degree}</h3>
                       <p className={styles.institution}>{ed.institution}</p>
-                      {i === 0 && <p className={styles.studyAreas}>Computer Science · Statistics · Mathematics</p>}
+                      {ed.studyAreas && <p className={styles.studyAreas}>{ed.studyAreas}</p>}
                     </div>
                   </div>
 
                   <div className={styles.metadata}>
                     <p className={styles.location}>{ed.location}</p>
-                    <span className={styles.period}>{ed.period}</span>
+                    <div className={styles.metaBadges}>
+                      {ed.subjectGpa && (
+                        <span className={styles.gpaBadge}>
+                          {ed.subjectGpa.label}: <strong>{ed.subjectGpa.value}</strong>
+                        </span>
+                      )}
+                      <span className={styles.period}>{ed.period}</span>
+                    </div>
                   </div>
 
                   <div className={styles.details}>

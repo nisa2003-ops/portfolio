@@ -58,7 +58,7 @@ export default function Experience() {
         </FadeIn>
         <FadeIn delay={0.15}>
           <p className="section-description">
-            A cohesive track record bridging enterprise customer operations with hands-on university web engineering leadership and community volunteering.
+            Enterprise customer support experience alongside university web development, design, and event organization.
           </p>
         </FadeIn>
 
@@ -150,25 +150,28 @@ export default function Experience() {
                 <p className={styles.description}>{item.description}</p>
 
                 {item.highlights && item.highlights.length > 0 && (
-                  <ul className={styles.highlights} aria-label="Key contributions and achievements">
-                    {item.highlights.map((highlight, idx) => {
-                      const colonIdx = highlight.indexOf(":");
-                      if (colonIdx > 0 && colonIdx < 50) {
-                        const title = highlight.slice(0, colonIdx);
-                        const rest = highlight.slice(colonIdx + 1);
+                  <div className={styles.highlightsWrap}>
+                    <p className={styles.highlightsHeading}>Key Contributions</p>
+                    <ul className={styles.highlights} aria-label="Key contributions and achievements">
+                      {item.highlights.map((highlight, idx) => {
+                        const colonIdx = highlight.indexOf(":");
+                        if (colonIdx > 0 && colonIdx < 50) {
+                          const title = highlight.slice(0, colonIdx);
+                          const rest = highlight.slice(colonIdx + 1);
+                          return (
+                            <li key={idx} className={styles.highlightItem}>
+                              <strong>{title}:</strong>{rest}
+                            </li>
+                          );
+                        }
                         return (
                           <li key={idx} className={styles.highlightItem}>
-                            <strong>{title}:</strong>{rest}
+                            {highlight}
                           </li>
                         );
-                      }
-                      return (
-                        <li key={idx} className={styles.highlightItem}>
-                          {highlight}
-                        </li>
-                      );
-                    })}
-                  </ul>
+                      })}
+                    </ul>
+                  </div>
                 )}
 
                 <div className={styles.skills} aria-label="Skills & tools applied">
