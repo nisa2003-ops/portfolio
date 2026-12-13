@@ -1,0 +1,667 @@
+.section {
+  position: relative;
+  z-index: 1;
+  padding-top: 5.5rem;
+  padding-bottom: 3rem;
+}
+
+.topBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-bottom: 1.5rem;
+}
+
+.backBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 14px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--border);
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: 0.82rem;
+  font-weight: 500;
+  text-decoration: none;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.backBtn:hover {
+  background: var(--surface-2);
+  border-color: var(--border-strong);
+}
+
+.metaPill {
+  font-family: var(--project-font-mono);
+  font-size: 0.72rem;
+  color: var(--text-dim);
+}
+
+.headerBlock {
+  margin-bottom: 2.25rem;
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.eyebrow {
+  font-family: var(--project-font-mono);
+  font-size: 0.74rem;
+  color: #60a5fa;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-bottom: 0.5rem;
+}
+
+.title {
+  font-family: var(--project-font-title);
+  font-size: clamp(2rem, 3.6vw, 2.75rem);
+  font-weight: 700;
+  color: #60a5fa;
+  letter-spacing: -0.025em;
+  line-height: 1.15;
+  margin-bottom: 0.6rem;
+}
+
+.tagline {
+  font-family: var(--project-font-body);
+  font-size: 0.98rem;
+  line-height: 1.6;
+  color: var(--text-muted);
+  max-width: 78ch;
+}
+
+/* Section 1: Project Overview */
+.overviewGrid {
+  display: grid;
+  grid-template-columns: 1.08fr 0.92fr;
+  gap: 2rem;
+  align-items: start;
+  margin-bottom: 3rem;
+}
+
+.overviewLeft {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  min-width: 0;
+}
+
+.blockHeading,
+.sectionHeading {
+  font-family: var(--project-font-title);
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: #ffffff;
+  letter-spacing: -0.015em;
+  margin-bottom: 0.35rem;
+}
+
+.sectionHeading {
+  margin-bottom: 1.1rem;
+}
+
+.paragraphsList {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.overviewPara {
+  font-family: var(--project-font-body);
+  font-size: 0.92rem;
+  line-height: 1.68;
+  color: #cbd5e1;
+}
+
+.calloutBox {
+  background: rgba(12, 18, 34, 0.85);
+  border: 1px solid rgba(59, 130, 246, 0.22);
+  border-radius: 10px;
+  padding: 0.9rem 1.05rem;
+}
+
+.calloutText {
+  font-family: var(--project-font-body);
+  font-size: 0.85rem;
+  line-height: 1.55;
+  color: #e2e8f0;
+  margin: 0;
+}
+
+.placeholderBox {
+  font-family: var(--project-font-mono);
+  font-size: 0.72rem;
+  line-height: 1.45;
+  color: #fbbf24;
+  background: rgba(245, 158, 11, 0.08);
+  border: 1px dashed rgba(245, 158, 11, 0.32);
+  border-radius: 8px;
+  padding: 0.65rem 0.85rem;
+}
+
+.overviewRight {
+  min-width: 0;
+}
+
+.snapshotCard,
+.notFoundCard {
+  background: rgba(12, 16, 30, 0.85);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.snapshotHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.snapshotEyebrow {
+  font-family: var(--project-font-mono);
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #7dd3fc;
+}
+
+.expandBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 8px;
+  background: rgba(56, 189, 248, 0.1);
+  border: 1px solid rgba(56, 189, 248, 0.3);
+  color: #7dd3fc;
+  font-family: var(--project-font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.expandBtn:hover {
+  background: rgba(56, 189, 248, 0.2);
+  color: #ffffff;
+}
+
+.metricsGrid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.6rem;
+}
+
+.metricTile {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 0.6rem 0.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.metricLabel {
+  font-family: var(--project-font-mono);
+  font-size: 0.61rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-dim);
+}
+
+.metricValue {
+  font-family: var(--project-font-mono);
+  font-size: 0.85rem;
+  color: #ffffff;
+}
+
+.subLabel {
+  display: block;
+  font-family: var(--project-font-mono);
+  font-size: 0.65rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-dim);
+  margin-bottom: 0.45rem;
+}
+
+.archFlowItems {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.archFlowNode {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-family: var(--project-font-mono);
+  font-size: 0.74rem;
+  color: #e2e8f0;
+  background: rgba(255, 255, 255, 0.025);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 7px;
+  padding: 0.4rem 0.65rem;
+}
+
+.archFlowIndex {
+  color: #60a5fa;
+  font-weight: 700;
+  font-size: 0.68rem;
+}
+
+.testingSummary {
+  font-family: var(--project-font-body);
+  font-size: 0.8rem;
+  line-height: 1.5;
+  color: var(--text-muted);
+  border-top: 1px solid var(--border);
+  padding-top: 0.75rem;
+}
+
+/* Section Spacing */
+.sectionBlock {
+  margin-bottom: 3rem;
+}
+
+.sectionHeaderRow {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-bottom: 1rem;
+}
+
+.sectionHeaderRow .sectionHeading {
+  margin-bottom: 0.3rem;
+}
+
+.sectionSub {
+  font-size: 0.88rem;
+  color: var(--text-muted);
+}
+
+/* Key Features 3-Col Grid */
+.featuresGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+}
+
+.featureCard {
+  background: rgba(12, 16, 30, 0.82);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 1.15rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.featureIconBadge {
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  background: rgba(59, 130, 246, 0.14);
+  border: 1px solid rgba(59, 130, 246, 0.3);
+  color: #60a5fa;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.featureTitle {
+  font-family: var(--project-font-title);
+  font-size: 0.96rem;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.featureDesc {
+  font-family: var(--project-font-body);
+  font-size: 0.83rem;
+  line-height: 1.52;
+  color: var(--text-muted);
+}
+
+/* Technologies Used 4-Col Grid */
+.techGrid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.9rem;
+}
+
+.techCard {
+  background: rgba(12, 16, 30, 0.82);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 1rem 1.05rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.techName {
+  font-family: var(--project-font-title);
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.techDesc {
+  font-family: var(--project-font-body);
+  font-size: 0.8rem;
+  line-height: 1.48;
+  color: var(--text-muted);
+}
+
+/* Interactive Architecture & Numbered Pipeline Steps */
+.interactiveHolder {
+  margin-bottom: 1.25rem;
+}
+
+.pipelineStack {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.pipelineStepCard {
+  background: rgba(12, 16, 30, 0.82);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 1rem 1.2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.pipelineStepTitle {
+  font-family: var(--project-font-title);
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #60a5fa;
+}
+
+.pipelineStepDesc {
+  font-family: var(--project-font-body);
+  font-size: 0.86rem;
+  line-height: 1.55;
+  color: #cbd5e1;
+}
+
+/* Challenges & Solutions */
+.challengesStack {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.challengeCard {
+  background: rgba(12, 16, 30, 0.82);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 1.15rem 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.challengeTitle {
+  font-family: var(--project-font-title);
+  font-size: 0.98rem;
+  font-weight: 700;
+  color: #ffffff;
+  margin-bottom: 0.15rem;
+}
+
+.challengeLine,
+.solutionLine {
+  font-family: var(--project-font-body);
+  font-size: 0.86rem;
+  line-height: 1.55;
+  color: #cbd5e1;
+}
+
+.challengeLabel {
+  font-weight: 700;
+  color: #60a5fa;
+}
+
+.solutionLabel {
+  font-weight: 700;
+  color: #34d399;
+}
+
+/* Key Learnings */
+.learningsBox {
+  border-top: 1px solid var(--border);
+  padding-top: 1rem;
+}
+
+.learningsList {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.learningItem {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+  font-family: var(--project-font-body);
+  font-size: 0.88rem;
+  line-height: 1.55;
+  color: #cbd5e1;
+}
+
+.learningCheck {
+  color: #34d399;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+/* Project Links & Case Pagination */
+.projectLinksRow {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  flex-wrap: wrap;
+  margin-bottom: 1.75rem;
+}
+
+.linkBtnPrimary {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 9px 18px;
+  border-radius: 8px;
+  background: #2563eb;
+  border: 1px solid #3b82f6;
+  color: #ffffff;
+  font-size: 0.84rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background 0.2s ease;
+}
+
+.linkBtnPrimary:hover {
+  background: #1d4ed8;
+}
+
+.linkBtnSecondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 9px 16px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--border);
+  color: #e2e8f0;
+  font-size: 0.84rem;
+  font-weight: 500;
+  text-decoration: none;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.linkBtnSecondary:hover {
+  background: var(--surface-2);
+  border-color: var(--border-strong);
+  color: #ffffff;
+}
+
+.caseNav {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--border);
+}
+
+.caseNavCard {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding: 1rem 1.15rem;
+  background: rgba(12, 16, 30, 0.72);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  text-decoration: none;
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+.caseNavCard:hover {
+  background: var(--surface-2);
+  border-color: var(--border-strong);
+}
+
+.caseNavCardRight {
+  text-align: right;
+  align-items: flex-end;
+}
+
+.caseNavDir {
+  font-family: var(--project-font-mono);
+  font-size: 0.7rem;
+  color: #60a5fa;
+}
+
+.caseNavTitle {
+  font-family: var(--project-font-title);
+  font-size: 0.96rem;
+  color: #ffffff;
+}
+
+/* Light Mode Overrides */
+:global([data-theme="light"]) .title {
+  color: #2563eb;
+}
+
+:global([data-theme="light"]) .blockHeading,
+:global([data-theme="light"]) .sectionHeading,
+:global([data-theme="light"]) .featureTitle,
+:global([data-theme="light"]) .techName,
+:global([data-theme="light"]) .challengeTitle,
+:global([data-theme="light"]) .metricValue,
+:global([data-theme="light"]) .caseNavTitle {
+  color: #0f172a;
+}
+
+:global([data-theme="light"]) .snapshotCard,
+:global([data-theme="light"]) .featureCard,
+:global([data-theme="light"]) .techCard,
+:global([data-theme="light"]) .pipelineStepCard,
+:global([data-theme="light"]) .challengeCard,
+:global([data-theme="light"]) .caseNavCard,
+:global([data-theme="light"]) .notFoundCard {
+  background: #ffffff;
+  border-color: rgba(15, 23, 42, 0.1);
+}
+
+:global([data-theme="light"]) .calloutBox {
+  background: #f0f9ff;
+  border-color: rgba(2, 132, 199, 0.25);
+}
+
+:global([data-theme="light"]) .calloutText,
+:global([data-theme="light"]) .overviewPara,
+:global([data-theme="light"]) .pipelineStepDesc,
+:global([data-theme="light"]) .challengeLine,
+:global([data-theme="light"]) .solutionLine,
+:global([data-theme="light"]) .learningItem,
+:global([data-theme="light"]) .archFlowNode {
+  color: #334155;
+}
+
+:global([data-theme="light"]) .metricTile,
+:global([data-theme="light"]) .archFlowNode,
+:global([data-theme="light"]) .linkBtnSecondary,
+:global([data-theme="light"]) .backBtn {
+  background: #f8fafc;
+  border-color: rgba(15, 23, 42, 0.12);
+  color: #0f172a;
+}
+
+:global([data-theme="light"]) .placeholderBox {
+  color: #92400e;
+  background: #fffbeb;
+  border-color: #fcd34d;
+}
+
+/* Responsive Breakpoints */
+@media (max-width: 1024px) {
+  .overviewGrid {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+
+  .featuresGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .techGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .section {
+    padding-top: 4.5rem;
+  }
+
+  .featuresGrid,
+  .techGrid,
+  .metricsGrid,
+  .caseNav {
+    grid-template-columns: 1fr;
+  }
+
+  .caseNavCardRight {
+    text-align: left;
+    align-items: flex-start;
+  }
+
+  .projectLinksRow {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .projectLinksRow > a {
+    width: 100%;
+    justify-content: center;
+  }
+}

@@ -1,20 +1,27 @@
 import { useState } from "react";
 import { useHaptics } from "../../../hooks/useHaptics";
+import { CLOUDOPS_NODES } from "./architectureSpecs";
+import ArchitectureInspector from "./ArchitectureInspector";
 import styles from "./visuals.module.css";
 
 const TABS = [
-  { id: "iac", label: "Terraform IaC" },
+  { id: "arch", label: "Architecture" },
+  { id: "iac", label: "Terraform" },
   { id: "cicd", label: "OIDC CI/CD" },
-  { id: "chaos", label: "Chaos & Alerts" },
+  { id: "chaos", label: "Observability" },
 ];
 
-export default function CloudOpsBlueprintVisual() {
-  const [activeTab, setActiveTab] = useState("iac");
+export default function CloudOpsBlueprintVisual({ onExpandArchitecture }) {
+  const [activeTab, setActiveTab] = useState("arch");
+  const [selectedNode, setSelectedNode] = useState("oidc");
   const { triggerTapHaptic } = useHaptics();
 
-  const handleTabChange = (tabId) => {
+  const inspector = CLOUDOPS_NODES[selectedNode] || CLOUDOPS_NODES.oidc;
+  const isConnected = (id) => inspector.connected?.includes(id);
+
+  const handleNodeSelect = (nodeId) => {
     triggerTapHaptic();
-    setActiveTab(tabId);
+    setSelectedNode(nodeId);
   };
 
   return (
@@ -22,14 +29,10 @@ export default function CloudOpsBlueprintVisual() {
       {/* Top Header */}
       <div className={styles.blueprintHeader}>
         <div className={styles.blueprintTitle}>
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
-            <polyline points="16 18 22 12 16 6" />
-            <polyline points="8 6 2 12 8 18" />
-          </svg>
-          <span>CloudOps · SRE Stack</span>
+          <span>CloudOps · Interactive Architecture</span>
         </div>
 
-        <div className={styles.cloudopsHeaderRight}>
+        <div className={styles.headerActionsGroup}>
           <div className={styles.cloudopsTabs} role="tablist" aria-label="CloudOps architecture views">
             {TABS.map((tab) => (
               <button
@@ -38,16 +41,132 @@ export default function CloudOpsBlueprintVisual() {
                 role="tab"
                 aria-selected={activeTab === tab.id}
                 className={`${styles.cloudopsTabBtn} ${activeTab === tab.id ? styles.cloudopsTabBtnActive : ""}`}
-                onClick={() => handleTabChange(tab.id)}
+                onClick={() => {
+                  triggerTapHaptic();
+                  setActiveTab(tab.id);
+                }}
               >
                 {tab.label}
               </button>
             ))}
           </div>
+
+          {onExpandArchitecture && (
+            <button
+              type="button"
+              className={styles.expandDiagBtn}
+              onClick={() => {
+                triggerTapHaptic();
+                onExpandArchitecture();
+              }}
+              aria-label="Expand CloudOps architecture diagram"
+              title="Open full CloudOps architecture diagram"
+            >
+              Expand ⤢
+            </button>
+          )}
         </div>
       </div>
 
-      {/* TAB 1: MODULAR TERRAFORM & COST/SECURITY HARDENING */}
+      {/* TAB 1: INTERACTIVE SYSTEM ARCHITECTURE TOPOLOGY */}
+      {activeTab === "arch" && (
+        <div className={styles.cloudopsPanel}>
+          <div className={styles.archCanvas}>
+            <div className={styles.archHintBar}>
+              <span>Click any infrastructure or pipeline node to inspect IAM, VPC &amp; SRE details</span>
+            </div>
+
+            {/* Delivery Plane */}
+            <div className={styles.archTierRow}>
+              <button
+                type="button"
+                aria-pressed={selectedNode === "github"}
+                onClick={() => handleNodeSelect("github")}
+                className={`${styles.archNode} ${styles.archNodeBtn} ${selectedNode === "github" ? styles.archNodeSelected : isConnected("github") ? styles.archNodeConnected : ""}`}
+              >
+                <span className={styles.archNodeTag}>CI Pipeline</span>
+                <strong className={styles.archNodeTitle}>GitHub Actions</strong>
+                <span className={styles.archNodeSub}>Flake8 · Pytest · Trivy</span>
+              </button>
+              <span className={styles.archArrow} aria-hidden="true">→</span>
+              <button
+                type="button"
+                aria-pressed={selectedNode === "oidc"}
+                onClick={() => handleNodeSelect("oidc")}
+                className={`${styles.archNode} ${styles.archNodeBtn} ${styles.archNodeAccent} ${selectedNode === "oidc" ? styles.archNodeSelected : isConnected("oidc") ? styles.archNodeConnected : ""}`}
+              >
+                <span className={styles.archNodeTag}>Federation</span>
+                <strong className={styles.archNodeTitle}>AWS IAM OIDC</strong>
+                <span className={styles.archNodeSub}>Zero static secrets</span>
+              </button>
+              <span className={styles.archArrow} aria-hidden="true">→</span>
+              <button
+                type="button"
+                aria-pressed={selectedNode === "ecr"}
+                onClick={() => handleNodeSelect("ecr")}
+                className={`${styles.archNode} ${styles.archNodeBtn} ${selectedNode === "ecr" ? styles.archNodeSelected : isConnected("ecr") ? styles.archNodeConnected : ""}`}
+              >
+                <span className={styles.archNodeTag}>Registry</span>
+                <strong className={styles.archNodeTitle}>Amazon ECR</strong>
+                <span className={styles.archNodeSub}>:sha &amp; :previous</span>
+              </button>
+            </div>
+
+            <div className={styles.archConnectorDown} aria-hidden="true">
+              <span>AWS SSM Run Command (Port 22 Closed)</span>
+            </div>
+
+            {/* AWS VPC & Compute */}
+            <div className={styles.archClusterBox}>
+              <div className={styles.archClusterHeader}>
+                <span>AWS VPC (Zero-NAT Dev Layout) · Terraform IaC</span>
+                <span className={styles.archClusterMeta}>Security Groups + SSM</span>
+              </div>
+              <div className={styles.archBottomSplit}>
+                <button
+                  type="button"
+                  aria-pressed={selectedNode === "fastapi"}
+                  onClick={() => handleNodeSelect("fastapi")}
+                  className={`${styles.archNode} ${styles.archNodeBtn} ${selectedNode === "fastapi" ? styles.archNodeSelected : isConnected("fastapi") ? styles.archNodeConnected : ""}`}
+                >
+                  <span className={styles.archNodeTag}>Runtime (EC2)</span>
+                  <strong className={styles.archNodeTitle}>FastAPI Container</strong>
+                  <span className={styles.archNodeSub}>Non-root UID 10001 · /health /ready</span>
+                </button>
+                <button
+                  type="button"
+                  aria-pressed={selectedNode === "observability"}
+                  onClick={() => handleNodeSelect("observability")}
+                  className={`${styles.archNode} ${styles.archNodeBtn} ${styles.archNodeData} ${selectedNode === "observability" ? styles.archNodeSelected : isConnected("observability") ? styles.archNodeConnected : ""}`}
+                >
+                  <span className={styles.archNodeTag}>Telemetry</span>
+                  <strong className={styles.archNodeTitle}>Prometheus &amp; Grafana</strong>
+                  <span className={styles.archNodeSub}>RED /metrics · Alert Rules</span>
+                </button>
+              </div>
+            </div>
+
+            <ArchitectureInspector node={inspector} />
+          </div>
+
+          <div className={styles.cloudopsMetricsRow}>
+            <div className={styles.cloudopsMiniTile}>
+              <span className={styles.miniMetricLabel}>Container User</span>
+              <span className={styles.miniMetricVal} style={{ color: "#38bdf8" }}>UID 10001</span>
+            </div>
+            <div className={styles.cloudopsMiniTile}>
+              <span className={styles.miniMetricLabel}>SSH Port 22</span>
+              <span className={styles.miniMetricVal} style={{ color: "#4ade80" }}>Closed (SSM)</span>
+            </div>
+            <div className={styles.cloudopsMiniTile}>
+              <span className={styles.miniMetricLabel}>Dev VPC Savings</span>
+              <span className={styles.miniMetricVal} style={{ color: "#a78bfa" }}>~$32/mo</span>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* TAB 2: MODULAR TERRAFORM & COST/SECURITY HARDENING */}
       {activeTab === "iac" && (
         <div className={styles.cloudopsPanel}>
           <div className={styles.treeContainer}>
@@ -78,24 +197,16 @@ export default function CloudOpsBlueprintVisual() {
             </div>
           </div>
 
-          <div className={styles.cloudopsMetricsRow}>
-            <div className={styles.cloudopsMiniTile}>
-              <span className={styles.miniMetricLabel}>Container User</span>
-              <span className={styles.miniMetricVal} style={{ color: "#38bdf8" }}>UID 10001</span>
-            </div>
-            <div className={styles.cloudopsMiniTile}>
-              <span className={styles.miniMetricLabel}>SSH Port 22</span>
-              <span className={styles.miniMetricVal} style={{ color: "#4ade80" }}>Closed (SSM)</span>
-            </div>
-            <div className={styles.cloudopsMiniTile}>
-              <span className={styles.miniMetricLabel}>Dev VPC Cost</span>
-              <span className={styles.miniMetricVal} style={{ color: "#a78bfa" }}>~$32/mo Saved</span>
-            </div>
+          <div className={styles.cloudopsNoteBox}>
+            <span className={`${styles.phaseTag} ${styles.phaseDone}`}>IaC Modules</span>
+            <span className={styles.milestoneDesc}>
+              Reproducible AWS networking, IAM roles, ECR registry, and EC2 compute managed via modular Terraform.
+            </span>
           </div>
         </div>
       )}
 
-      {/* TAB 2: ZERO-SECRET OIDC CI/CD & AUTO ROLLBACK */}
+      {/* TAB 3: ZERO-SECRET OIDC CI/CD & AUTO ROLLBACK */}
       {activeTab === "cicd" && (
         <div className={styles.cloudopsPanel}>
           <div className={styles.cloudopsFlowGroup}>
@@ -135,7 +246,7 @@ export default function CloudOpsBlueprintVisual() {
         </div>
       )}
 
-      {/* TAB 3: PROMETHEUS RED TELEMETRY & CHAOS DRILLS */}
+      {/* TAB 4: PROMETHEUS RED TELEMETRY & CHAOS DRILLS */}
       {activeTab === "chaos" && (
         <div className={styles.cloudopsPanel}>
           <div className={styles.cloudopsAlertsGrid}>
@@ -159,7 +270,7 @@ export default function CloudOpsBlueprintVisual() {
           <div className={styles.cloudopsNoteBox}>
             <span className={`${styles.phaseTag} ${styles.phaseDone}`}>RED Telemetry</span>
             <span className={styles.milestoneDesc}>
-              <code>compose.yaml</code> + <code>simulate_traffic.py</code> + <code>health_check.py</code> validate Prometheus alerts &amp; Grafana (excluding <code>/metrics</code> scrapes).
+              <code>compose.yaml</code>, <code>simulate_traffic.py</code>, and <code>health_check.py</code> validate Prometheus alerts &amp; Grafana dashboards.
             </span>
           </div>
         </div>

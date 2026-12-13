@@ -3,7 +3,7 @@ import { NAV_LINKS } from "../../constants/data";
 import { useHaptics } from "../../hooks/useHaptics";
 import styles from "./Navbar.module.css";
 
-export default function Navbar({ theme, toggleTheme, onOpenResume }) {
+export default function Navbar({ theme, toggleTheme, onOpenResume, onNavigateSection }) {
   const [active, setActive] = useState("home");
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
@@ -29,8 +29,12 @@ export default function Navbar({ theme, toggleTheme, onOpenResume }) {
   }, []);
 
   const scrollTo = (id) => {
-    document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
     setMenuOpen(false);
+    if (onNavigateSection) {
+      onNavigateSection(id);
+      return;
+    }
+    document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
   };
 
   return (
@@ -41,7 +45,11 @@ export default function Navbar({ theme, toggleTheme, onOpenResume }) {
           className={styles.logo}
           onClick={() => {
             triggerTapHaptic();
-            window.scrollTo({ top: 0, behavior: "smooth" });
+            if (onNavigateSection) {
+              onNavigateSection("home");
+            } else {
+              window.scrollTo({ top: 0, behavior: "smooth" });
+            }
           }}
           aria-label="Back to top"
         >

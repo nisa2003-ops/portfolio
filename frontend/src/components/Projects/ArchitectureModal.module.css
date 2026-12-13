@@ -732,3 +732,47 @@
     gap: 0.75rem;
   }
 }
+
+.inlineSvgContainer {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: #0d1322;
+  padding: 0.75rem;
+}
+
+.inlineSvg {
+  display: block;
+  width: 100%;
+  min-width: 680px;
+  height: auto;
+}
+
+.interactiveDiagramWrap {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.svgInteractiveHint {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  margin: 0;
+}
+
+.svgNodeGroup {
+  cursor: pointer;
+  transition: opacity 0.15s ease;
+}
+
+.svgNodeGroup:hover {
+  opacity: 0.92;
+}
+
+.svgNodeGroup:focus-visible {
+  outline: 2px solid #a78bfa;
+  outline-offset: 2px;
+}

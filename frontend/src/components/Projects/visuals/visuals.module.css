@@ -1,99 +1,118 @@
 /* ── Shared Visual Styles for Selected Work Bento Cards ── */
 
 /* -------------------------------------------------------------
-   LANKA MICROJOB: Live Kubernetes & CI/CD Terminal Visualizer
+   LANKA MICROJOB: System Architecture & Cluster Visualizer
    ------------------------------------------------------------- */
 .terminalCard {
   width: 100%;
   height: 100%;
-  min-height: 280px;
-  background: linear-gradient(135deg, rgba(10, 16, 30, 0.94) 0%, rgba(6, 10, 20, 0.98) 100%);
-  border: 1px solid rgba(56, 189, 248, 0.24);
-  border-radius: 16px;
-  padding: 1.15rem 1.25rem 1.25rem;
+  min-height: 260px;
+  background: rgba(10, 15, 28, 0.78);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 14px;
+  padding: 1rem 1.1rem 1.1rem;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
   gap: 0.75rem;
   position: relative;
   overflow: hidden;
-  box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  min-width: 0;
 }
 
 .terminalHeader {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 0.65rem;
+  gap: 0.5rem;
   flex-wrap: wrap;
   padding-bottom: 0.55rem;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
 }
 
 .windowControls {
   display: flex;
   align-items: center;
   gap: 6px;
+  min-width: 0;
+}
+
+.headerActionsGroup {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  flex-wrap: wrap;
 }
 
 .dot {
-  width: 9px;
-  height: 9px;
+  width: 8px;
+  height: 8px;
   border-radius: 50%;
 }
 
-.dotRed {
-  background: #ef4444;
-}
-
-.dotYellow {
-  background: #f59e0b;
-}
-
-.dotGreen {
-  background: #10b981;
-}
+.dotRed { background: #ef4444; }
+.dotYellow { background: #f59e0b; }
+.dotGreen { background: #10b981; }
 
 .terminalTitle {
   font-family: var(--project-font-mono);
   font-size: 0.68rem;
   font-weight: 600;
   color: #94a3b8;
-  margin-left: 6px;
-  letter-spacing: 0.02em;
+  letter-spacing: 0.03em;
 }
 
 .terminalTabs {
   display: flex;
   align-items: center;
-  gap: 5px;
+  gap: 4px;
+  flex-wrap: wrap;
 }
 
 .tabBtn {
   font-family: var(--project-font-mono);
-  font-size: 0.66rem;
+  font-size: 0.65rem;
   font-weight: 600;
-  padding: 3px 9px;
+  padding: 4px 9px;
   border-radius: 6px;
-  background: rgba(255, 255, 255, 0.05);
+  background: rgba(255, 255, 255, 0.04);
   border: 1px solid rgba(255, 255, 255, 0.08);
   color: #94a3b8;
   cursor: pointer;
-  transition: all 0.2s ease;
+  transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease;
   white-space: nowrap;
 }
 
 .tabBtn:hover {
-  background: rgba(56, 189, 248, 0.12);
-  color: #38bdf8;
-  border-color: rgba(56, 189, 248, 0.35);
+  background: rgba(56, 189, 248, 0.1);
+  color: #e2e8f0;
+  border-color: rgba(56, 189, 248, 0.3);
 }
 
 .tabBtnActive {
-  background: rgba(56, 189, 248, 0.18) !important;
-  color: #38bdf8 !important;
-  border-color: rgba(56, 189, 248, 0.5) !important;
-  box-shadow: 0 0 12px rgba(56, 189, 248, 0.25);
+  background: rgba(56, 189, 248, 0.14) !important;
+  color: #7dd3fc !important;
+  border-color: rgba(56, 189, 248, 0.42) !important;
+}
+
+.expandDiagBtn {
+  font-family: var(--project-font-mono);
+  font-size: 0.64rem;
+  font-weight: 600;
+  padding: 4px 9px;
+  border-radius: 6px;
+  background: rgba(139, 92, 246, 0.12);
+  border: 1px solid rgba(139, 92, 246, 0.32);
+  color: #c4b5fd;
+  cursor: pointer;
+  transition: background 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+  white-space: nowrap;
+}
+
+.expandDiagBtn:hover {
+  background: rgba(139, 92, 246, 0.22);
+  border-color: rgba(139, 92, 246, 0.5);
+  color: #ffffff;
 }
 
 /* Terminal Body Screen */
@@ -1011,17 +1030,17 @@
   width: 100%;
   height: 100%;
   min-height: 260px;
-  background: linear-gradient(135deg, rgba(11, 21, 40, 0.88) 0%, rgba(8, 14, 28, 0.96) 100%);
-  border: 1px solid rgba(56, 189, 248, 0.2);
-  border-radius: 16px;
-  padding: 1.15rem 1.25rem;
+  background: rgba(10, 15, 28, 0.78);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 14px;
+  padding: 1rem 1.1rem;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
   gap: 0.75rem;
-  box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.08);
   position: relative;
   overflow: hidden;
+  min-width: 0;
 }
 
 .blueprintHeader {
@@ -1294,16 +1313,16 @@
 .mlopsCard {
   width: 100%;
   height: 100%;
-  min-height: 260px;
-  background: linear-gradient(135deg, rgba(13, 24, 20, 0.92) 0%, rgba(8, 16, 13, 0.97) 100%);
-  border: 1px solid rgba(52, 211, 153, 0.28);
-  border-radius: 16px;
-  padding: 1.25rem;
+  min-height: 240px;
+  background: rgba(10, 15, 28, 0.78);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 14px;
+  padding: 1rem 1.1rem;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  gap: 0.85rem;
-  box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  gap: 0.75rem;
+  min-width: 0;
 }
 
 .mlopsHeader {
@@ -1311,6 +1330,7 @@
   align-items: center;
   justify-content: space-between;
   gap: 0.5rem;
+  flex-wrap: wrap;
   padding-bottom: 0.5rem;
   border-bottom: 1px solid rgba(255, 255, 255, 0.06);
 }
@@ -2214,4 +2234,463 @@
   .blueprintCard {
     padding: 0.95rem 0.95rem;
   }
+}
+
+/* -------------------------------------------------------------
+   CLEAN ARCHITECTURE TOPOLOGY DIAGRAMS (01, 02, 03)
+   ------------------------------------------------------------- */
+.archCanvas {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  width: 100%;
+  min-width: 0;
+}
+
+.archTierRow {
+  display: flex;
+  align-items: stretch;
+  gap: 0.45rem;
+  width: 100%;
+}
+
+.archNode {
+  flex: 1;
+  min-width: 0;
+  background: rgba(15, 23, 42, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 9px;
+  padding: 0.5rem 0.6rem;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.archNodeAccent {
+  border-color: rgba(56, 189, 248, 0.35);
+  background: rgba(14, 30, 52, 0.72);
+}
+
+.archNodeData {
+  border-color: rgba(52, 211, 153, 0.32);
+  background: rgba(11, 29, 26, 0.72);
+}
+
+.archNodeTag {
+  font-family: var(--project-font-mono);
+  font-size: 0.56rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #94a3b8;
+}
+
+.archNodeTitle {
+  font-family: var(--project-font-mono);
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: #f8fafc;
+  line-height: 1.25;
+  overflow-wrap: break-word;
+}
+
+.archNodeSub {
+  font-family: var(--project-font-body);
+  font-size: 0.65rem;
+  color: #94a3b8;
+  line-height: 1.3;
+}
+
+.archArrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #64748b;
+  font-family: var(--project-font-mono);
+  font-size: 0.8rem;
+  flex-shrink: 0;
+}
+
+.archConnectorDown {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  font-family: var(--project-font-mono);
+  font-size: 0.58rem;
+  color: #94a3b8;
+  padding: 2px 0;
+}
+
+.archConnectorDown::before,
+.archConnectorDown::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.archClusterBox {
+  background: rgba(7, 11, 22, 0.78);
+  border: 1px dashed rgba(139, 92, 246, 0.35);
+  border-radius: 10px;
+  padding: 0.55rem 0.65rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.archClusterHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  font-family: var(--project-font-mono);
+  font-size: 0.62rem;
+  font-weight: 600;
+  color: #c4b5fd;
+}
+
+.archClusterMeta {
+  color: #94a3b8;
+  font-weight: 500;
+}
+
+.archSvcGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.4rem;
+}
+
+.archSvcPill {
+  background: rgba(15, 23, 42, 0.82);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 7px;
+  padding: 0.35rem 0.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.archSvcTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+}
+
+.archSvcName {
+  font-family: var(--project-font-mono);
+  font-size: 0.62rem;
+  font-weight: 600;
+  color: #e2e8f0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.archSvcPort {
+  font-family: var(--project-font-mono);
+  font-size: 0.58rem;
+  color: #38bdf8;
+  flex-shrink: 0;
+}
+
+.archSvcRoute {
+  font-family: var(--project-font-mono);
+  font-size: 0.56rem;
+  color: #64748b;
+}
+
+.archBottomSplit {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.45rem;
+}
+
+.mlopsModelRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.mlopsModelName {
+  font-family: var(--project-font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #34d399;
+}
+
+/* Light Mode Overrides for Architecture Diagrams */
+:global([data-theme="light"]) .terminalCard,
+:global([data-theme="light"]) .blueprintCard,
+:global([data-theme="light"]) .mlopsCard {
+  background: #f8fafc;
+  border-color: rgba(15, 23, 42, 0.12);
+  box-shadow: none;
+}
+
+:global([data-theme="light"]) .archNode,
+:global([data-theme="light"]) .archSvcPill {
+  background: #ffffff;
+  border-color: rgba(15, 23, 42, 0.12);
+}
+
+:global([data-theme="light"]) .archNodeAccent {
+  background: #f0f9ff;
+  border-color: rgba(2, 132, 199, 0.35);
+}
+
+:global([data-theme="light"]) .archNodeData {
+  background: #f0fdf4;
+  border-color: rgba(22, 163, 74, 0.35);
+}
+
+:global([data-theme="light"]) .archNodeTitle,
+:global([data-theme="light"]) .archSvcName {
+  color: #0f172a;
+}
+
+:global([data-theme="light"]) .archNodeSub,
+:global([data-theme="light"]) .archNodeTag,
+:global([data-theme="light"]) .archConnectorDown {
+  color: #475569;
+}
+
+:global([data-theme="light"]) .archClusterBox {
+  background: #f1f5f9;
+  border-color: rgba(124, 58, 237, 0.32);
+}
+
+:global([data-theme="light"]) .archClusterHeader {
+  color: #6d28d9;
+}
+
+:global([data-theme="light"]) .archSvcPort {
+  color: #0284c7;
+}
+
+:global([data-theme="light"]) .expandDiagBtn {
+  background: rgba(124, 58, 237, 0.08);
+  border-color: rgba(124, 58, 237, 0.25);
+  color: #6d28d9;
+}
+
+:global([data-theme="light"]) .expandDiagBtn:hover {
+  background: rgba(124, 58, 237, 0.15);
+  color: #4c1d95;
+}
+
+:global([data-theme="light"]) .mlopsModelName {
+  color: #059669;
+}
+
+/* Mobile Responsive Architecture Stacking */
+@media (max-width: 640px) {
+  .archTierRow {
+    flex-direction: column;
+    gap: 0.3rem;
+  }
+
+  .archArrow {
+    transform: rotate(90deg);
+    line-height: 1;
+    font-size: 0.7rem;
+  }
+
+  .archSvcGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .archBottomSplit {
+    grid-template-columns: 1fr;
+  }
+
+  .headerActionsGroup {
+    width: 100%;
+    justify-content: space-between;
+  }
+}
+
+@media (max-width: 400px) {
+  .archSvcGrid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Interactive Node Buttons & Component Inspector */
+.archNodeBtn {
+  text-align: left;
+  cursor: pointer;
+  font: inherit;
+  transition: border-color 0.18s ease, background 0.18s ease, transform 0.18s ease;
+}
+
+.archNodeBtn:hover {
+  border-color: rgba(56, 189, 248, 0.45);
+  background: rgba(20, 32, 56, 0.85);
+}
+
+.archNodeSelected {
+  border-color: #8b5cf6 !important;
+  background: rgba(30, 27, 68, 0.85) !important;
+  box-shadow: 0 0 0 1px rgba(139, 92, 246, 0.45);
+}
+
+.archNodeConnected {
+  border-color: rgba(56, 189, 248, 0.48) !important;
+  background: rgba(14, 29, 52, 0.78) !important;
+}
+
+.archHintBar {
+  font-family: var(--project-font-mono);
+  font-size: 0.6rem;
+  color: #94a3b8;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.archFlowStrip {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+  font-family: var(--project-font-mono);
+  font-size: 0.62rem;
+  color: #cbd5e1;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 6px;
+  padding: 0.3rem 0.5rem;
+  margin: 0.15rem 0;
+}
+
+.archFlowStrip strong {
+  color: #7dd3fc;
+}
+
+.archFlowArrow {
+  color: #64748b;
+}
+
+.archInspectorSpecs {
+  list-style: none;
+  margin: 0.2rem 0 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.archInspectorSpecs li {
+  position: relative;
+  padding-left: 0.75rem;
+  font-family: var(--project-font-body);
+  font-size: 0.71rem;
+  line-height: 1.4;
+  color: #94a3b8;
+}
+
+.archInspectorSpecs li::before {
+  content: "•";
+  position: absolute;
+  left: 0;
+  color: #a78bfa;
+}
+
+.archInspector {
+  margin-top: 0.25rem;
+  background: rgba(8, 13, 25, 0.88);
+  border: 1px solid rgba(139, 92, 246, 0.28);
+  border-radius: 9px;
+  padding: 0.55rem 0.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.22rem;
+}
+
+.archInspectorHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.archInspectorTitle {
+  font-family: var(--project-font-mono);
+  font-size: 0.69rem;
+  font-weight: 700;
+  color: #e2e8f0;
+}
+
+.archInspectorMeta {
+  font-family: var(--project-font-mono);
+  font-size: 0.61rem;
+  color: #7dd3fc;
+}
+
+.archInspectorBody {
+  font-family: var(--project-font-body);
+  font-size: 0.74rem;
+  line-height: 1.45;
+  color: #cbd5e1;
+  margin: 0;
+}
+
+:global([data-theme="light"]) .archNodeBtn:hover {
+  background: #f0f9ff;
+  border-color: #0284c7;
+}
+
+:global([data-theme="light"]) .archNodeSelected {
+  border-color: #7c3aed !important;
+  background: #f5f3ff !important;
+  box-shadow: 0 0 0 1px rgba(124, 58, 237, 0.35);
+}
+
+:global([data-theme="light"]) .archNodeConnected {
+  border-color: #0284c7 !important;
+  background: #f0f9ff !important;
+}
+
+:global([data-theme="light"]) .archHintBar {
+  color: #64748b;
+}
+
+:global([data-theme="light"]) .archFlowStrip {
+  background: #f8fafc;
+  border-color: rgba(15, 23, 42, 0.08);
+  color: #334155;
+}
+
+:global([data-theme="light"]) .archFlowStrip strong {
+  color: #0284c7;
+}
+
+:global([data-theme="light"]) .archInspectorSpecs li {
+  color: #475569;
+}
+
+:global([data-theme="light"]) .archInspector {
+  background: #ffffff;
+  border-color: rgba(124, 58, 237, 0.28);
+}
+
+:global([data-theme="light"]) .archInspectorTitle {
+  color: #0f172a;
+}
+
+:global([data-theme="light"]) .archInspectorMeta {
+  color: #0284c7;
+}
+
+:global([data-theme="light"]) .archInspectorBody {
+  color: #334155;
 }
