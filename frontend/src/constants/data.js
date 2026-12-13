@@ -1,10 +1,10 @@
 export const OWNER = {
   name: "Nisadu Nimsitha",
-  title: "Computer Science Undergraduate · Cloud Engineering, DevOps & Networking",
+  title: "Computer Science Undergraduate",
   availability: "Available for Cloud, DevOps & Networking Internships",
-  heroHeadline: "Building reliable Cloud Infrastructure and DevOps Solutions.",
+  heroHeadline: "Focused on Cloud Infrastructure, DevOps & Networking.",
   heroDescription:
-    "Computer Science undergraduate interested in cloud infrastructure, automation, container orchestration, networking and reliable software delivery.",
+    "Computer Science undergraduate developing practical skills in cloud infrastructure, automation, containerization, networking and software delivery.",
   university: "University of Sri Jayewardenepura",
   location: "Colombo, Sri Lanka",
   email: "nisadu2003@gmail.com",
