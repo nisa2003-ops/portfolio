@@ -167,7 +167,7 @@ function Hero({ onOpenResume }) {
 
           <div className={styles.metricCard} data-spotlight="true">
             <span className={styles.metricVal}>{CERTIFICATIONS.length} <span className={styles.metricUnit}>Certs</span></span>
-            <span className={styles.metricLabel}>AWS, Cisco, LF, KodeKloud &amp; GitOps</span>
+            <span className={styles.metricLabel}>AWS, Cisco, LF, IBM, KodeKloud &amp; GitOps</span>
           </div>
 
           <div className={styles.metricCard} data-spotlight="true">

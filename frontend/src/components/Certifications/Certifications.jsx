@@ -14,7 +14,7 @@ function Certifications() {
   const { triggerTapHaptic } = useHaptics();
 
   const ordered = useMemo(() => {
-    const priority = ["cert-12", "cert-11", "cert-10", "cert-9", "cert-8", "cert-5", "cert-3", "cert-4", "cert-1", "cert-2"];
+    const priority = ["cert-13", "cert-12", "cert-11", "cert-10", "cert-9", "cert-8", "cert-5", "cert-3", "cert-4", "cert-1", "cert-2"];
     const rank = (id) => (priority.includes(id) ? priority.indexOf(id) : priority.length);
     return [...CERTIFICATIONS].sort((a, b) => rank(a.id) - rank(b.id));
   }, []);
@@ -74,6 +74,17 @@ function Certifications() {
       statClass: styles.statCountRed,
       statLabel: "Platform Eng",
       match: (c) => c.issuerShort === "Platform Eng",
+    },
+    {
+      id: "ibm",
+      label: "IBM",
+      fullName: "IBM",
+      logo: "/certifications/ibm.svg",
+      logoBackground: "#ffffff",
+      accentColor: "#4589ff",
+      statClass: styles.statCountBlue,
+      statLabel: "IBM",
+      match: (c) => c.issuerShort === "IBM",
     },
   ].map((group) => ({
     ...group,

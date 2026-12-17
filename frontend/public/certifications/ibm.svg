@@ -1,0 +1,48 @@
+<svg viewBox="0 0 106 48" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="IBM">
+  <title>IBM</title>
+  <g fill="#0F62FE">
+    <!-- I -->
+    <rect x="5" y="5" width="18" height="3" />
+    <rect x="5" y="10" width="18" height="3" />
+    <rect x="10" y="15" width="8" height="3" />
+    <rect x="10" y="20" width="8" height="3" />
+    <rect x="10" y="25" width="8" height="3" />
+    <rect x="10" y="30" width="8" height="3" />
+    <rect x="5" y="35" width="18" height="3" />
+    <rect x="5" y="40" width="18" height="3" />
+
+    <!-- B -->
+    <rect x="26" y="5" width="25" height="3" />
+    <rect x="26" y="10" width="28" height="3" />
+    <rect x="31" y="15" width="8" height="3" />
+    <rect x="46" y="15" width="9" height="3" />
+    <rect x="31" y="20" width="21" height="3" />
+    <rect x="31" y="25" width="21" height="3" />
+    <rect x="31" y="30" width="8" height="3" />
+    <rect x="46" y="30" width="9" height="3" />
+    <rect x="26" y="35" width="28" height="3" />
+    <rect x="26" y="40" width="25" height="3" />
+
+    <!-- M -->
+    <rect x="58" y="5" width="13" height="3" />
+    <rect x="88" y="5" width="13" height="3" />
+    <rect x="58" y="10" width="15" height="3" />
+    <rect x="86" y="10" width="15" height="3" />
+    <rect x="63" y="15" width="12" height="3" />
+    <rect x="84" y="15" width="12" height="3" />
+    <rect x="63" y="20" width="8" height="3" />
+    <rect x="72" y="20" width="5" height="3" />
+    <rect x="82" y="20" width="5" height="3" />
+    <rect x="88" y="20" width="8" height="3" />
+    <rect x="63" y="25" width="8" height="3" />
+    <rect x="74" y="25" width="11" height="3" />
+    <rect x="88" y="25" width="8" height="3" />
+    <rect x="63" y="30" width="8" height="3" />
+    <rect x="76" y="30" width="7" height="3" />
+    <rect x="88" y="30" width="8" height="3" />
+    <rect x="58" y="35" width="13" height="3" />
+    <rect x="88" y="35" width="13" height="3" />
+    <rect x="58" y="40" width="13" height="3" />
+    <rect x="88" y="40" width="13" height="3" />
+  </g>
+</svg>

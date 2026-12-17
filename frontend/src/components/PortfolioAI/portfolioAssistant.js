@@ -40,7 +40,7 @@ function buildLocalAnswer(rawQuery) {
   ) {
     return {
       title: "Cloud, DevOps & Backend Internship Fit",
-      answer: `${OWNER.name} is a ${OWNER.title} at ${OWNER.university} (${OWNER.location}). Across his projects, he has deployed 6+ Spring Boot microservices on AWS EC2 with k3s and Amazon RDS (load-tested with k6 at 100 peak VUs with 0% HTTP failures), built a Terraform + GitHub Actions OIDC + Trivy + Prometheus/Grafana SRE platform (CloudOps), and holds ${CERTIFICATIONS.length} verified credentials across AWS Academy, Cisco, The Linux Foundation, KodeKloud, and PlatformEngineering.org.`,
+      answer: `${OWNER.name} is a ${OWNER.title} at ${OWNER.university} (${OWNER.location}). Across his projects, he has deployed 6+ Spring Boot microservices on AWS EC2 with k3s and Amazon RDS (load-tested with k6 at 100 peak VUs with 0% HTTP failures), built a Terraform + GitHub Actions OIDC + Trivy + Prometheus/Grafana SRE platform (CloudOps), and holds ${CERTIFICATIONS.length} verified credentials across AWS Academy, Cisco, IBM, The Linux Foundation, KodeKloud, and PlatformEngineering.org.`,
       highlights: [
         "Production-style AWS + k3s + Terraform + OIDC CI/CD experience",
         "Observability & load testing with Prometheus, Grafana, and k6",
@@ -108,7 +108,7 @@ function buildLocalAnswer(rawQuery) {
   }
 
   // 5. Certifications
-  if (includesAny(q, ["cert", "credential", "aws", "cisco", "kodekloud", "linux", "gitops", "argo", "credly"])) {
+  if (includesAny(q, ["cert", "credential", "aws", "cisco", "ibm", "cybersecurity", "kodekloud", "linux", "gitops", "argo", "credly"])) {
     const matchingCerts = CERTIFICATIONS.filter((c) => {
       const hay = `${c.title} ${c.platform} ${c.skills.join(" ")}`.toLowerCase();
       return q.split(/\s+/).some((word) => word.length > 2 && hay.includes(word));
@@ -116,7 +116,7 @@ function buildLocalAnswer(rawQuery) {
     const list = matchingCerts.length > 0 ? matchingCerts : CERTIFICATIONS.slice(0, 4);
     return {
       title: `Verified Credentials (${CERTIFICATIONS.length} Total)`,
-      answer: `Nisadu holds ${CERTIFICATIONS.length} verified certifications across AWS Academy (4 badges), Cisco Networking Academy (2), The Linux Foundation (LFS162 DevOps & SRE), KodeKloud (Kubernetes Level 1), and PlatformEngineering.org (GitOps).`,
+      answer: `Nisadu holds ${CERTIFICATIONS.length} verified certifications across AWS Academy (4 badges), Cisco Networking Academy (2), KodeKloud Engineer (2: Kubernetes & Git Level 1), IBM (Cybersecurity Fundamentals), The Linux Foundation (LFS162 DevOps & SRE), and PlatformEngineering.org (GitOps).`,
       highlights: list.slice(0, 4).map((c) => `${c.title} - ${c.platform} (${c.date})`),
       actions: [
         { label: "Jump to Certifications", type: "scroll", target: "certifications" },
@@ -202,7 +202,7 @@ function buildLocalAnswer(rawQuery) {
     answer: `I answer questions strictly from ${OWNER.name}'s portfolio data. Try asking about his CloudOps Terraform platform, Lanka MicroJob k3s architecture, Dengue MLOps pipeline, AWS & Kubernetes certifications, or internship availability.`,
     highlights: [
       `${PROJECTS.length} documented projects across Cloud, DevOps, ML & Full Stack`,
-      `${CERTIFICATIONS.length} verified certifications (AWS, Cisco, Linux Foundation, KodeKloud, GitOps)`,
+      `${CERTIFICATIONS.length} verified certifications (AWS, Cisco, IBM, Linux Foundation, KodeKloud, GitOps)`,
     ],
     actions: [
       { label: "Preview CV", type: "resume" },

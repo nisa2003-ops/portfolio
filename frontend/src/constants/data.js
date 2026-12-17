@@ -810,6 +810,30 @@ export const EDUCATION = [
 
 export const CERTIFICATIONS = [
   {
+    id: "cert-13",
+    title: "Cybersecurity Fundamentals",
+    platform: "IBM",
+    issuerShort: "IBM",
+    category: "security",
+    date: "December 2026",
+    credentialUrl: "https://www.credly.com/badges/adadcba9-7066-494c-afb6-5c3ee94ce295/public_url",
+    credentialId: "adadcba9-7066-494c-afb6-5c3ee94ce295",
+    verificationType: "Credly Verified",
+    logo: "/certifications/ibm.svg",
+    logoAlt: "IBM logo",
+    logoBackground: "#ffffff",
+    accentColor: "#4589ff",
+    skills: [
+      "Cryptography",
+      "Incident Response",
+      "Threat Detection",
+      "Vulnerability Management",
+      "Cybersecurity Risk Management",
+    ],
+    summary:
+      "Demonstrated a foundational understanding of cybersecurity concepts, threat detection and intelligence, cryptography, social engineering defense, incident response, and vulnerability management through IBM.",
+  },
+  {
     id: "cert-12",
     title: "Git - Level 1",
     platform: "KodeKloud Engineer",

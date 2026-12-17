@@ -84,6 +84,14 @@
   line-height: 1;
 }
 
+.statCountBlue {
+  font-family: var(--font-mono);
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: #60a5fa;
+  line-height: 1;
+}
+
 .statName {
   font-family: var(--font-mono);
   font-size: 0.68rem;
@@ -658,7 +666,9 @@
   .statCountGreen,
   .statCountAmber,
   .statCountCyan,
-  .statCountEmerald {
+  .statCountEmerald,
+  .statCountRed,
+  .statCountBlue {
     font-size: 1rem;
   }
 
@@ -718,7 +728,9 @@
   .statCountGreen,
   .statCountAmber,
   .statCountCyan,
-  .statCountEmerald {
+  .statCountEmerald,
+  .statCountRed,
+  .statCountBlue {
     font-size: 1.1rem;
   }
 

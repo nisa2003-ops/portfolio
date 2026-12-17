@@ -50,7 +50,9 @@ EXPERIENCE & LEADERSHIP:
 - Sathsara Dahana 2026 (Faculty of Applied Sciences, USJ): Web Development Team Member (Next.js, React, Tailwind CSS, Canvas API, live audition selection results portal) — https://www.sathsaradahana.live/
 - Startek: Customer Care Executive (resolved enterprise technical & customer issues under strict SLAs).
 
-CERTIFICATIONS (9 Verified + 1 In Progress):
+CERTIFICATIONS (11 Verified + 1 In Progress):
+- Cybersecurity Fundamentals — IBM (Dec 2026)
+- Git - Level 1 — KodeKloud Engineer (Dec 2026)
 - GitOps for Platform Engineering — PlatformEngineering.org (Nov 2026)
 - Kubernetes - Level 1 — KodeKloud Engineer (Nov 2026)
 - LFS162: Introduction to DevOps and SRE — The Linux Foundation (Nov 2026)

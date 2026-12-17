@@ -83,4 +83,5 @@ Computer Science undergraduate at the University of Sri Jayewardenepura (GPA 3.3
 - **The Linux Foundation:** [LFS162: Introduction to DevOps and Site Reliability Engineering (Nov 2026)](https://www.credly.com/badges/adf2bc53-69fb-4cd2-97f7-1b9d3af5f5bb/public_url)
 - **KodeKloud Engineer:** [Kubernetes - Level 1 (Nov 2026)](https://engineer.kodekloud.com/certificate-verification/b944e521-cebb-42c9-affe-830b6b18f9fd)
 - **PlatformEngineering.org:** [GitOps for Platform Engineering (Nov 2026)](https://www.virtualbadge.io/certificate-validator?credential=bbaee91b-1973-482c-8714-0d51c5293e85)
+- **IBM:** [Cybersecurity Fundamentals (Dec 2026)](https://www.credly.com/badges/adadcba9-7066-494c-afb6-5c3ee94ce295/public_url)
 - **In progress:** Linux Essentials (Cisco / LPI)

@@ -603,6 +603,12 @@ export default function ResumeModal({ isOpen, onClose }) {
                       </a>
                     </li>
                     <li>
+                      <strong>IBM:</strong>{" "}
+                      <a href="https://www.credly.com/badges/adadcba9-7066-494c-afb6-5c3ee94ce295/public_url" target="_blank" rel="noopener noreferrer">
+                        Cybersecurity Fundamentals (Dec 2026)
+                      </a>
+                    </li>
+                    <li>
                       <strong>In progress:</strong> Linux Essentials (Cisco / LPI)
                     </li>
                   </ul>
