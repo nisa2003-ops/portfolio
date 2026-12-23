@@ -698,6 +698,9 @@
 }
 
 .footerDownloadBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
   background: linear-gradient(135deg, #7c3aed 0%, #4f46e5 100%);
   border: 1px solid rgba(255, 255, 255, 0.15);
   color: #ffffff;

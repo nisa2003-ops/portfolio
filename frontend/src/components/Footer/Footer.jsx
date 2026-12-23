@@ -1,4 +1,7 @@
 import { memo } from "react";
+import { BrandGithub } from "pulsoicon-react/icons/brand-github";
+import { BrandLinkedin } from "pulsoicon-react/icons/brand-linkedin";
+import { Mail } from "pulsoicon-react/icons/mail";
 import { OWNER } from "../../constants/data";
 import styles from "./Footer.module.css";
 
@@ -16,10 +19,10 @@ function Footer() {
 
         <div className={styles.links}>
           {[
-            { label: "GitHub",   href: OWNER.github },
-            { label: "LinkedIn", href: OWNER.linkedin },
-            { label: "Email",    href: `mailto:${OWNER.email}` },
-          ].map(({ label, href }) => (
+            { label: "GitHub",   href: OWNER.github,           Icon: BrandGithub },
+            { label: "LinkedIn", href: OWNER.linkedin,         Icon: BrandLinkedin },
+            { label: "Email",    href: `mailto:${OWNER.email}`, Icon: Mail },
+          ].map(({ label, href, Icon }) => (
             <a
               key={label}
               href={href}
@@ -27,7 +30,8 @@ function Footer() {
               rel="noopener noreferrer"
               className={styles.link}
             >
-              {label}
+              <Icon size={14} aria-hidden="true" />
+              <span>{label}</span>
             </a>
           ))}
         </div>

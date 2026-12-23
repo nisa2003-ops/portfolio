@@ -1,4 +1,7 @@
 ﻿import { memo, useState } from "react";
+import { BrandGithub } from "pulsoicon-react/icons/brand-github";
+import { BrandLinkedin } from "pulsoicon-react/icons/brand-linkedin";
+import { Mail } from "pulsoicon-react/icons/mail";
 import FadeIn from "../FadeIn";
 import { OWNER } from "../../constants/data";
 import styles from "./Contact.module.css";
@@ -85,6 +88,7 @@ function Contact({ onOpenResume }) {
                     ariaLabel: `Send email to ${OWNER.email}`,
                     external: false,
                     copy: true,
+                    Icon: Mail,
                   },
                   {
                     label: "GitHub",
@@ -92,6 +96,7 @@ function Contact({ onOpenResume }) {
                     href: OWNER.github,
                     ariaLabel: "Visit GitHub profile",
                     external: true,
+                    Icon: BrandGithub,
                   },
                   {
                     label: "LinkedIn",
@@ -99,6 +104,7 @@ function Contact({ onOpenResume }) {
                     href: OWNER.linkedin,
                     ariaLabel: "Visit LinkedIn profile",
                     external: true,
+                    Icon: BrandLinkedin,
                   },
                   { label: "Location", content: OWNER.location },
                 ].map((row, i, arr) => (
@@ -114,7 +120,8 @@ function Contact({ onOpenResume }) {
                             aria-label={row.ariaLabel}
                             className={styles.infoLink}
                           >
-                            {row.content}
+                            {row.Icon && <row.Icon size={15} style={{ flexShrink: 0 }} aria-hidden="true" />}
+                            <span>{row.content}</span>
                           </a>
                         ) : (
                           <span>{row.content}</span>

@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
 import { createPortal } from "react-dom";
+import { Download } from "pulsoicon-react/icons/download";
 import { OWNER } from "../../constants/data";
 import { useHaptics } from "../../hooks/useHaptics";
 import styles from "./ResumeModal.module.css";
@@ -148,11 +149,7 @@ export default function ResumeModal({ isOpen, onClose }) {
               title="Download PDF to your computer"
               aria-label="Download PDF"
             >
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
-                <polyline points="7 10 12 15 17 10" />
-                <line x1="12" y1="15" x2="12" y2="3" />
-              </svg>
+              <Download size={15} aria-hidden="true" />
               <span className={styles.btnText}>Download</span>
             </button>
 
@@ -651,7 +648,8 @@ export default function ResumeModal({ isOpen, onClose }) {
               Close
             </button>
             <button type="button" className={styles.footerDownloadBtn} onClick={handleDownload}>
-              ↓ Download PDF
+              <Download size={14} aria-hidden="true" />
+              <span>Download PDF</span>
             </button>
           </div>
         </footer>
